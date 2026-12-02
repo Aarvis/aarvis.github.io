@@ -131,17 +131,26 @@ a:hover { color: var(--accent); }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(5.5rem, .37fr) minmax(0, 1.05fr) minmax(0, 1.02fr);
+  grid-template-columns: minmax(5.5rem, .42fr) minmax(0, 1.05fr) minmax(0, 1.02fr);
   align-items: center;
   gap: clamp(1.2rem, 2.6vw, 2.3rem);
 }
 
 .hero-portrait {
   width: 100%;
-  height: auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
   border: 1px solid #d4cee8;
   border-radius: .78rem;
   box-shadow: 0 1.15rem 2.4rem -1.5rem #44377970;
+}
+
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2.2);
+  transform-origin: 65% 55%;
 }
 
 .eyebrow, .project-kicker, .photo-label {
