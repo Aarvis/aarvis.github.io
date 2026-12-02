@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>Aakash Arul Mozhi Nambi | Robotics Research</title>
+  <meta name="description" content="Aakash Arul Mozhi Nambi builds and studies robots for dexterous manipulation, robot learning, and long-horizon planning.">
+  <link rel="canonical" href="https://aarvis.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aakash Arul Mozhi Nambi | Robotics Research">
+  <meta property="og:description" content="Robot learning, dexterous manipulation, and planning on real hardware.">
+  <meta property="og:url" content="https://aarvis.github.io/">
+  <meta property="og:image" content="https://aarvis.github.io/assets/images/lab-share.jpg">
+  <meta property="og:image:alt" content="Aakash beside a UR5e robot arm in the lab">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./"><span class="wordmark-icon" aria-hidden="true">A</span><span>Aakash A.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="header-cv" href="assets/aakash-cv.pdf">CV <span class="pdf-label">PDF</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Robotics research <span class="eyebrow-separator" aria-hidden="true">/</span> Chennai, India</p>
+          <h1 id="name">Aakash Arul<br>Mozhi Nambi<span class="name-period">.</span></h1>
+          <p class="hero-intro">I work on robot learning and manipulation, from folding clothes with two arms to verifying a multi-step plan before a robot moves.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore my work</a>
+            <a class="button button-outline" href="assets/aakash-cv.pdf">View CV <span class="pdf-label">PDF</span></a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/images/aakash-ur5e.webp" alt="Aakash waves from behind a UR5e robot arm and a table of test objects." width="1440" height="1080" fetchpriority="high">
+          <figcaption><span class="photo-label">In the lab · UR5e</span><span>The arm insisted on the foreground.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="work-section wrap" id="work" aria-labelledby="work-heading">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Research &amp; competitions</p>
+        <h2 id="work-heading">Selected work</h2>
+      </div>
+
+      <article class="feature" aria-labelledby="giva-heading">
+        <div class="feature-copy">
+          <p class="project-kicker">Task and motion planning</p>
+          <h3 id="giva-heading">Before the First Move</h3>
+          <p>I co-developed GIVA to check whether a multi-step language instruction can be carried out before the robot moves. I worked on grasp, placement, and motion checks, and on updating the scene state after each proposed step.</p>
+          <p class="project-note">Extended abstract submitted to RSS 2027</p>
+          <div class="project-links"><a href="https://drive.google.com/drive/folders/1v7Vq3K2xdmjDjc0Ljb8afiwTmOivgb0R?usp=sharing">More robot demos</a></div>
+        </div>
+        <a class="video-preview feature-preview" href="assets/video/ur5e-demo.mp4" data-video data-title="Long-horizon manipulation on the UR5e" aria-label="Play long-horizon manipulation on the UR5e, 2 minutes 38 seconds">
+          <img src="assets/images/ur5e-demo.webp" width="960" height="540" loading="lazy" alt="">
+          <span class="play-icon" aria-hidden="true"></span>
+          <span class="video-label"><span>UR5e demo</span><span>2:38</span></span>
+        </a>
+      </article>
+
+      <div class="project-grid">
+        <article class="project-card" aria-labelledby="lehome-heading">
+          <div class="project-copy">
+            <p class="project-kicker">ICRA 2026 · LeHome Challenge</p>
+            <h3 id="lehome-heading">Robotic garment folding</h3>
+            <p class="result">3rd in simulation · 3rd in real-world finals</p>
+            <p>I adapted a π0.5 policy for bimanual folding with future-latent conditioning, combining simulation, robot teleoperation, and human demonstrations. The release includes code, weights, and 8.4 hours of human demonstrations.</p>
+            <div class="project-links">
+              <a href="https://aarvis.github.io/lehome2026/">Technical report</a>
+              <a href="https://www.youtube.com/watch?v=I-kmh-WkvTk">IROS workshop talk</a>
+              <a href="https://lehome-challenge.com/2026/">Competition</a>
+            </div>
+          </div>
+          <div class="project-media project-media-split" role="group" aria-label="Garment folding demos">
+            <a class="video-preview garment-preview" href="assets/video/shirt-fold.mp4" data-video data-title="LeHome Challenge · Shirt folding" data-portrait aria-label="Play LeHome shirt folding demo, 21 seconds">
+              <img src="assets/images/shirt-fold.webp" width="478" height="850" loading="lazy" alt="">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span class="video-label"><span>Shirt fold</span><span>0:21</span></span>
+            </a>
+            <a class="video-preview garment-preview" href="assets/video/pants-fold.mp4" data-video data-title="LeHome Challenge · Pants folding" data-portrait aria-label="Play LeHome pants folding demo, 12 seconds">
+              <img src="assets/images/pants-fold.webp" width="478" height="850" loading="lazy" alt="">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span class="video-label"><span>Pants fold</span><span>0:12</span></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card" aria-labelledby="origami-heading">
+          <div class="project-copy">
+            <p class="project-kicker">IROS 2026 · Robotic Origami Challenge</p>
+            <h3 id="origami-heading">A paper airplane, folded by robots</h3>
+            <p class="result">1st place among 65 international teams</p>
+            <p>I trained and deployed a bimanual policy that uses vision and touch to fold a paper airplane step by step with dexterous SHARPA hands.</p>
+            <div class="project-links"><a href="https://robotic-origami-challenge.github.io/">Competition</a></div>
+          </div>
+          <div class="project-media">
+            <a class="video-preview" href="assets/video/origami-demo.mp4" data-video data-title="Robotic Origami Challenge · Paper airplane" aria-label="Play robotic origami demo, 1 minute 48 seconds">
+              <img src="assets/images/origami-demo.webp" width="960" height="540" loading="lazy" alt="">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span class="video-label"><span>Origami demo</span><span>1:48</span></span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Background</p>
+          <h2 id="about-heading">About me</h2>
+          <p class="about-intro">I studied engineering design at IIT Madras, where I led Team Abhiyaan and helped develop a controller for autonomous racing. I’m interested in how robots learn contact-rich skills and how we can catch failures before they reach hardware.</p>
+          <ul class="experience-list">
+            <li><strong>SP Robotic Works</strong><span>Worked on autonomous docking for a mobile robot and built software for a dual-arm pick-and-place robot.</span></li>
+            <li><strong>Snorbyte</strong><span>Co-founded a team building <a href="https://huggingface.co/snorbyte/snorTTS-Indic-v0">open-source multilingual Indic text-to-speech</a>.</span></li>
+            <li><strong>Spaces</strong><span>Co-founded a team building an <a href="https://aarvis.github.io/spaces-docs/">in-game advertising SDK</a>.</span></li>
+          </ul>
+        </div>
+        <div class="lab-gallery">
+          <figure>
+            <img src="assets/images/team-abhiyaan.webp" width="1100" height="1466" loading="lazy" alt="Team Abhiyaan poses with its autonomous vehicle and medals at KPIT Sparkle.">
+            <figcaption>Team Abhiyaan at KPIT Sparkle.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/lab-beanbag.webp" width="1000" height="1339" loading="lazy" alt="Aakash lies on a beanbag beside a robot, using a mouse on an open notebook.">
+            <figcaption>Hardware debugging, horizontal edition.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Contact</p>
+        <h2>Let’s talk robotics.</h2>
+        <a class="email-link" href="mailto:aakashjarvis1@gmail.com">aakashjarvis1@gmail.com</a>
+      </div>
+      <nav aria-label="Other links">
+        <a href="https://github.com/Aarvis">GitHub</a>
+        <a href="https://www.linkedin.com/in/aarvis/">LinkedIn</a>
+        <a href="assets/aakash-cv.pdf">CV <span class="pdf-label">PDF</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="demo-dialog" aria-labelledby="demo-title">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h2 id="demo-title"></h2>
+        <form method="dialog"><button class="dialog-close" type="submit" aria-label="Close video" autofocus>×</button></form>
+      </header>
+      <video class="demo-player" controls playsinline preload="metadata" aria-labelledby="demo-title"></video>
+      <a class="demo-direct" href="assets/video/ur5e-demo.mp4">Open video file</a>
+    </div>
+  </dialog>
+</body>
+</html>
