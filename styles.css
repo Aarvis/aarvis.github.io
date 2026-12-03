@@ -241,8 +241,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 
 .feature h3 { margin-top: .5rem; font-size: clamp(2.25rem, 4.2vw, 3.55rem); }
 .feature-copy > p:not(.project-kicker) { margin-top: .85rem; color: var(--dark-muted); }
-.feature .project-kicker, .feature .project-links a { color: var(--dark-accent); }
-.feature .project-links a:hover { color: white; }
+.feature .project-kicker { color: var(--dark-accent); }
 .feature .project-note { font: .875rem/1.45 var(--mono); }
 
 .feature-preview { aspect-ratio: 16 / 9; border: 1px solid #79718c; border-radius: .48rem; }
