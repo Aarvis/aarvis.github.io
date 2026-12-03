@@ -363,7 +363,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 
 .experience-list {
   display: grid;
-  grid-template-columns: minmax(0, .28fr) minmax(0, .72fr);
+  grid-template-columns: minmax(0, .24fr) minmax(0, .76fr);
   gap: 1.25rem;
   list-style: none;
   padding: 0;
@@ -382,7 +382,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 
 .spaces-project {
   display: grid;
-  grid-template-columns: minmax(0, .33fr) minmax(0, .67fr);
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
   align-items: start;
   gap: 1.25rem;
 }
@@ -397,8 +397,9 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 20 / 39;
-  border-radius: .5rem;
+  aspect-ratio: 1 / 2;
+  object-fit: contain;
+  border-radius: .75rem;
   background: var(--dark);
 }
 
