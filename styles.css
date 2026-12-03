@@ -363,8 +363,8 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 
 .experience-list {
   display: grid;
-  grid-template-columns: minmax(0, .24fr) minmax(0, .76fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   list-style: none;
   padding: 0;
   margin: 0;
@@ -382,10 +382,15 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 
 .spaces-project {
   display: grid;
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, .4fr) minmax(0, .6fr);
   align-items: start;
-  gap: 1.25rem;
+  gap: .9rem clamp(1.25rem, 3vw, 2.5rem);
 }
+
+.spaces-project > h3 { grid-column: 1 / -1; }
+.spaces-copy > p:first-child { margin-top: 0; }
+.spaces-copy > p + p { margin-top: .85rem; }
+.spaces-copy strong { white-space: nowrap; }
 
 .spaces-demos {
   display: grid;
@@ -479,7 +484,7 @@ html:has(#demo-dialog[open]) { overflow: hidden; }
 @media (max-width: 45rem) {
   .wrap { width: calc(100% - 2.5rem); }
   .hero { padding-block: 3.1rem 2.45rem; }
-  .feature, .project-grid, .experience-list { grid-template-columns: minmax(0, 1fr); }
+  .feature, .project-grid { grid-template-columns: minmax(0, 1fr); }
   .feature { align-items: start; }
   .project-media { aspect-ratio: 1.8; }
   .lab-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
