@@ -188,10 +188,10 @@ h1 {
 .name-period { color: var(--accent); }
 
 .hero-intro {
-  max-width: 28rem;
+  max-width: 32rem;
   margin-top: 1.45rem;
   color: var(--muted);
-  font-size: clamp(1.125rem, 1.7vw, 1.35rem);
+  font-size: 1.125rem;
   line-height: 1.48;
 }
 
