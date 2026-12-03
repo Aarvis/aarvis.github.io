@@ -395,8 +395,6 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 
 .snorbyte-model h4 { margin: 0; font-size: 1.25rem; line-height: 1.15; letter-spacing: -.025em; }
 .snorbyte-model p + p { margin-top: .75rem; }
-.snorbyte-highlights { padding-inline-start: 1.2rem; margin: .8rem 0 0; color: var(--muted); }
-.snorbyte-highlights li + li { margin-top: .35rem; }
 .snorbyte-media, .audio-samples { display: grid; gap: .8rem; }
 
 .snorbyte-demo video {

@@ -132,17 +132,12 @@
           <li id="snorbyte">
             <h3>Snorbyte</h3>
             <p class="snorbyte-role">Co-founder &amp; Researcher</p>
-            <p class="snorbyte-intro">Co-founded Snorbyte, where I built voice data collection and processing pipelines and developed multilingual text-to-speech models, focusing on natural, expressive and spontaneous speech synthesis.</p>
+            <p class="snorbyte-intro">I build voice data pipelines and multilingual models for natural, expressive speech.</p>
 
             <section class="snorbyte-model" id="snortts-v0" aria-labelledby="snortts-v0-title">
               <div>
                 <h4 id="snortts-v0-title">snorTTS-Indic-v0</h4>
-                <p>Developed and open-sourced a multilingual Indic text-to-speech model capable of synthesising speech across nine Indian languages, supporting code-switching, code-mixing, cross-lingual voice cloning and disfluency-aware speech generation.</p>
-                <ul class="snorbyte-highlights">
-                  <li>Ranked #4 trending among Text-to-Speech models on Hugging Face at the time of release.</li>
-                  <li>Open-sourced model weights, datasets and training implementation.</li>
-                  <li>Developed a real-time streaming audio decoding pipeline achieving approximately 150 ms time-to-first-audio latency.</li>
-                </ul>
+                <p>My open-source TTS model supports nine Indian languages, code-switching and cross-lingual voice cloning. Its streaming decoder delivers first audio in about 150 ms.</p>
                 <div class="project-links">
                   <a href="https://huggingface.co/snorbyte/snorTTS-Indic-v0/tree/main">Hugging Face – Model Weights</a>
                   <a href="https://snorbyte.com/blog/train-sota-multilingual-indic-tts">Technical Blog</a>
@@ -168,9 +163,7 @@
               <div>
                 <h4 id="snortts-v1-title">snorTTS-v1</h4>
                 <p class="snorbyte-role">Research Prototype · Currently Paused</p>
-                <p>Explored a dual-expert logit-fusion architecture for generating natural, disfluency-aware speech while preserving speaker identity and voice quality.</p>
-                <p>The approach combines two specialised speech-generation heads: one trained on spontaneous conversational speech containing natural pauses, hesitations and disfluencies, and another trained on high-quality, studio-recorded speech from selected voice actors. By combining their logits during inference, the model aims to generate spontaneous, human-like speech without compromising voice quality.</p>
-                <p>The research was paused following a health-related break and remains on hold. The accompanying audio samples showcase the latest experimental results from the Hindi model.</p>
+                <p>I fuse logits from two speech heads trained on conversational and studio recordings to generate natural pauses and hesitations while preserving speaker identity.</p>
               </div>
               <div class="audio-samples" role="group" aria-label="Hindi audio samples">
                 <div class="audio-sample" data-duration="14.336" data-waveform="85,65,85,82,83,73,72,81,65,69,40,6,70,59,79,75,75,56,100,52,81,86,6,6,79,78,67,64,44,7,16,72,85,85,75,80,72,74,81,50,77,70,64,55,77,46,86,93,93,13,63,81,64,84,53,45">
