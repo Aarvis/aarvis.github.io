@@ -503,6 +503,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
   margin: 0;
   opacity: 0;
   cursor: pointer;
+  touch-action: pan-y;
 }
 
 .spaces-project {
@@ -604,7 +605,31 @@ html:has(#demo-dialog[open]) { overflow: hidden; }
 @media (max-width: 49rem) {
   .hero-grid { grid-template-columns: clamp(6.5rem, 22vw, 10rem) minmax(0, 1fr); }
   h1 { font-size: clamp(2.45rem, 7.2vw, 4.65rem); }
-  .snorbyte-model { grid-template-columns: minmax(0, 1fr); }
+
+  .snorbyte-model { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+
+  .snorbyte-model .project-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+
+  .snorbyte-model .project-links a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .5rem .65rem;
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    background: #faf9ff;
+    font-size: .875rem;
+    line-height: 1.35;
+  }
+
+  .snorbyte-demo video { aspect-ratio: 16 / 9; object-fit: contain; }
+  .audio-samples { gap: .65rem; }
+  .audio-toggle { width: 3rem; -webkit-tap-highlight-color: #563aca26; }
+  .audio-toggle, .audio-waveform { height: 3rem; }
 }
 
 @media (max-width: 45rem) {
