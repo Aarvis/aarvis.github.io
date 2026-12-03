@@ -19,6 +19,7 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="audio-player.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -128,9 +129,65 @@
       <div class="wrap">
         <h2 class="section-heading" id="hustles-heading">Previous Hustles</h2>
         <ul class="experience-list">
-          <li>
+          <li id="snorbyte">
             <h3>Snorbyte</h3>
-            <p>Co-founded a team building <a href="https://huggingface.co/snorbyte/snorTTS-Indic-v0">open-source multilingual Indic text-to-speech</a>.</p>
+            <p class="snorbyte-role">Co-founder &amp; Researcher</p>
+            <p class="snorbyte-intro">Co-founded Snorbyte, where I built voice data collection and processing pipelines and developed multilingual text-to-speech models, focusing on natural, expressive and spontaneous speech synthesis.</p>
+
+            <section class="snorbyte-model" id="snortts-v0" aria-labelledby="snortts-v0-title">
+              <div>
+                <h4 id="snortts-v0-title">snorTTS-Indic-v0</h4>
+                <p>Developed and open-sourced a multilingual Indic text-to-speech model capable of synthesising speech across nine Indian languages, supporting code-switching, code-mixing, cross-lingual voice cloning and disfluency-aware speech generation.</p>
+                <ul class="snorbyte-highlights">
+                  <li>Ranked #4 trending among Text-to-Speech models on Hugging Face at the time of release.</li>
+                  <li>Open-sourced model weights, datasets and training implementation.</li>
+                  <li>Developed a real-time streaming audio decoding pipeline achieving approximately 150 ms time-to-first-audio latency.</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://huggingface.co/snorbyte/snorTTS-Indic-v0/tree/main">Hugging Face – Model Weights</a>
+                  <a href="https://snorbyte.com/blog/train-sota-multilingual-indic-tts">Technical Blog</a>
+                  <a href="https://snorbyte.com/snortts-indic-v0">Interactive Playground</a>
+                  <a href="https://huggingface.co/snorbyte/datasets">Open-source Datasets</a>
+                </div>
+              </div>
+              <div class="snorbyte-media">
+                <figure class="snorbyte-demo">
+                  <video src="https://huggingface.co/snorbyte/snorTTS-Indic-v0/resolve/main/demo.mp4" poster="assets/images/snortts-indic-v0-demo.webp" width="3840" height="1702" controls playsinline preload="none" aria-label="snorTTS-Indic-v0 demonstration">
+                    <a href="https://huggingface.co/snorbyte/snorTTS-Indic-v0/resolve/main/demo.mp4">Open the demonstration video</a>
+                  </video>
+                  <figcaption>snorTTS-Indic-v0 demonstration</figcaption>
+                </figure>
+                <details class="snorbyte-launch">
+                  <summary>Open-source launch on LinkedIn</summary>
+                  <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7354394607637446656" title="Snorbyte open-source launch post on LinkedIn" loading="lazy" height="500" allowfullscreen></iframe>
+                  <a href="https://www.linkedin.com/posts/aarvis_we-built-an-ai-voice-model-for-india-for-activity-7354394607637446656-v3iQ">Read the launch post on LinkedIn</a>
+                </details>
+              </div>
+            </section>
+
+            <section class="snorbyte-model" id="snortts-v1" aria-labelledby="snortts-v1-title">
+              <div>
+                <h4 id="snortts-v1-title">snorTTS-v1</h4>
+                <p class="snorbyte-role">Research Prototype · Currently Paused</p>
+                <p>Explored a dual-expert logit-fusion architecture for generating natural, disfluency-aware speech while preserving speaker identity and voice quality.</p>
+                <p>The approach combines two specialised speech-generation heads: one trained on spontaneous conversational speech containing natural pauses, hesitations and disfluencies, and another trained on high-quality, studio-recorded speech from selected voice actors. By combining their logits during inference, the model aims to generate spontaneous, human-like speech without compromising voice quality.</p>
+                <p>The research was paused following a health-related break and remains on hold. The accompanying audio samples showcase the latest experimental results from the Hindi model.</p>
+              </div>
+              <div class="audio-samples" role="group" aria-label="Hindi audio samples">
+                <div class="audio-sample" data-duration="14.336" data-waveform="85,65,85,82,83,73,72,81,65,69,40,6,70,59,79,75,75,56,100,52,81,86,6,6,79,78,67,64,44,7,16,72,85,85,75,80,72,74,81,50,77,70,64,55,77,46,86,93,93,13,63,81,64,84,53,45">
+                  <div class="audio-sample-label"><span>Hindi sample 1</span><span class="audio-time" aria-hidden="true" hidden></span></div>
+                  <audio src="assets/audio/snortts-v1-hindi-1.mp3" preload="metadata" controls aria-label="Hindi sample 1"></audio>
+                </div>
+                <div class="audio-sample" data-duration="16.904" data-waveform="100,33,43,32,30,50,38,32,36,45,49,57,27,19,6,15,35,64,58,6,50,42,26,32,26,12,27,33,38,20,6,34,54,46,32,6,34,9,62,40,56,50,29,39,53,37,20,49,47,33,6,71,32,32,29,14">
+                  <div class="audio-sample-label"><span>Hindi sample 2</span><span class="audio-time" aria-hidden="true" hidden></span></div>
+                  <audio src="assets/audio/snortts-v1-hindi-2.mp3" preload="metadata" controls aria-label="Hindi sample 2"></audio>
+                </div>
+                <div class="audio-sample" data-duration="11.215" data-waveform="25,75,74,51,65,84,63,57,73,71,66,53,82,69,48,74,55,64,67,33,23,6,6,65,90,93,33,6,6,45,87,83,100,61,57,62,48,10,6,81,55,64,49,34,48,13,11,83,77,53,64,49,51,32,23,12">
+                  <div class="audio-sample-label"><span>Hindi sample 3</span><span class="audio-time" aria-hidden="true" hidden></span></div>
+                  <audio src="assets/audio/snortts-v1-hindi-3.mp3" preload="metadata" controls aria-label="Hindi sample 3"></audio>
+                </div>
+              </div>
+            </section>
           </li>
           <li class="spaces-project">
             <h3>Spaces</h3>
@@ -203,5 +260,15 @@
       <a class="demo-direct" href="assets/video/ur5e-demo.mp4?v=silent">Open video file</a>
     </div>
   </dialog>
+
+  <template id="audio-controls-template">
+    <div class="audio-controls">
+      <button class="audio-toggle" type="button"></button>
+      <div class="audio-waveform">
+        <canvas width="672" height="64" aria-hidden="true"></canvas>
+        <input type="range" min="0" max="1" step="0.1" value="0">
+      </div>
+    </div>
+  </template>
 </body>
 </html>
