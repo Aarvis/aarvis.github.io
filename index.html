@@ -17,8 +17,8 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=snorbyte-models">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=work-videos">
+  <script src="script.js?v=work-videos" defer></script>
   <script src="audio-player.js" defer></script>
 </head>
 <body>
@@ -65,61 +65,56 @@
         <h2 id="work-heading">Selected work</h2>
       </div>
 
-      <article class="feature" aria-labelledby="giva-heading">
-        <div class="feature-copy">
-          <p class="project-kicker">Task and motion planning</p>
-          <h3 id="giva-heading">Before the First Move</h3>
-          <p>I co-developed GIVA to check whether a multi-step language instruction can be carried out before the robot moves. I worked on grasp, placement, and motion checks, and on updating the scene state after each proposed step.</p>
-          <p class="project-note">Extended abstract submitted to RSS 2027</p>
-        </div>
-        <a class="video-preview feature-preview" href="assets/video/ur5e-demo.mp4?v=silent" data-video data-title="Long-horizon manipulation on the UR5e" aria-label="Play long-horizon manipulation on the UR5e, 2 minutes 38 seconds">
-          <img src="assets/images/ur5e-demo.webp" width="960" height="540" loading="lazy" alt="">
-          <span class="play-icon" aria-hidden="true"></span>
-          <span class="video-label"><span>UR5e demo</span><span>2:38</span></span>
-        </a>
-      </article>
-
       <div class="project-grid">
+        <article class="project-card feature" aria-labelledby="giva-heading">
+          <div class="project-copy">
+            <h3 class="project-tag" id="giva-heading">RSS 2027</h3>
+            <p>Co-developed GIVA, a task and motion planning framework that verifies user intent and physical feasibility before a robot executes any language instruction.</p>
+            <p>My contribution focused on implementing geometric feasibility checks for grasps, placements, and motion, and propagating updated scene states across the long-horizon plan. This lets the system identify where and why a plan fails or how a feasible plan can be executed.</p>
+            <p class="project-note">Extended abstract submitted to RSS 2027</p>
+          </div>
+          <figure class="project-video">
+            <video src="assets/video/ur5e-demo.mp4?v=silent" poster="assets/images/ur5e-demo.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Long-horizon manipulation on the UR5e"></video>
+            <figcaption>UR5e demo</figcaption>
+          </figure>
+        </article>
+
+        <article class="project-card" aria-labelledby="origami-heading">
+          <div class="project-copy">
+            <p class="project-tag">IROS 2026</p>
+            <h3 id="origami-heading">Robotic Origami Challenge</h3>
+            <p class="result">1st place among 65 international teams</p>
+            <p>Trained and deployed a long-horizon bimanual vision-tactile policy using dexterous SHARPA hands for sequential paper-airplane origami. My policy completed 3 out of 5 folds. Only 5 out of 14 finalists completed even 1 fold.</p>
+            <div class="project-links"><a href="https://robotic-origami-challenge.github.io/">Competition</a></div>
+          </div>
+          <figure class="project-video">
+            <video src="assets/video/origami-demo.mp4?v=silent" poster="assets/images/origami-demo.webp" width="1920" height="1080" muted playsinline controls preload="none" aria-label="Robotic Origami Challenge paper-airplane demo"></video>
+            <figcaption>Origami demo</figcaption>
+          </figure>
+        </article>
+
         <article class="project-card" aria-labelledby="lehome-heading">
           <div class="project-copy">
-            <p class="project-kicker">ICRA 2026 · LeHome Challenge</p>
-            <h3 id="lehome-heading">Robotic garment folding</h3>
-            <p class="result">3rd in simulation · 3rd in real-world finals</p>
-            <p>I adapted a π0.5 policy for bimanual folding with future-latent conditioning, combining simulation, robot teleoperation, and human demonstrations. The release includes code, weights, and 8.4 hours of human demonstrations.</p>
+            <p class="project-tag">ICRA 2026</p>
+            <h3 id="lehome-heading">LeHome Challenge</h3>
+            <p class="result">3rd in simulation and real-world finals among 60+ international teams</p>
+            <p>Augmented π0.5 with future-latent conditioning and co-trained on simulation, real-robot, and human-demonstration data for bimanual garment folding.</p>
+            <p>Open-sourced the full implementation, trained checkpoints, 8.4 hours of human garment-folding demonstrations, and a technical report to support reproducibility, benchmarking, and further ablations.</p>
             <div class="project-links">
               <a href="https://aarvis.github.io/lehome2026/">Technical report</a>
               <a href="https://www.youtube.com/watch?v=I-kmh-WkvTk">IROS workshop talk</a>
               <a href="https://lehome-challenge.com/2026/">Competition</a>
             </div>
           </div>
-          <div class="project-media project-media-split" role="group" aria-label="Garment folding demos">
-            <a class="video-preview garment-preview" href="assets/video/shirt-fold.mp4?v=silent" data-video data-title="LeHome Challenge · Shirt folding" data-portrait aria-label="Play LeHome shirt folding demo, 21 seconds">
-              <img src="assets/images/shirt-fold.webp" width="478" height="850" loading="lazy" alt="">
-              <span class="play-icon" aria-hidden="true"></span>
-              <span class="video-label"><span>Shirt fold</span><span>0:21</span></span>
-            </a>
-            <a class="video-preview garment-preview" href="assets/video/pants-fold.mp4?v=silent" data-video data-title="LeHome Challenge · Pants folding" data-portrait aria-label="Play LeHome pants folding demo, 12 seconds">
-              <img src="assets/images/pants-fold.webp" width="478" height="850" loading="lazy" alt="">
-              <span class="play-icon" aria-hidden="true"></span>
-              <span class="video-label"><span>Pants fold</span><span>0:12</span></span>
-            </a>
-          </div>
-        </article>
-
-        <article class="project-card" aria-labelledby="origami-heading">
-          <div class="project-copy">
-            <p class="project-kicker">IROS 2026 · Robotic Origami Challenge</p>
-            <h3 id="origami-heading">A paper airplane, folded by robots</h3>
-            <p class="result">1st place among 65 international teams</p>
-            <p>I trained and deployed a bimanual policy that uses vision and touch to fold a paper airplane step by step with dexterous SHARPA hands.</p>
-            <div class="project-links"><a href="https://robotic-origami-challenge.github.io/">Competition</a></div>
-          </div>
-          <div class="project-media">
-            <a class="video-preview" href="assets/video/origami-demo.mp4?v=silent" data-video data-title="Robotic Origami Challenge · Paper airplane" aria-label="Play robotic origami demo, 1 minute 48 seconds">
-              <img src="assets/images/origami-demo.webp" width="960" height="540" loading="lazy" alt="">
-              <span class="play-icon" aria-hidden="true"></span>
-              <span class="video-label"><span>Origami demo</span><span>1:48</span></span>
-            </a>
+          <div class="project-video-pair" role="group" aria-label="Garment folding demos">
+            <figure class="project-video">
+              <video src="assets/video/shirt-fold.mp4?v=silent" poster="assets/images/shirt-fold.webp" width="478" height="850" muted playsinline controls preload="none" aria-label="LeHome shirt folding demo"></video>
+              <figcaption>Shirt fold</figcaption>
+            </figure>
+            <figure class="project-video">
+              <video src="assets/video/pants-fold.mp4?v=silent" poster="assets/images/pants-fold.webp" width="478" height="850" muted playsinline controls preload="none" aria-label="LeHome pants folding demo"></video>
+              <figcaption>Pants fold</figcaption>
+            </figure>
           </div>
         </article>
       </div>
@@ -242,17 +237,6 @@
       </nav>
     </div>
   </footer>
-
-  <dialog id="demo-dialog" aria-labelledby="demo-title">
-    <div class="dialog-inner">
-      <header class="dialog-header">
-        <h2 id="demo-title"></h2>
-        <form method="dialog"><button class="dialog-close" type="submit" aria-label="Close video" autofocus>×</button></form>
-      </header>
-      <video class="demo-player" controls playsinline preload="metadata" aria-labelledby="demo-title"></video>
-      <a class="demo-direct" href="assets/video/ur5e-demo.mp4?v=silent">Open video file</a>
-    </div>
-  </dialog>
 
   <template id="audio-controls-template">
     <div class="audio-controls">

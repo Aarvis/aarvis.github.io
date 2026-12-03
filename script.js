@@ -1,38 +1,29 @@
-const demoDialog = document.querySelector('#demo-dialog');
+const projectVideos = document.querySelectorAll('#work video');
 
-if (typeof demoDialog.showModal === 'function') {
-  const title = demoDialog.querySelector('#demo-title');
-  const player = demoDialog.querySelector('video');
-  const directLink = demoDialog.querySelector('.demo-direct');
-  let activePreview;
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const started = new WeakSet();
+  const pausedOffscreen = new WeakSet();
+  const visibleFraction = .25;
 
-  document.querySelectorAll('[data-video]').forEach((preview) => {
-    preview.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const { target: video, intersectionRatio } of entries) {
+      if (intersectionRatio < visibleFraction) {
+        if (!video.paused) {
+          pausedOffscreen.add(video);
+          video.pause();
+        }
+        continue;
+      }
 
-      event.preventDefault();
-      activePreview = preview;
-      title.textContent = preview.dataset.title;
-      demoDialog.classList.toggle('is-portrait', preview.hasAttribute('data-portrait'));
-      player.src = preview.href;
-      player.poster = preview.querySelector('img').src;
-      directLink.href = preview.href;
-      demoDialog.showModal();
-    });
-  });
+      if (started.has(video) && !pausedOffscreen.has(video)) continue;
 
-  demoDialog.addEventListener('close', () => {
-    if (demoDialog.open) return;
+      started.add(video);
+      pausedOffscreen.delete(video);
+      video.play().catch(() => {
+        // Native controls are available when the browser requires a tap to play.
+      });
+    }
+  }, { threshold: visibleFraction });
 
-    player.pause();
-    player.removeAttribute('src');
-    player.removeAttribute('poster');
-    player.load();
-    activePreview?.focus({ preventScroll: true });
-    activePreview = undefined;
-  });
-
-  demoDialog.addEventListener('click', (event) => {
-    if (event.target === demoDialog) demoDialog.close();
-  });
+  projectVideos.forEach(video => observer.observe(video));
 }
