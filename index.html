@@ -17,8 +17,8 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=project-awards">
-  <script src="script.js?v=work-videos" defer></script>
+  <link rel="stylesheet" href="styles.css?v=project-details">
+  <script src="script.js?v=project-details" defer></script>
   <script src="audio-player.js" defer></script>
 </head>
 <body>
@@ -38,9 +38,9 @@
   <main id="main">
     <section class="hero" aria-labelledby="name">
       <div class="wrap hero-grid">
-        <div class="hero-portrait">
+        <a class="hero-portrait image-zoom" href="assets/images/aakash-portrait.jpg" aria-label="Enlarge Aakash’s portrait">
           <img src="assets/images/aakash-portrait.jpg" alt="Aakash Arul Mozhi Nambi in a yellow hoodie on a wooded roadside." width="960" height="1280" fetchpriority="high">
-        </div>
+        </a>
         <div class="hero-copy">
           <h1 id="name">Aakash
             <span class="name-second-line">Arul Mozhi Nambi<span class="name-period" aria-hidden="true">.</span></span>
@@ -86,12 +86,24 @@
               <span class="project-tag project-award award-gold"><span class="award-medal" aria-hidden="true">1</span>1st place</span>
             </div>
             <h3 id="origami-heading">Robotic Origami Challenge</h3>
-            <p>Trained and deployed a long-horizon bimanual vision-tactile policy using dexterous SHARPA hands for sequential paper-airplane origami. My policy completed 3 out of 5 folds. The challenge drew 65 international teams, and only 5 of the 14 finalists completed a fold.</p>
-            <div class="project-links"><a href="https://robotic-origami-challenge.github.io/">Competition</a></div>
+            <p>I trained and deployed a long-horizon bimanual vision-tactile policy for folding a paper airplane with dexterous SHARPA hands. My policy completed three of five folds. The challenge drew 65 international teams, and only five of the 14 finalists completed a fold.</p>
+            <p>I trained a separate tactile encoder with a teacher–student architecture to produce useful embeddings when raw observations from the ten fingertip cameras were unavailable or unreliable.</p>
+            <p>I hand-annotated progress checkpoints in 50 roughly three-minute episodes. I aligned episodes with dynamic time warping using a weighted cost over per-frame DINO embeddings from the left head camera and both wrist cameras, together with tactile embeddings. I transferred the checkpoints to the remaining 600 episodes, trained a progress head on those labels, and explored appending its output tokens to the π0.5 prefix.</p>
+            <p>I also experimented with representing action chunks as cubic splines. I trained the action expert to denoise the spline coefficients and sampled commands from the resulting trajectories for the SHARPA controller.</p>
+            <div class="project-links">
+              <a href="https://robotic-origami-challenge.github.io/">Competition</a>
+              <a href="https://x.com/BitRobotNetwork/status/2109723728825417840">BitRobot winner announcement</a>
+            </div>
           </div>
           <figure class="project-video">
             <video src="assets/video/origami-demo.mp4?v=silent" poster="assets/images/origami-demo.webp" width="1920" height="1080" muted playsinline controls preload="none" aria-label="Robotic Origami Challenge paper-airplane demo"></video>
             <figcaption>Origami demo</figcaption>
+          </figure>
+          <figure class="project-leaderboard">
+            <a class="image-zoom" href="assets/images/origami-leaderboard.jpg" aria-label="Enlarge the Origami Challenge leaderboard">
+              <img src="assets/images/origami-leaderboard.jpg" width="2918" height="1568" loading="lazy" alt="Official Robotic Origami Challenge leaderboard showing DUM-E in first place with 50 points.">
+            </a>
+            <figcaption>Official IROS 2026 leaderboard · BitRobot</figcaption>
           </figure>
         </article>
 
@@ -103,15 +115,18 @@
               <span class="project-tag project-award award-bronze">3rd place · Simulation round</span>
             </div>
             <h3 id="lehome-heading">LeHome Challenge</h3>
-            <p>Augmented π0.5 with future-latent conditioning and co-trained on simulation, real-robot, and human-demonstration data for bimanual garment folding. The challenge drew 60+ international teams.</p>
-            <p>Open-sourced the full implementation, trained checkpoints, 8.4 hours of human garment-folding demonstrations, and a technical report to support reproducibility, benchmarking, and further ablations.</p>
+            <p>I trained and submitted a bimanual garment-folding policy without access to the target robot. I built a pipeline to collect 8.4 hours of human folding demonstrations across varied starting garment configurations, then co-trained π0.5 on that data and the organizers’ real-robot and simulation demonstrations.</p>
+            <p>I used <a href="https://judyye.github.io/haptic-www/">HaPTIC</a> to extract each wrist’s 3D position and orientation over time in the top-camera frame. I trained a resampler to compress visual embeddings and a future-latent predictor to forecast how those embeddings would evolve. I appended the predicted representation to the π0.5 prefix as additional tokens to condition the action expert.</p>
+            <p>In some finals runs, the policy showed emergent recovery behavior by attempting to reposition garments and resume folding from unusual configurations.</p>
             <div class="project-links">
+              <a href="https://github.com/Aarvis/lehome-icra2026-3rd-place-solution">Open-source implementation</a>
+              <a href="https://huggingface.co/collections/aarvis/dum-e-lehome2026-3rd-place-datasets-and-weights">Open datasets</a>
               <a href="https://aarvis.github.io/lehome2026/">Technical report</a>
               <a href="https://www.youtube.com/watch?v=I-kmh-WkvTk">IROS workshop talk</a>
               <a href="https://lehome-challenge.com/2026/">Competition</a>
             </div>
           </div>
-          <div class="project-video-pair" role="group" aria-label="Garment folding demos">
+          <div class="garment-demos" role="group" aria-label="Garment folding demos">
             <figure class="project-video">
               <video src="assets/video/shirt-fold.mp4?v=silent" poster="assets/images/shirt-fold.webp" width="478" height="850" muted playsinline controls preload="none" aria-label="LeHome shirt folding demo"></video>
               <figcaption>Shirt fold</figcaption>
@@ -119,6 +134,10 @@
             <figure class="project-video">
               <video src="assets/video/pants-fold.mp4?v=silent" poster="assets/images/pants-fold.webp" width="478" height="850" muted playsinline controls preload="none" aria-label="LeHome pants folding demo"></video>
               <figcaption>Pants fold</figcaption>
+            </figure>
+            <figure class="project-video">
+              <video src="assets/video/pink-shorts-fold.mp4" poster="assets/images/pink-shorts-fold.webp" width="1080" height="1920" muted playsinline controls preload="none" aria-label="LeHome pink shorts folding demo"></video>
+              <figcaption>Pink shorts fold</figcaption>
             </figure>
           </div>
         </article>
@@ -208,19 +227,21 @@
         <h2 class="section-heading" id="gallery-heading">Gallery</h2>
         <div class="lab-gallery">
           <figure class="gallery-ur5e">
-            <div class="photo-crop">
+            <a class="photo-crop image-zoom" href="assets/images/aakash-ur5e.webp" aria-label="Enlarge the UR5e lab photo">
               <img src="assets/images/aakash-ur5e.webp" alt="Aakash waves from behind a UR5e robot arm and a table of test objects." width="1440" height="1080" loading="lazy">
-            </div>
+            </a>
             <figcaption><span class="photo-label">In the lab · UR5e</span><span>The arm insisted on the foreground.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/images/team-abhiyaan.webp" width="1100" height="1466" loading="lazy" alt="Team Abhiyaan poses with its autonomous vehicle and medals at KPIT Sparkle.">
+            <a class="image-zoom" href="assets/images/team-abhiyaan.webp" aria-label="Enlarge the Team Abhiyaan photo">
+              <img src="assets/images/team-abhiyaan.webp" width="1100" height="1466" loading="lazy" alt="Team Abhiyaan poses with its autonomous vehicle and medals at KPIT Sparkle.">
+            </a>
             <figcaption>Team Abhiyaan at KPIT Sparkle.</figcaption>
           </figure>
           <figure>
-            <div class="photo-crop">
+            <a class="photo-crop image-zoom" href="assets/images/lab-beanbag.webp" aria-label="Enlarge the beanbag lab photo">
               <img src="assets/images/lab-beanbag.webp" width="1000" height="1339" loading="lazy" alt="Aakash lies on a beanbag beside a robot, using a mouse on an open notebook.">
-            </div>
+            </a>
             <figcaption>Hardware debugging, horizontal edition.</figcaption>
           </figure>
         </div>
@@ -242,6 +263,14 @@
       </nav>
     </div>
   </footer>
+
+  <dialog class="image-dialog" id="image-dialog" aria-label="Enlarged image">
+    <form method="dialog" class="image-dialog-controls">
+      <button type="button" aria-pressed="false">Actual size</button>
+      <button type="submit" autofocus>Close</button>
+    </form>
+    <div class="image-dialog-preview" role="region" aria-label="Image preview" tabindex="0"></div>
+  </dialog>
 
   <template id="audio-controls-template">
     <div class="audio-controls">
