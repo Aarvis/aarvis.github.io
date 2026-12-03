@@ -389,8 +389,6 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
   align-items: start;
   gap: clamp(1.25rem, 3vw, 2.5rem);
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
 }
 
 .snorbyte-model h4 { margin: 0; font-size: 1.25rem; line-height: 1.15; letter-spacing: -.025em; }
