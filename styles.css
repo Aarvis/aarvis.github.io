@@ -363,7 +363,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 
 .experience-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, .28fr) minmax(0, .72fr);
   gap: 1.25rem;
   list-style: none;
   padding: 0;
@@ -379,6 +379,34 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 .experience-list p { margin-top: .55rem; color: var(--muted); }
 .experience-list a { color: var(--accent); }
 .experience-list a:hover { color: var(--accent-hover); }
+
+.spaces-project {
+  display: grid;
+  grid-template-columns: minmax(0, .33fr) minmax(0, .67fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.spaces-demos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.5rem, 1vw, .85rem);
+}
+
+.spaces-demos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 20 / 39;
+  border-radius: .5rem;
+  background: var(--dark);
+}
+
+.spaces-demos figcaption {
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
 
 .gallery-section { border-top: 1px solid var(--line); }
 
@@ -438,6 +466,7 @@ html:has(#demo-dialog[open]) { overflow: hidden; }
 
 @media (max-width: 58rem) {
   .wrap { width: calc(100% - 4rem); }
+  .spaces-project { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 49rem) {
