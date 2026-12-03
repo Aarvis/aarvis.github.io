@@ -319,7 +319,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 
 .garment-demos video { aspect-ratio: 9 / 16; object-fit: contain; }
 
-.project-leaderboard { grid-column: 1 / -1; justify-self: center; width: min(100%, 46rem); }
+.origami-media { display: grid; align-items: start; gap: 1rem; }
 .project-leaderboard img { width: 100%; height: auto; border-radius: .55rem; }
 
 .hustles-section { background: #efedf8; border-top: 1px solid var(--line); }
@@ -612,6 +612,7 @@ html:has(.image-dialog[open]) { overflow: hidden; }
   .wrap { width: calc(100% - 2.5rem); }
   .hero { padding-block: 3.1rem 2.45rem; }
   .project-card { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .origami-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
   .lab-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-ur5e { grid-column: 1 / -1; }
 }

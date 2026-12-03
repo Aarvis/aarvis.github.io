@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=project-details">
+  <link rel="stylesheet" href="styles.css?v=challenge-layout">
   <script src="script.js?v=project-details" defer></script>
   <script src="audio-player.js" defer></script>
 </head>
@@ -86,25 +86,26 @@
               <span class="project-tag project-award award-gold"><span class="award-medal" aria-hidden="true">1</span>1st place</span>
             </div>
             <h3 id="origami-heading">Robotic Origami Challenge</h3>
-            <p>I trained and deployed a long-horizon bimanual vision-tactile policy for folding a paper airplane with dexterous SHARPA hands. My policy completed three of five folds. The challenge drew 65 international teams, and only five of the 14 finalists completed a fold.</p>
-            <p>I trained a separate tactile encoder with a teacher–student architecture to produce useful embeddings when raw observations from the ten fingertip cameras were unavailable or unreliable.</p>
-            <p>I hand-annotated progress checkpoints in 50 roughly three-minute episodes. I aligned episodes with dynamic time warping using a weighted cost over per-frame DINO embeddings from the left head camera and both wrist cameras, together with tactile embeddings. I transferred the checkpoints to the remaining 600 episodes, trained a progress head on those labels, and explored appending its output tokens to the π0.5 prefix.</p>
-            <p>I also experimented with representing action chunks as cubic splines. I trained the action expert to denoise the spline coefficients and sampled commands from the resulting trajectories for the SHARPA controller.</p>
+            <p>My long-horizon bimanual vision-tactile policy completed three of five paper-airplane folds with dexterous SHARPA hands. The challenge drew 65 international teams, and five of the 14 finalists completed a fold.</p>
+            <p>I trained a separate teacher–student tactile encoder to handle missing or unreliable data from ten fingertip cameras. I hand-labeled progress checkpoints in 50 roughly three-minute episodes and transferred them to 600 more using weighted dynamic time warping on per-frame DINO embeddings from the left head camera and both wrist cameras, plus tactile embeddings.</p>
+            <p>I trained a progress head on those labels and tested adding its output tokens to the π0.5 prefix. I also represented actions as cubic splines, tested denoising their coefficients with the action expert, and sampled commands for the SHARPA controller.</p>
             <div class="project-links">
               <a href="https://robotic-origami-challenge.github.io/">Competition</a>
               <a href="https://x.com/BitRobotNetwork/status/2109723728825417840">BitRobot winner announcement</a>
             </div>
           </div>
-          <figure class="project-video">
-            <video src="assets/video/origami-demo.mp4?v=silent" poster="assets/images/origami-demo.webp" width="1920" height="1080" muted playsinline controls preload="none" aria-label="Robotic Origami Challenge paper-airplane demo"></video>
-            <figcaption>Origami demo</figcaption>
-          </figure>
-          <figure class="project-leaderboard">
-            <a class="image-zoom" href="assets/images/origami-leaderboard.jpg" aria-label="Enlarge the Origami Challenge leaderboard">
-              <img src="assets/images/origami-leaderboard.jpg" width="2918" height="1568" loading="lazy" alt="Official Robotic Origami Challenge leaderboard showing DUM-E in first place with 50 points.">
-            </a>
-            <figcaption>Official IROS 2026 leaderboard · BitRobot</figcaption>
-          </figure>
+          <div class="origami-media">
+            <figure class="project-video">
+              <video src="assets/video/origami-demo.mp4?v=silent" poster="assets/images/origami-demo.webp" width="1920" height="1080" muted playsinline controls preload="none" aria-label="Robotic Origami Challenge paper-airplane demo"></video>
+              <figcaption>Origami demo</figcaption>
+            </figure>
+            <figure class="project-leaderboard">
+              <a class="image-zoom" href="assets/images/origami-leaderboard.jpg" aria-label="Enlarge the Origami Challenge leaderboard">
+                <img src="assets/images/origami-leaderboard.jpg" width="2918" height="1568" loading="lazy" alt="Official Robotic Origami Challenge leaderboard showing DUM-E in first place with 50 points.">
+              </a>
+              <figcaption>Leaderboard · BitRobot</figcaption>
+            </figure>
+          </div>
         </article>
 
         <article class="project-card" aria-labelledby="lehome-heading">
@@ -115,9 +116,8 @@
               <span class="project-tag project-award award-bronze">3rd place · Simulation round</span>
             </div>
             <h3 id="lehome-heading">LeHome Challenge</h3>
-            <p>I trained and submitted a bimanual garment-folding policy without access to the target robot. I built a pipeline to collect 8.4 hours of human folding demonstrations across varied starting garment configurations, then co-trained π0.5 on that data and the organizers’ real-robot and simulation demonstrations.</p>
-            <p>I used <a href="https://judyye.github.io/haptic-www/">HaPTIC</a> to extract each wrist’s 3D position and orientation over time in the top-camera frame. I trained a resampler to compress visual embeddings and a future-latent predictor to forecast how those embeddings would evolve. I appended the predicted representation to the π0.5 prefix as additional tokens to condition the action expert.</p>
-            <p>In some finals runs, the policy showed emergent recovery behavior by attempting to reposition garments and resume folding from unusual configurations.</p>
+            <p>I trained and submitted a π0.5 policy for bimanual garment folding without access to the target robot. I collected 8.4 hours of human demonstrations across varied starting configurations with a custom pipeline, then co-trained the policy on this data and the organizers’ real-robot and simulation demonstrations.</p>
+            <p>I used <a href="https://judyye.github.io/haptic-www/">HaPTIC</a> to track each wrist’s 3D position and orientation in the top-camera frame. I trained a resampler and future-latent predictor, then appended the predicted visual latents as prefix tokens to condition the action expert. In some finals runs, the policy showed emergent recovery by trying to reposition garments and resume folding.</p>
             <div class="project-links">
               <a href="https://github.com/Aarvis/lehome-icra2026-3rd-place-solution">Open-source implementation</a>
               <a href="https://huggingface.co/collections/aarvis/dum-e-lehome2026-3rd-place-datasets-and-weights">Open datasets</a>
