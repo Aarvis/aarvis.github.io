@@ -33,16 +33,16 @@
     const carrier = toggle.querySelector('.theme-carrier');
     const bulb = toggle.querySelector('.theme-bulb');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const shoulder = { x: 72, y: 43 };
+    const shoulder = { x: 75, y: 43 };
     const linkLength = 20.5;
     const seatedAt = .94;
     const poses = [
-      { at: 0, x: 43, y: 28, angle: -16 },
-      { at: .22, x: 53, y: 17, angle: -12 },
-      { at: .56, x: 86, y: 12, angle: 8 },
-      { at: .76, x: 112, y: 21, angle: -23 },
-      { at: seatedAt, x: 112, y: 28, angle: 0 },
-      { at: 1, x: 112, y: 28, angle: 0 },
+      { at: 0, x: 45, y: 28, angle: -16 },
+      { at: .22, x: 55, y: 17, angle: -12 },
+      { at: .56, x: 84, y: 12, angle: 8 },
+      { at: .76, x: 105, y: 21, angle: -23 },
+      { at: seatedAt, x: 105, y: 28, angle: 0 },
+      { at: 1, x: 105, y: 28, angle: 0 },
     ];
     let progress = prefersDark() ? 0 : 1;
     let animationFrame;

@@ -134,13 +134,19 @@ a:hover { color: var(--accent); }
 .theme-toggle:hover { border-color: var(--accent); background: var(--surface-tinted); }
 .theme-toggle svg { width: 100%; height: 100%; }
 
-.theme-night, .theme-day, .theme-fixture { color: var(--muted); }
+.theme-night, .theme-day, .theme-fixture, .theme-socket { color: var(--muted); }
 .theme-toggle[aria-checked='true'] .theme-night { color: #b9ccff; }
 .theme-toggle[data-bulb-lit] .theme-day { color: #995a00; }
 .theme-night, .theme-day { transition: color .2s; }
+.theme-star { fill: currentColor; stroke: none; }
+.theme-toggle[aria-checked='true'] .theme-crescent { fill: #b9ccff42; }
+.theme-toggle[data-bulb-lit] .theme-sun-disc { fill: #ffda76; }
 .theme-arm { stroke-width: 4.8; }
 .theme-joint { fill: var(--surface-soft); }
 .theme-gripper { stroke-width: 1.8; }
+.theme-socket-body { fill: var(--surface-tinted); }
+.theme-socket-ribs { stroke-width: 1.15; }
+.theme-socket-opening { fill: var(--surface); }
 .theme-bulb { stroke: var(--muted); }
 .theme-glass { fill: var(--surface-tinted); transition: fill .18s, filter .18s; }
 .theme-base { fill: var(--surface); }
