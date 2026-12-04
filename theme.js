@@ -28,21 +28,43 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('#theme-toggle');
+    const mechanism = toggle.querySelector('.theme-mechanism');
+    const choices = [...toggle.querySelectorAll('[data-theme-choice]')];
     const arm = toggle.querySelector('.theme-arm');
     const elbow = toggle.querySelector('.theme-elbow');
     const carrier = toggle.querySelector('.theme-carrier');
     const bulb = toggle.querySelector('.theme-bulb');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const shoulder = { x: 75, y: 43 };
-    const linkLength = 20.5;
+    const upperLength = 29;
+    const forearmLength = 16;
     const seatedAt = .94;
+
+    // Use the upper elbow solution so both rigid links stay above the base.
+    function raisedPose(at, x, y, angle) {
+      const dx = x - shoulder.x;
+      const dy = y - shoulder.y;
+      const distance = Math.hypot(dx, dy);
+      const along = (upperLength ** 2 - forearmLength ** 2 + distance ** 2) / (2 * distance);
+      const bend = Math.sqrt(upperLength ** 2 - along ** 2);
+      const elbowX = shoulder.x + (dx * along + Math.sign(dx) * dy * bend) / distance;
+      const elbowY = shoulder.y + (dy * along - Math.abs(dx) * bend) / distance;
+      return {
+        at,
+        upper: Math.atan2(elbowY - shoulder.y, elbowX - shoulder.x),
+        forearm: Math.atan2(y - elbowY, x - elbowX),
+        angle,
+      };
+    }
+
+    const seatedPose = raisedPose(seatedAt, 105, 28, 0);
     const poses = [
-      { at: 0, x: 45, y: 28, angle: -16 },
-      { at: .22, x: 55, y: 17, angle: -12 },
-      { at: .56, x: 84, y: 12, angle: 8 },
-      { at: .76, x: 105, y: 21, angle: -23 },
-      { at: seatedAt, x: 105, y: 28, angle: 0 },
-      { at: 1, x: 105, y: 28, angle: 0 },
+      raisedPose(0, 45, 28, -16),
+      raisedPose(.18, 49, 21, -12),
+      { at: .48, upper: -Math.PI / 2, forearm: Math.PI / 2, angle: 0 },
+      raisedPose(.76, 105, 21, -23),
+      seatedPose,
+      { ...seatedPose, at: 1 },
     ];
     let progress = prefersDark() ? 0 : 1;
     let animationFrame;
@@ -53,19 +75,14 @@
       const to = poses[nextIndex];
       const t = (progress - from.at) / (to.at - from.at);
       const ease = t * t * (3 - 2 * t);
-      const x = from.x + (to.x - from.x) * ease;
-      const y = from.y + (to.y - from.y) * ease;
+      const upper = from.upper + (to.upper - from.upper) * ease;
+      const forearm = from.forearm + (to.forearm - from.forearm) * ease;
       const angle = from.angle + (to.angle - from.angle) * ease;
-      const handX = x - 6;
-      const dx = handX - shoulder.x;
-      const dy = y - shoulder.y;
-      const distance = Math.hypot(dx, dy);
-
-      // The elbow is the intersection of two equal-length links.
-      const bend = Math.sqrt(Math.max(0, linkLength ** 2 - (distance / 2) ** 2)) / distance;
-      const elbowX = shoulder.x + dx / 2 - dy * bend;
-      const elbowY = shoulder.y + dy / 2 + dx * bend;
-      arm.setAttribute('points', `${shoulder.x},${shoulder.y} ${elbowX},${elbowY} ${handX},${y}`);
+      const elbowX = shoulder.x + upperLength * Math.cos(upper);
+      const elbowY = shoulder.y + upperLength * Math.sin(upper);
+      const x = elbowX + forearmLength * Math.cos(forearm);
+      const y = elbowY + forearmLength * Math.sin(forearm);
+      arm.setAttribute('points', `${shoulder.x},${shoulder.y} ${elbowX},${elbowY} ${x},${y}`);
       elbow.setAttribute('cx', elbowX);
       elbow.setAttribute('cy', elbowY);
       carrier.setAttribute('transform', `translate(${x} ${y})`);
@@ -78,7 +95,11 @@
 
     function updateToggle() {
       const dark = prefersDark();
-      toggle.setAttribute('aria-checked', String(dark));
+      mechanism.setAttribute('aria-checked', String(dark));
+      const selected = dark ? 'dark' : 'light';
+      for (const choice of choices) {
+        choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === selected));
+      }
       cancelAnimationFrame(animationFrame);
       const target = dark ? 0 : 1;
       if (reducedMotion.matches || progress === target) {
@@ -103,14 +124,19 @@
     toggle.hidden = false;
     systemDark.addEventListener('change', updateToggle);
     reducedMotion.addEventListener('change', updateToggle);
-    toggle.addEventListener('click', () => {
-      preference = prefersDark() ? 'light' : 'dark';
+    function selectTheme(theme) {
+      preference = theme;
       try {
         localStorage.setItem(storageKey, preference);
       } catch {
         // The selected theme still applies for the current page.
       }
       updateToggle();
-    });
+    }
+
+    mechanism.addEventListener('click', () => selectTheme(prefersDark() ? 'light' : 'dark'));
+    for (const choice of choices) {
+      choice.addEventListener('click', () => selectTheme(choice.dataset.themeChoice));
+    }
   });
 })();
