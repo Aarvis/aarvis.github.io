@@ -1,18 +1,17 @@
 (() => {
   const root = document.documentElement;
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
   const storageKey = 'portfolio-theme';
-  let preference;
+  let preference = 'light';
 
   try {
-    preference = localStorage.getItem(storageKey);
+    if (localStorage.getItem(storageKey) === 'dark') preference = 'dark';
   } catch {
-    // Use the system preference when browser storage is unavailable.
+    // Keep light mode when browser storage is unavailable.
   }
 
   function prefersDark() {
-    return preference === 'dark' || (preference !== 'light' && systemDark.matches);
+    return preference === 'dark';
   }
 
   function applyTheme(dark) {
@@ -122,7 +121,6 @@
 
     updateToggle();
     toggle.hidden = false;
-    systemDark.addEventListener('change', updateToggle);
     reducedMotion.addEventListener('change', updateToggle);
     function selectTheme(theme) {
       preference = theme;

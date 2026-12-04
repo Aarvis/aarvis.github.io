@@ -97,13 +97,13 @@ a:hover { color: var(--accent); }
 
 .header-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   min-height: 4.5rem;
   gap: clamp(.75rem, 2vw, 1.5rem);
 }
 
-.social-links { display: flex; justify-self: start; align-items: center; gap: .15rem; }
+.social-links { display: flex; align-items: center; gap: .15rem; }
 
 .social-links a {
   display: grid;
@@ -173,7 +173,7 @@ a:hover { color: var(--accent); }
 .theme-toggle[data-bulb-lit] .theme-bulb { stroke: #895200; }
 .theme-toggle[data-bulb-lit] .theme-rays { opacity: 1; }
 
-.site-nav { grid-column: 3; justify-self: end; }
+.site-nav { grid-column: 2; justify-self: end; }
 
 .site-nav, .site-footer nav {
   display: flex;
@@ -188,7 +188,7 @@ a:hover { color: var(--accent); }
   text-decoration: none;
 }
 
-.site-nav a:not(.header-cv) { padding-block: .5rem; }
+.site-nav > a:not(.header-cv) { padding-block: .5rem; }
 
 .header-cv {
   display: inline-flex;
@@ -720,18 +720,19 @@ html:has(.image-dialog[open]) { overflow: hidden; }
   .gallery-ur5e { grid-column: 1 / -1; }
 }
 
-@media (min-width: 56rem) {
-  .header-inner { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-}
-
-@media (max-width: 42rem) {
-  .header-inner { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; gap: .45rem .55rem; padding-block: .65rem; }
-  .site-nav { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; gap: .5rem; }
+@media (max-width: 49rem) {
+  .header-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: .35rem; padding-block: .65rem; }
+  .site-nav { grid-column: 1; justify-self: stretch; justify-content: space-between; gap: .25rem .35rem; }
+  .social-links a { width: 2rem; }
   .theme-toggle { grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem; width: clamp(9.75rem, 47vw, 12rem); }
 }
 
-@media (max-width: 22rem) {
-  .social-links a { width: 2.25rem; }
+@media (max-width: 26rem) {
+  .site-nav { column-gap: .25rem; }
+  .site-nav > a { font-size: .875rem; }
+  .social-links a { width: 1.75rem; }
+  .header-cv { padding-inline: .45rem; }
+  .header-cv .pdf-label { display: none; }
 }
 
 @media (max-width: 32rem) {
