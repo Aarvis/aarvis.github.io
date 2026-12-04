@@ -317,7 +317,6 @@ h1 {
   overflow: hidden;
 }
 
-.hero-intro .read-preview { -webkit-line-clamp: 3; }
 .read-more[open] .read-preview, .read-more[open] .read-more-label, .read-more:not([open]) .read-less-label { display: none; }
 
 .read-action {
@@ -395,7 +394,10 @@ h3 { font-size: clamp(1.25rem, 2.15vw, 1.875rem); letter-spacing: -.045em; }
 .project-status { background: transparent; border: 1px solid currentColor; }
 .workshop-status { color: var(--workshop-accent); }
 
-.project-copy h3:not(.project-tag) { margin-top: .55rem; }
+.project-copy h3 {
+  margin-top: .55rem;
+  font-size: clamp(1.125rem, 1.75vw, 1.55rem);
+}
 .project-copy > p:not(.project-tag) { margin-top: .8rem; color: var(--project-text); }
 .project-credit { line-height: 1.45; }
 
@@ -412,7 +414,7 @@ h3 { font-size: clamp(1.25rem, 2.15vw, 1.875rem); letter-spacing: -.045em; }
   background: var(--dark);
 }
 
-.project-video figcaption, .project-leaderboard figcaption {
+.project-video figcaption {
   margin-top: .35rem;
   color: var(--project-text);
   font-size: .875rem;
@@ -451,7 +453,7 @@ h3 { font-size: clamp(1.25rem, 2.15vw, 1.875rem); letter-spacing: -.045em; }
 
 .teaching-entry { padding-top: .8rem; border-top: 1px solid var(--line); }
 .teaching-dates { margin-top: .3rem; color: var(--muted); font: .875rem/1.5 var(--mono); }
-.teaching-courses { margin: 0 0 .5rem; padding-inline-start: 1.2rem; }
+.teaching-courses { margin: .45rem 0 .5rem; padding-inline-start: 1.2rem; }
 
 .hustles-section { background: var(--hustles-bg); border-top: 1px solid var(--line); }
 
@@ -479,7 +481,7 @@ h3 { font-size: clamp(1.25rem, 2.15vw, 1.875rem); letter-spacing: -.045em; }
 
 .snorbyte-model {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, 21rem));
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
   align-items: start;
   gap: clamp(.85rem, 2vw, 1.5rem);
   margin-top: clamp(1.05rem, 2vw, 1.6rem);
@@ -596,12 +598,14 @@ h3 { font-size: clamp(1.25rem, 2.15vw, 1.875rem); letter-spacing: -.045em; }
 
 .spaces-project {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, 20rem));
+  grid-template-columns: minmax(0, .4fr) minmax(0, .6fr);
   align-items: start;
   gap: .65rem clamp(.85rem, 2vw, 1.5rem);
 }
 
 .spaces-project > h3 { grid-column: 1 / -1; }
+.spaces-copy > p:first-child { margin-top: 0; }
+.spaces-copy > p + p { margin-top: .75rem; }
 .spaces-copy strong { white-space: nowrap; }
 
 .spaces-demos {
@@ -703,14 +707,14 @@ html:has(.image-dialog[open]) { overflow: hidden; }
 
 @media (max-width: 58rem) {
   .wrap { width: calc(100% - 4rem); }
+  .spaces-project { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 49rem) {
   .hero-grid { grid-template-columns: clamp(8rem, 24vw, 11.5rem) minmax(0, 1fr); }
   .hero-portrait img { object-position: 65% 55%; transform: scale(1.6); }
 
-  .snorbyte-model, .spaces-project { grid-template-columns: minmax(0, 1fr); }
-  .snorbyte-media, .spaces-demos { width: min(88%, 20rem); }
+  .snorbyte-model { grid-template-columns: minmax(0, 1fr); }
 
   .snorbyte-model .project-links {
     display: grid;
