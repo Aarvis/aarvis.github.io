@@ -310,8 +310,8 @@ h1 {
 
 h2 {
   margin-top: .5rem;
-  font-size: clamp(2.65rem, 5vw, 4.45rem);
-  letter-spacing: -.075em;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  letter-spacing: -.06em;
 }
 
 h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
