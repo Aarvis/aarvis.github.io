@@ -259,16 +259,13 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
   border-radius: .35rem;
   background: var(--project-tag-background);
   color: var(--project-accent);
+  font-weight: 700;
 }
 
 .project-tags { display: flex; flex-wrap: wrap; gap: .35rem .45rem; align-items: center; }
 
-.project-award {
-  display: inline-flex;
-  align-items: center;
-  gap: .3rem;
+.project-award, .project-status {
   font-family: inherit;
-  font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -276,21 +273,10 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 .award-gold { background: #f8e6b3; color: #563800; }
 .award-bronze { background: #80502f; color: #fff7ef; }
 
-.award-medal {
-  display: inline-grid;
-  place-items: center;
-  width: 1.15rem;
-  height: 1.15rem;
-  border: 1px solid #a77516;
-  border-radius: 50%;
-  background: #f4c354;
-  font-size: .75rem;
-  line-height: 1;
-}
+.project-status { background: transparent; border: 1px solid currentColor; }
 
 .project-copy h3:not(.project-tag) { margin-top: .55rem; }
 .project-copy > p:not(.project-tag) { margin-top: .8rem; color: var(--project-text); }
-.project-note { font: .875rem/1.45 var(--mono); }
 
 .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1.05rem; margin-top: 1.15rem; }
 .project-links a, .project-copy p a { color: var(--project-accent, var(--accent)); font-weight: 700; }

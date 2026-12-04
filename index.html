@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=challenge-layout">
+  <link rel="stylesheet" href="styles.css?v=conference-labels">
   <script src="script.js?v=project-details" defer></script>
   <script src="audio-player.js" defer></script>
 </head>
@@ -67,10 +67,12 @@
       <div class="project-grid">
         <article class="project-card feature" aria-labelledby="giva-heading">
           <div class="project-copy">
-            <h3 class="project-tag" id="giva-heading">RSS 2027</h3>
+            <div class="project-tags">
+              <h3 class="project-tag" id="giva-heading">RSS 2027</h3>
+              <p class="project-tag project-status">Extended abstract submitted to RSS 2027</p>
+            </div>
             <p>Co-developed GIVA, a task and motion planning framework that verifies user intent and physical feasibility before a robot executes any language instruction.</p>
             <p>My contribution focused on implementing geometric feasibility checks for grasps, placements, and motion, and propagating updated scene states across the long-horizon plan. This lets the system identify where and why a plan fails or how a feasible plan can be executed.</p>
-            <p class="project-note">Extended abstract submitted to RSS 2027</p>
           </div>
           <figure class="project-video">
             <video src="assets/video/ur5e-demo.mp4?v=silent" poster="assets/images/ur5e-demo.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Long-horizon manipulation on the UR5e"></video>
@@ -82,7 +84,7 @@
           <div class="project-copy">
             <div class="project-tags">
               <span class="project-tag">IROS 2026</span>
-              <span class="project-tag project-award award-gold"><span class="award-medal" aria-hidden="true">1</span>1st place</span>
+              <span class="project-tag project-award award-gold">1st place</span>
             </div>
             <h3 id="origami-heading">Robotic Origami Challenge</h3>
             <p>My long-horizon bimanual vision-tactile policy completed three of five paper-airplane folds with dexterous SHARPA hands. The challenge drew 65 international teams, and five of the 14 finalists completed a fold.</p>
