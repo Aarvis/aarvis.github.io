@@ -335,15 +335,16 @@ h1 {
 .read-more > summary:hover .read-action { text-decoration: underline; }
 .read-body { margin-top: .35rem; }
 .read-body > p + p { margin-top: .65rem; }
-.read-body > .project-links { margin-top: .65rem; }
+.read-body > .project-links, .project-copy > .project-links { margin-top: .65rem; }
 
 .header-cv:hover { border-color: var(--accent); }
 
 .work-section, .teaching-section, .hustles-section, .gallery-section { padding-block: clamp(1.9rem, 3.75vw, 3.3rem); }
-.work-section { padding-block-start: clamp(1.6rem, 3vw, 2.75rem); }
+.work-section { padding-block: clamp(1.15rem, 2.45vw, 2rem) clamp(1.35rem, 2.55vw, 2.25rem); }
 .teaching-section { padding-block-start: 0; }
 
 .section-heading { margin-bottom: 1.1rem; }
+.work-section .section-heading { margin-bottom: .85rem; }
 
 h2 {
   margin-top: .5rem;
@@ -353,7 +354,7 @@ h2 {
 
 h3 { font-size: clamp(1.25rem, 2.15vw, 1.875rem); letter-spacing: -.045em; }
 
-.project-grid { display: grid; gap: .85rem; }
+.project-grid { display: grid; gap: .65rem; }
 
 .project-card {
   --project-text: var(--muted);
@@ -362,8 +363,8 @@ h3 { font-size: clamp(1.25rem, 2.15vw, 1.875rem); letter-spacing: -.045em; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, min(40%, 21rem));
   align-items: start;
-  gap: clamp(.85rem, 2vw, 1.6rem);
-  padding: clamp(.9rem, 2vw, 1.5rem);
+  gap: clamp(.7rem, 1.7vw, 1.35rem);
+  padding: clamp(.7rem, 1.35vw, 1.05rem);
   border: 1px solid var(--line);
   border-radius: .75rem;
   background: var(--surface);
@@ -398,7 +399,7 @@ h3 { font-size: clamp(1.25rem, 2.15vw, 1.875rem); letter-spacing: -.045em; }
   margin-top: .55rem;
   font-size: clamp(1.125rem, 1.75vw, 1.55rem);
 }
-.project-copy > p:not(.project-tag) { margin-top: .8rem; color: var(--project-text); }
+.project-copy > p:not(.project-tag) { margin-top: .62rem; color: var(--project-text); }
 .project-credit { line-height: 1.45; }
 
 .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1.05rem; margin-top: 1.15rem; }
@@ -447,8 +448,6 @@ h3 { font-size: clamp(1.25rem, 2.15vw, 1.875rem); letter-spacing: -.045em; }
 }
 
 .garment-demos video { aspect-ratio: 9 / 16; object-fit: contain; }
-
-.origami-video { width: 56%; }
 
 .teaching-entry { padding-top: .8rem; border-top: 1px solid var(--line); }
 .teaching-dates { margin-top: .3rem; color: var(--muted); font: .875rem/1.5 var(--mono); }
@@ -743,7 +742,6 @@ html:has(.image-dialog[open]) { overflow: hidden; }
   .wrap { width: calc(100% - 2.5rem); }
   .project-card { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .project-card > :not(.project-copy) { width: min(88%, 20rem); }
-  .project-card > .origami-video { width: min(43%, 10rem); }
   .lab-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
   .lab-gallery .gallery-ur5e img { aspect-ratio: 3 / 4; }
 }
