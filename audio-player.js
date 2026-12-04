@@ -30,13 +30,18 @@ for (const sample of audioSamples) {
   const time = sample.querySelector('.audio-time');
   const name = audio.getAttribute('aria-label');
   const peaks = sample.dataset.waveform.split(',').map(Number);
-  const colors = getComputedStyle(sample);
-  const playedColor = colors.getPropertyValue('--accent').trim();
-  const trackColor = colors.getPropertyValue('--waveform-track').trim();
   const barStep = canvas.width / peaks.length;
   const barWidth = barStep * .66;
+  let playedColor;
+  let trackColor;
   let duration = Number(sample.dataset.duration);
   let animation = 0;
+
+  function readWaveformColors() {
+    const colors = getComputedStyle(sample);
+    playedColor = colors.getPropertyValue('--accent').trim();
+    trackColor = colors.getPropertyValue('--waveform-track').trim();
+  }
 
   function drawProgress(timestamp = 0) {
     const current = Math.min(audio.currentTime, duration);
@@ -120,8 +125,13 @@ for (const sample of audioSamples) {
   audio.addEventListener('pause', updatePlayback);
   audio.addEventListener('ended', updatePlayback);
   audio.addEventListener('error', showNativeControls);
+  document.addEventListener('portfolio-theme-change', () => {
+    readWaveformColors();
+    drawProgress();
+  });
 
   audio.after(controls);
+  readWaveformColors();
   updateDuration();
   updatePlayback();
   if (audio.error) showNativeControls();
