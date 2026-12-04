@@ -8,6 +8,29 @@ if (siteHeader && 'ResizeObserver' in window) {
   new ResizeObserver(updateHeaderHeight).observe(siteHeader);
 }
 
+for (const button of document.querySelectorAll('.project-expand')) {
+  const description = document.getElementById(button.getAttribute('aria-controls'));
+
+  const updateControl = () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    description.classList.add('is-clamped');
+    button.hidden = description.scrollHeight <= description.clientHeight + 1;
+    if (expanded && !button.hidden) description.classList.remove('is-clamped');
+  };
+
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(expanded));
+    button.textContent = expanded ? 'Show less' : 'Read more';
+    description.classList.toggle('is-clamped', !expanded);
+  });
+
+  updateControl();
+  document.fonts?.ready.then(updateControl);
+  if ('ResizeObserver' in window) new ResizeObserver(updateControl).observe(description);
+  else window.addEventListener('resize', updateControl);
+}
+
 const projectVideos = document.querySelectorAll('#work video');
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
