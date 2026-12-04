@@ -38,7 +38,9 @@
   --dark: #181529;
   --dark-muted: #d0cadd;
   --dark-accent: #c7b9ff;
+  --site-header-height: calc(4.5rem + 1px);
   --mono: 'IBM Plex Mono', Consolas, monospace;
+  scroll-padding-block-start: calc(var(--site-header-height) + .5rem);
   font-family: 'Space Grotesk', system-ui, sans-serif;
   line-height: 1.55;
   color: var(--ink);
@@ -93,7 +95,13 @@ a:hover { color: var(--accent); }
 
 .skip-link:focus { color: white; transform: translateY(0); }
 
-.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
 
 .header-inner {
   display: grid;
@@ -721,6 +729,7 @@ html:has(.image-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 49rem) {
+  :root { --site-header-height: 8rem; }
   .header-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: .35rem; padding-block: .65rem; }
   .site-nav { grid-column: 1; justify-self: stretch; justify-content: space-between; gap: .25rem .35rem; }
   .social-links a { width: 2rem; }

@@ -1,3 +1,13 @@
+const siteHeader = document.querySelector('.site-header');
+
+if (siteHeader && 'ResizeObserver' in window) {
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty('--site-header-height', `${siteHeader.offsetHeight}px`);
+  };
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+}
+
 const projectVideos = document.querySelectorAll('#work video');
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
