@@ -28,6 +28,25 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   projectVideos.forEach(video => observer.observe(video));
 }
 
+const workshopPreview = document.querySelector('.workshop-preview');
+
+workshopPreview?.addEventListener('click', event => {
+  if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const videoId = new URL(workshopPreview.href).searchParams.get('v');
+  if (!videoId) return;
+  event.preventDefault();
+
+  const player = document.createElement('iframe');
+  player.title = 'IROS 2026 workshop talk on robotic garment folding';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&playsinline=1`;
+  workshopPreview.querySelector('video').pause();
+  workshopPreview.replaceWith(player);
+  player.focus({ preventScroll: true });
+});
+
 const imageDialog = document.querySelector('#image-dialog');
 
 if (typeof imageDialog?.showModal === 'function') {

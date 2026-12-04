@@ -282,7 +282,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 .project-links a, .project-copy p a { color: var(--project-accent, var(--accent)); font-weight: 700; }
 .project-links a:hover, .project-copy p a:hover { color: var(--accent-hover); }
 
-.project-video video {
+.project-video video, .workshop-video iframe {
   display: block;
   width: 100%;
   height: auto;
@@ -296,6 +296,25 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
   color: var(--project-text);
   font-size: .875rem;
 }
+
+.workshop-preview { display: block; position: relative; border-radius: .55rem; }
+.workshop-preview video, .workshop-video iframe { min-height: 200px; border: 0; }
+.workshop-preview video { object-fit: contain; }
+
+.workshop-play {
+  position: absolute;
+  right: .65rem;
+  bottom: .65rem;
+  max-width: calc(100% - 1.3rem);
+  padding: .5rem .75rem;
+  border-radius: .4rem;
+  background: var(--dark);
+  color: white;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.workshop-preview:hover .workshop-play, .workshop-preview:focus-visible .workshop-play { background: var(--accent); }
 
 .garment-demos {
   display: grid;

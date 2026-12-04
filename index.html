@@ -17,8 +17,8 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=conference-labels">
-  <script src="script.js?v=project-details" defer></script>
+  <link rel="stylesheet" href="styles.css?v=workshop-talk">
+  <script src="script.js?v=workshop-talk" defer></script>
   <script src="audio-player.js" defer></script>
 </head>
 <body>
@@ -107,6 +107,27 @@
               <figcaption>Leaderboard · BitRobot</figcaption>
             </figure>
           </div>
+        </article>
+
+        <article class="project-card" id="workshop-talk" aria-labelledby="workshop-heading">
+          <div class="project-copy">
+            <div class="project-tags"><span class="project-tag">IROS 2026</span></div>
+            <h3 id="workshop-heading">Deformable Object Manipulation Workshop Talk</h3>
+            <p>Invited by workshop organizer Dr. Alberta Longhini (Stanford IPRL), I presented my third-place garment-folding solution in the LeHome Challenge Top 3 session.</p>
+            <p>I explained how I trained π0.5 without access to the target robot by combining human, simulation, and real-robot demonstrations and conditioning the policy on predicted future visual states.</p>
+            <div class="project-links">
+              <a href="https://deformable-workshop.github.io/iros2026/">Workshop program</a>
+              <a href="https://www.linkedin.com/posts/aarvis_icra2026-activity-7476267133404856320-641h">LinkedIn write-up</a>
+              <a href="https://github.com/Aarvis/lehome-icra2026-3rd-place-solution">GitHub implementation</a>
+            </div>
+          </div>
+          <figure class="project-video workshop-video">
+            <a class="workshop-preview" href="https://www.youtube.com/watch?v=I-kmh-WkvTk">
+              <video src="assets/video/iros-workshop-preview.mp4" poster="assets/images/iros-workshop-preview.webp" width="640" height="360" muted playsinline loop preload="none" aria-hidden="true"></video>
+              <span class="workshop-play">Play full talk with sound</span>
+            </a>
+            <figcaption><a href="https://www.youtube.com/watch?v=I-kmh-WkvTk">Watch on YouTube</a></figcaption>
+          </figure>
         </article>
 
         <article class="project-card" aria-labelledby="lehome-heading">
