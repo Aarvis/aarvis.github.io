@@ -71,6 +71,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body, h1, h2, h3, p, figure { margin: 0; }
+body { font-size: .9375rem; }
 
 img { display: block; max-width: 100%; }
 
@@ -281,7 +282,7 @@ a:hover { color: var(--accent); }
 h1, h2, h3 { font-weight: 700; line-height: 1.02; }
 
 h1 {
-  font-size: clamp(2.45rem, 4.95vw, 4.75rem);
+  font-size: clamp(2.125rem, 4.35vw, 3.75rem);
   letter-spacing: -.079em;
 }
 
@@ -297,7 +298,6 @@ h1 {
   max-width: 37rem;
   margin-top: 1.45rem;
   color: var(--muted);
-  font-size: 1.125rem;
   line-height: 1.48;
 }
 
@@ -363,7 +363,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 
 .project-copy h3:not(.project-tag) { margin-top: .55rem; }
 .project-copy > p:not(.project-tag) { margin-top: .8rem; color: var(--project-text); }
-.project-credit { font-size: .95rem; line-height: 1.45; }
+.project-credit { line-height: 1.45; }
 
 .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1.05rem; margin-top: 1.15rem; }
 .project-links a, .project-copy p a { color: var(--project-accent, var(--accent)); font-weight: 700; }
@@ -671,7 +671,6 @@ html:has(.image-dialog[open]) { overflow: hidden; }
 @media (max-width: 49rem) {
   .hero-grid { grid-template-columns: clamp(8rem, 24vw, 11.5rem) minmax(0, 1fr); }
   .hero-portrait img { object-position: 65% 55%; transform: scale(1.6); }
-  h1 { font-size: clamp(2.45rem, 7.2vw, 4.65rem); }
 
   .snorbyte-model { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 
@@ -728,8 +727,7 @@ html:has(.image-dialog[open]) { overflow: hidden; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .hero-portrait { width: clamp(3.75rem, 16.5vw, 4.75rem); aspect-ratio: 3 / 4; }
   .hero-portrait img { object-position: center; transform: scale(2.2); }
-  h1 { font-size: clamp(2.6rem, 10.5vw, 3rem); }
-  .hero-intro { margin-top: .9rem; font-size: 1rem; }
+  .hero-intro { margin-top: .9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
