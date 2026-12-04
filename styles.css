@@ -350,15 +350,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
   background: var(--surface);
 }
 
-.project-card.feature {
-  --project-text: var(--dark-muted);
-  --project-accent: var(--dark-accent);
-  --project-tag-background: #332b50;
-  align-items: center;
-  border-color: #2d2846;
-  background: var(--dark);
-  color: white;
-}
+.project-card.feature { align-items: center; }
 
 .project-tag {
   display: inline-block;
