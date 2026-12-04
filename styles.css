@@ -274,6 +274,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 .award-bronze { background: #80502f; color: #fff7ef; }
 
 .project-status { background: transparent; border: 1px solid currentColor; }
+.workshop-status { color: #265d52; }
 
 .project-copy h3:not(.project-tag) { margin-top: .55rem; }
 .project-copy > p:not(.project-tag) { margin-top: .8rem; color: var(--project-text); }
