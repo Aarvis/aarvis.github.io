@@ -298,7 +298,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); letter-spacing: -.06em; }
 }
 
 .workshop-preview { display: block; position: relative; border-radius: .55rem; }
-.workshop-preview video, .workshop-video iframe { min-height: 200px; border: 0; }
+.workshop-preview video, .workshop-video iframe { min-height: 200px; border: 1px solid var(--line); }
 .workshop-preview video { object-fit: contain; }
 
 .workshop-play {
