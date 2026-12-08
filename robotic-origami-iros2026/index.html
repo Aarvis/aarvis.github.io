@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How I trained a bimanual vision–tactile policy for the IROS 2026 Robotic Origami Challenge.">
+  <meta name="description" content="My first-person technical report on training DUM-E's vision–tactile policy for the IROS 2026 Robotic Origami Challenge.">
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=1">
   <script src="./script.js" defer></script>
 </head>
 <body>
@@ -17,8 +17,8 @@
     <nav class="nav" aria-label="Page sections">
       <a href="#summary">Quick Summary</a>
       <a href="#data">Data</a>
+      <a href="#planner">Planner</a>
       <a href="#training">Training</a>
-      <a href="#deployment">Deployment</a>
       <a href="#results">Results</a>
     </nav>
     <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden>
@@ -28,31 +28,29 @@
 
   <nav class="side-rail" aria-label="Detailed section navigation">
     <a href="#summary">Quick Summary</a>
-    <a href="#task">Task &amp; Setup</a>
-    <a href="#data">Demonstration Data</a>
+    <a href="#data">Annotations &amp; Data</a>
+    <a href="#planner">Planner &amp; Tactile Prefix</a>
     <a href="#training">Policy Training</a>
-    <a href="#deployment">Robot Deployment</a>
-    <a href="#results">Finals &amp; Results</a>
-    <a href="#lessons">Lessons &amp; Next Steps</a>
+    <a href="#replay">Replay Diagnostics</a>
+    <a href="#results">Robot Tests &amp; Finals</a>
+    <a href="#limits">Open Questions</a>
   </nav>
 
   <main id="top" tabindex="-1">
     <section class="hero" aria-labelledby="title">
       <div>
         <h1 id="title">Towards Folding a Paper Airplane with Dexterous Robotic Hands</h1>
-        <p class="quote">How I built DUM-E’s vision–tactile folding policy for IROS 2026.</p>
+        <p class="quote">How I trained DUM-E’s vision–tactile policy for the IROS 2026 Robotic Origami Challenge.</p>
         <p class="author"><a href="/">Aakash Arul Mozhi Nambi</a> · Team DUM-E</p>
         <p class="placement"><a href="https://x.com/BitRobotNetwork/status/2109723728825417840">1st place · 50/100 in the finals</a></p>
-        <p class="lede">At the IROS 2026 Robotic Origami Challenge in Pittsburgh, I trained a bimanual policy for a paper-airplane folding task. A small slip or a misplaced crease early in the sequence could change what the robot had to do several actions later.</p>
-        <p class="lede">I focused on handling unreliable fingertip observations, tracking progress through a long demonstration, and representing coordinated actions for two dexterous hands.</p>
-        <p class="draft-note"><strong>Working draft.</strong> Detailed run logs, ablations, and deployment notes are forthcoming.</p>
+        <p class="lede">A paper airplane forces a robot to commit to its earlier actions. If one corner slips or a crease lands a few millimeters off, the next grasp starts from a different shape. At IROS 2026, I used teleoperation demonstrations to train a bimanual policy for this task on the organizers’ Sharpa hands.</p>
+        <p class="lede">I tried to give the policy an estimate of where it was in the fold sequence, a tactile input that could survive missing fingertip images, and a way to predict coordinated motions for both hands. The experiments took me from checkpoint-conditioned splines to direct action chunks.</p>
         <div class="actions">
           <a class="button" href="#summary">Quick Summary</a>
-          <a class="button" href="https://robotic-origami-challenge.github.io/">Competition</a>
-          <a class="button" href="#resources">Resources</a>
+          <a class="button" href="#training">Training Runs</a>
+          <a class="button" href="#results">Robot Tests &amp; Results</a>
         </div>
       </div>
-
       <figure class="hero-media">
         <video controls muted playsinline preload="none" width="1920" height="1080" poster="../assets/images/origami-demo.webp" aria-label="DUM-E’s paper-airplane folding demonstration">
           <source src="../assets/video/origami-demo.mp4?v=silent" type="video/mp4">
@@ -65,145 +63,254 @@
     <section class="section" id="summary" aria-labelledby="summary-title">
       <div class="section-heading">
         <h2 id="summary-title">TL;DR</h2>
-        <p>I explored tactile representation, progress supervision, and continuous action trajectories around a π<sub>0.5</sub> policy. My policy reached the third scored fold, and I placed first in the finals.</p>
+        <p>I annotated progress in teleoperation episodes, transferred labels with dynamic time warping, and trained a checkpoint planner and a separate tactile encoder. I tested both as conditioning for π<sub>0.5</sub> and compared spline targets with direct predictions of future joint positions.</p>
       </div>
       <div class="cards">
         <article class="panel">
-          <h3><a href="#tactile">Tactile representation</a></h3>
-          <p>I trained a teacher–student encoder to handle missing or unreliable data from ten fingertip cameras.</p>
+          <h3><a href="#data">610 episodes in the transfer set</a></h3>
+          <p>The competition dataset had 76 reference episodes and 534 targets for label transfer.</p>
         </article>
         <article class="panel">
-          <h3><a href="#progress">Progress labels</a></h3>
-          <p>I labeled checkpoints by hand, then transferred them to more episodes with weighted dynamic time warping.</p>
+          <h3><a href="#replay">Low loss on a stationary tail</a></h3>
+          <p>On one matched replay, flow loss fell sharply where the demonstration’s target joint positions stopped changing.</p>
         </article>
         <article class="panel">
-          <h3><a href="#actions">Spline actions</a></h3>
-          <p>I tested denoising cubic-spline coefficients with the action expert and sampled controller commands from the resulting curve.</p>
+          <h3><a href="#results">Third scored stage in the finals</a></h3>
+          <p>DUM-E placed first with 50/100. The organizers reported that one team reached the third scored stage.</p>
         </article>
       </div>
-    </section>
-
-    <section class="section" id="task" aria-labelledby="task-title">
-      <div class="section-heading">
-        <h2 id="task-title">Task &amp; Robot Setup</h2>
-        <p>My goal was to fold a traditional Japanese paper airplane on the organizers’ bimanual rig with Sharpa hands. The same sheet carries every crease forward, and a hand can block a camera’s view exactly when contact matters most.</p>
-      </div>
-      <div class="cards two-columns">
-        <article class="panel">
-          <h3>What the robot could see</h3>
-          <p>To label progress, I used the left head camera, both wrist cameras, and tactile embeddings. The challenge rig supplied ten fingertip streams.</p>
-        </article>
-        <article class="panel">
-          <h3>What the robot had to do</h3>
-          <p>Each fold requires coordinated contact. One hand can stabilize the sheet while the other moves an edge, presses a crease, or regrips to start the next fold.</p>
-        </article>
-      </div>
-      <!-- Add a labeled setup image, the robot/controller specification, camera layout, and the fold stages used at the event. -->
+      <figure class="report-figure wide-figure">
+        <a href="./assets/policy-architecture.webp" target="_blank" rel="noopener"><img src="./assets/policy-architecture.webp" width="1830" height="862" loading="lazy" alt="Two pipelines compare the planner-conditioned experiments with the Phase 3 deployment package. The latter keeps tactile conditioning, masks the planner prefix, and outputs 25 joint targets."></a>
+        <figcaption>The planner-conditioned experiments used an OOI crop and a learned progress prefix. The Phase 3 package kept FTP tactile conditioning, added a speed prompt, and masked the planner prefix.</figcaption>
+      </figure>
     </section>
 
     <section class="section" id="data" aria-labelledby="data-title">
       <div class="section-heading">
         <h2 id="data-title">Demonstrations &amp; Data</h2>
-        <p>The organizers released a real-robot teleoperation dataset. I annotated progress in 50 roughly three-minute episodes and transferred those labels to 600 more.</p>
+        <p>I started with the organizers’ real-robot teleoperation data. It included camera views, 65-dimensional joint state and action, and six-axis tactile readings at each of ten fingertips. I used the left head camera and both wrists for the visual pipeline. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer dataset</a></p>
       </div>
-      <div class="table-wrap" role="region" aria-label="Demonstration annotation summary" tabindex="0">
+
+      <div class="feature-row" id="task">
+        <div class="prose">
+          <h3>Marking the paper and the checkpoints</h3>
+          <p>I worked with two label types. The object-of-interest (OOI) annotations were square crop boxes around the paper. I used a CVAT workflow for the early crop labels and trained a model to predict the region as the paper moved through the scene.</p>
+          <p>The progress annotations split a demonstration into manipulation stages and completed transitions. I could mark alignment and creasing separately, which gave the planner finer supervision than a single label for each fold.</p>
+        </div>
+        <figure class="report-figure">
+          <a href="./assets/paper-crop.webp" target="_blank" rel="noopener"><img src="./assets/paper-crop.webp" width="1422" height="476" loading="lazy" alt="Side-by-side frames from a teleoperation episode show the full robot workspace and the predicted crop around a sheet of paper."></a>
+          <figcaption>The left-head view and the predicted OOI crop at the same time in a recorded episode.</figcaption>
+        </figure>
+      </div>
+
+      <div class="feature-row">
+        <figure class="report-figure">
+          <a href="./assets/annotated-stages.webp" target="_blank" rel="noopener"><img src="./assets/annotated-stages.webp" width="1222" height="742" loading="lazy" alt="Four actual annotation segments show first triangle alignment, first crease, second triangle alignment, and center fold alignment."></a>
+          <figcaption>I exported these clips from a labeled teleoperation episode to inspect the boundaries between stages.</figcaption>
+        </figure>
+        <div class="prose">
+          <h3>Transferring the labels with DTW</h3>
+          <p>I used weighted dynamic time warping to align episodes that reached similar paper configurations at different speeds. The competition configuration used DINOv3 visual features from the camera views and OOI crop, together with the 60D tactile signal. Alignment used every tenth frame, then local boundary refinement adjusted the transferred labels in the original frame sequence.</p>
+          <p>The competition manifests list 76 reference episodes and 534 transfer targets. The earlier 50-episode annotation sample was a separate dataset slice.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Annotation and transfer datasets" tabindex="0">
         <table>
-          <thead>
-            <tr><th scope="col">Label source</th><th scope="col">Episodes</th><th scope="col">How I labeled the data</th></tr>
-          </thead>
+          <caption>Annotation and transfer datasets</caption>
+          <thead><tr><th scope="col">Dataset slice</th><th scope="col">Episodes</th><th scope="col">Role</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Reference episodes</th><td>50</td><td>Hand-labeled progress checkpoints</td></tr>
-            <tr><th scope="row">Additional episodes</th><td>600</td><td>Alignment using vision and tactile embeddings</td></tr>
+            <tr><th scope="row">Early annotation sample</th><td>50</td><td>Local sample with camera views and CVAT zoom annotations</td></tr>
+            <tr><th scope="row">Competition references</th><td>76</td><td>Episodes with existing checkpoint labels used to align targets</td></tr>
+            <tr><th scope="row">Competition transfer targets</th><td>534</td><td>Episodes with checkpoint labels transferred from reference matches</td></tr>
           </tbody>
         </table>
       </div>
-      <!-- Add dataset revision, train/validation split, preprocessing, failed or truncated episodes, and label transfer QA. -->
+      <figure class="report-figure wide-figure">
+        <a href="./assets/dtw-rank.webp" target="_blank" rel="noopener"><img src="./assets/dtw-rank.webp" width="1560" height="547" loading="lazy" alt="Normalized DTW costs for 76 candidate references for one target. The ten lowest-cost reference matches are highlighted in gold."></a>
+        <figcaption>One target episode’s recorded match costs against all 76 references. The transfer used the ten closest references for boundary voting.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="planner" aria-labelledby="planner-title">
+      <div class="section-heading">
+        <h2 id="planner-title">Progress &amp; Tactile Prefixes</h2>
+        <p>I built separate modules for progress through the fold and contact at the fingertips. Both could condition π<sub>0.5</sub> through its input prefix.</p>
+      </div>
+      <figure class="report-figure">
+        <a href="./assets/prefix-architecture.webp" target="_blank" rel="noopener"><img src="./assets/prefix-architecture.webp" width="1830" height="862" loading="lazy" alt="The planner uses camera, crop, state, and tactile observations to produce progress features. A separate tactile encoder uses a frozen SharpaWave tokenizer and a learned adapter to produce 40 prefix tokens."></a>
+        <figcaption>The progress planner and FTP tactile encoder supplied different information to the policy. I trained the modules separately.</figcaption>
+      </figure>
+      <div class="cards two-columns section-grid">
+        <article class="panel" id="progress">
+          <h3>Checkpoint planner</h3>
+          <p>I trained the planner on camera patch tokens, optional crop tokens, joint state, and tactile readings over time. It predicted the checkpoint and phase distributions, within-checkpoint and transition progress, and a temporal embedding. The runtime computed an uncertainty summary from the checkpoint probabilities.</p>
+          <p>The later planner run logged a best raw state accuracy of <strong>95.0%</strong> at step 48,000 on its recorded validation split. This metric measures agreement with the planner labels.</p>
+        </article>
+        <article class="panel" id="tactile">
+          <h3>FTP tactile encoder</h3>
+          <p>I first experimented with a separate temporal tactile embedding model. For the policy input, I used FTP-1’s frozen SharpaWave image tokenizer and trained an adapter and resampler that produced 40 tokens of width 2,048. The input could include deformation and raw tactile images from ten fingertips.</p>
+          <p>I deliberately withheld raw images in some training examples while keeping their features as training targets. At inference the encoder could fall back to deformation images.</p>
+        </article>
+      </div>
+      <figure class="report-figure wide-figure">
+        <a href="./assets/component-curves.webp" target="_blank" rel="noopener"><img src="./assets/component-curves.webp" width="1845" height="1200" loading="lazy" alt="Four logged charts show OOI validation losses, planner validation accuracy, early tactile embedding losses, and FTP prefix encoder training losses."></a>
+        <figcaption>Recorded curves for the OOI model, checkpoint planner, early tactile embedding model, and FTP encoder. Each panel has its own objective and scale. The two tactile panels show training loss. The FTP panel uses the final contiguous trace.</figcaption>
+      </figure>
     </section>
 
     <section class="section" id="training" aria-labelledby="training-title">
       <div class="section-heading">
         <h2 id="training-title">How I Trained the Policy</h2>
-        <p>My experiments addressed what the policy could observe, how it could estimate where it was in a fold sequence, and what form its predicted actions should take.</p>
+        <p>I started with a checkpoint-conditioned spline prototype. Direct action chunks were already in testing by early September while I continued the competition spline and B-spline-point experiments.</p>
       </div>
-
-      <div class="training-notes">
-        <article class="panel" id="tactile">
-          <h3>Learn a tactile representation</h3>
-          <p>I trained a separate teacher–student tactile encoder to handle input from ten fingertip cameras when some streams were missing or unreliable.</p>
-          <!-- Add teacher and student inputs, masking, losses, training schedule, and missing-sensor checks. -->
-        </article>
-        <article class="panel" id="progress">
-          <h3>Transfer checkpoints and train a progress head</h3>
-          <p>I aligned per-frame DINO embeddings from the left head and both wrist cameras together with tactile embeddings using weighted dynamic time warping. That alignment carried the hand-labeled checkpoints to more episodes. I used the resulting labels to train a progress head and tested adding its output tokens to the π<sub>0.5</sub> prefix.</p>
-          <!-- Add the checkpoint definitions, embedding weights, alignment visualization, head architecture, and progress-token ablation. -->
-        </article>
-        <article class="panel" id="actions">
-          <h3>Predict actions as cubic splines</h3>
-          <p>I represented action trajectories with cubic splines and tested having the action expert denoise the spline coefficients. I sampled the resulting curves to produce commands for the Sharpa controller.</p>
-          <!-- Add the action space, coefficient layout, fitting method, denoising objective, sampling rate, and baseline comparison. -->
-        </article>
+      <div class="feature-row feature-copy">
+        <div class="prose">
+          <h3>Cubic spline targets</h3>
+          <p>I represented a local joint trajectory with a cubic spline and trained the action expert to predict its packed parameters. The coefficient-based competition variant predicted a 14 × 65 tensor and decoded it into 13 robot commands. A separate B-spline-point variant predicted 17 sets of local delta action points plus a row containing knot-width logits, then sampled the reconstructed spline.</p>
+          <p>The August prototype’s base flow loss dropped from about 1.22 at step 100 to 0.045 by step 18,100. The real-robot tests documented in the results section are the behavioral evidence for this line of experiments.</p>
+        </div>
+        <div class="prose" id="actions">
+          <h3>Direct action chunks</h3>
+          <p>I trained an early 10-target, stride-1 model. The small changes between successive targets motivated longer windows and coarser sampling. I later ran both 25 targets at stride 1 and 15 targets at stride 2. In the replay convention, the latter takes every other target and spans 28 source-frame intervals.</p>
+          <p>The logged Phase 3 run started from a Phase 2 weights directory, masked the planner, and used speed-conditioned training. The deployment package expected 25 targets and accepted 1× or 2× speed prompts.</p>
+        </div>
       </div>
-      <p class="section-note">Run-by-run comparisons and the final checkpoint recipe are forthcoming.</p>
-      <!-- Add the first baseline, experiment chronology, compute, schedules, checkpoint selection, and ablation table. Record which variants were deployed. -->
+      <div class="table-wrap" role="region" aria-label="Selected policy training runs" tabindex="0">
+        <table class="runs-table">
+          <caption>Selected OpenPI runs from the recorded lineage</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col">Training target</th><th scope="col">Horizon × stride</th><th scope="col">Last logged step</th><th scope="col">W&amp;B record</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">August checkpoint-spline</th><td>Checkpoint-conditioned spline prototype</td><td>19 packed slots</td><td>18,100</td><td><code>w6vhwh5a</code> · interrupted</td></tr>
+            <tr><th scope="row">Early direct chunk</th><td>Joint action targets</td><td>10 × 1</td><td>17,500</td><td><code>a93wx2i4</code> · finished</td></tr>
+            <tr><th scope="row">Competition spline</th><td>Cubic spline coefficients</td><td>14 packed slots</td><td>17,000</td><td><code>s8wbc2ac</code> · finished</td></tr>
+            <tr><th scope="row">B-spline points</th><td>Local delta points and knot widths</td><td>18 packed slots</td><td>280,000</td><td><code>clolonnq</code> · finished</td></tr>
+            <tr><th scope="row">Direct chunk, longer window</th><td>Joint action targets</td><td>25 × 1</td><td>87,500</td><td><code>cybdmugx</code> · finished</td></tr>
+            <tr><th scope="row">Phase 2, longer horizon</th><td>Joint action targets</td><td>25 × 1</td><td>87,500</td><td><code>amapymta</code> · finished</td></tr>
+            <tr><th scope="row">Phase 2, coarser sampling</th><td>Joint action targets</td><td>15 × 2</td><td>43,250</td><td><code>pdop5ft5</code> · finished</td></tr>
+            <tr><th scope="row">Phase 3, planner masked</th><td>Speed-conditioned state-anchored deltas</td><td>25 × 1</td><td>20,200</td><td><code>6aafa7ga</code> · marked crashed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="report-figure wide-figure">
+        <a href="./assets/policy-curves.webp" target="_blank" rel="noopener"><img src="./assets/policy-curves.webp" width="1845" height="1200" loading="lazy" alt="Four plots show recorded OpenPI flow-loss histories for three spline representations and several direct-chunk configurations."></a>
+        <figcaption>Sampled W&amp;B training histories. The action representations and normalization differ by run, so the numerical losses describe training within each configuration.</figcaption>
+      </figure>
     </section>
 
-    <section class="section" id="deployment" aria-labelledby="deployment-title">
+    <section class="section" id="replay" aria-labelledby="replay-title">
       <div class="section-heading">
-        <h2 id="deployment-title">From Checkpoint to Robot</h2>
-        <p>The deployment path has to turn camera and fingertip observations into a stream of commands for the two hands. For the spline experiments, I evaluated the predicted curves at the command times.</p>
+        <h2 id="replay-title">What the Replay Revealed</h2>
+        <p>I revisited the same teleoperation episode with the planner enabled and with its prefix dropped. The September 24 replay used the same 448 observation windows, the same tactile inputs, and a 15-target horizon at stride 2.</p>
       </div>
-      <ol class="pipeline" aria-label="Spline policy inference path">
-        <li>Receive robot observations</li>
-        <li>Run policy inference</li>
-        <li>Sample spline trajectories</li>
-        <li>Send controller commands</li>
-      </ol>
-      <!-- Add the policy runner, timestamps, action horizon and execution window, reset behavior, timing measurements, and remote or on-site changes. -->
+      <div class="prose">
+        <p>For each window, I compared the logged flow loss with the mean absolute change in the demonstration’s joint commands per frame. The nine windows starting in the last 120 source frames had zero median target motion. Their median flow loss was about 32× lower than in the middle 80% of the episode with the planner on, and about 24× lower with it dropped.</p>
+      </div>
+      <figure class="report-figure wide-figure">
+        <a href="./assets/tail-replay.webp" target="_blank" rel="noopener"><img src="./assets/tail-replay.webp" width="1710" height="930" loading="lazy" alt="The upper plot shows ground-truth action motion and the lower plot shows per-window flow loss for both planner modes. The highlighted final 120 frames have near-zero target motion and low median flow loss."></a>
+        <figcaption>One recorded demonstration replay. Shading marks the final 120 source frames. The scatter plot shows per-window values on a logarithmic scale.</figcaption>
+      </figure>
+      <div class="table-wrap" role="region" aria-label="Paired replay results" tabindex="0">
+        <table>
+          <caption>One-episode replay, matched window starts</caption>
+          <thead><tr><th scope="col">Planner condition</th><th scope="col">Mean action MAE</th><th scope="col">Median flow loss, middle 80% (n = 360)</th><th scope="col">Median flow loss, tail (n = 9)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Planner on</th><td>0.00449</td><td>0.00434</td><td>0.000136</td></tr>
+            <tr><th scope="row">Planner dropped</th><td>0.00448</td><td>0.00370</td><td>0.000156</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-note"><strong>Unverified:</strong> the effect of tail trimming on retraining. This replay measures where one trained policy had low loss within one demonstration. I still need a matched training comparison to quantify the effect of removing the stationary windows.</p>
     </section>
 
     <section class="section" id="results" aria-labelledby="results-title">
       <div class="section-heading">
-        <h2 id="results-title">Finals &amp; Results</h2>
-        <p>My policy reached the third of five scored folds, and I placed first with 50/100. The organizers reported that none of the finalists reached folds four or five.</p>
+        <h2 id="results-title">Robot Tests &amp; Finals</h2>
+        <p>The robot-test bundles show how the deployed policies changed over the course of the challenge. The videos below are head-left excerpts from two of those tests.</p>
       </div>
-      <div class="table-wrap" role="region" aria-label="IROS 2026 finals result" tabindex="0">
+      <div class="cards two-columns media-grid">
+        <figure class="report-figure">
+          <video controls muted playsinline preload="none" width="960" height="540" poster="./assets/august-live.webp" aria-label="August 26 live checkpoint-spline prototype attempt">
+            <source src="./assets/august-live.mp4" type="video/mp4">
+            <a href="./assets/august-live.mp4">Open the August 26 clip</a>.
+          </video>
+          <figcaption><strong>August 26 · Checkpoint-spline prototype.</strong> The robot reaches for and manipulates the first fold. Twenty-second excerpt from the organizer evaluation.</figcaption>
+        </figure>
+        <figure class="report-figure">
+          <video controls muted playsinline preload="none" width="960" height="540" poster="./assets/september-spline.webp" aria-label="September 18 live competition spline policy attempt">
+            <source src="./assets/september-spline.mp4" type="video/mp4">
+            <a href="./assets/september-spline.mp4">Open the September 18 clip</a>.
+          </video>
+          <figcaption><strong>September 18 · Competition spline policy.</strong> A later robot attempt from the evaluation bundle. Eighteen-second excerpt.</figcaption>
+        </figure>
+      </div>
+
+      <div class="table-wrap" id="deployment" role="region" aria-label="Robot deployment evidence" tabindex="0">
         <table>
-          <thead>
-            <tr><th scope="col">Team</th><th scope="col">Placement</th><th scope="col">Score</th><th scope="col">Progress</th></tr>
-          </thead>
+          <caption>Configurations I could identify from deployment records</caption>
+          <thead><tr><th scope="col">Evaluation</th><th scope="col">Policy</th><th scope="col">Planner evidence</th></tr></thead>
           <tbody>
-            <tr><th scope="row">DUM-E</th><td>1st</td><td>50/100</td><td>Reached fold 3 of 5</td></tr>
+            <tr><th scope="row">August 26</th><td>Checkpoint-spline prototype</td><td>Checkpoint-planner weights loaded in the organizer bundle</td></tr>
+            <tr><th scope="row">September 10 and 18</th><td>Competition spline coefficients</td><td>The runtime logged selected checkpoint names, including stage transitions</td></tr>
+            <tr><th scope="row">September 24</th><td>10-action direct chunk</td><td>The live logs recorded predicted checkpoints</td></tr>
+            <tr><th scope="row">September 28</th><td>25-action direct chunk</td><td>The live logs recorded planner unavailable</td></tr>
+            <tr><th scope="row">September 29</th><td>25-action Phase 2</td><td>The live logs recorded planner and OOI available</td></tr>
+            <tr><th scope="row">Phase 3 package</th><td>25-action speed-conditioned policy</td><td>Planner disabled in the deployment configuration</td></tr>
           </tbody>
         </table>
       </div>
-      <p><a href="https://x.com/BitRobotNetwork/status/2109723728825417840">BitRobot results announcement</a></p>
-      <!-- Add the per-fold score breakdown, interventions, checkpoint IDs, and timestamped clips for successful and failed attempts. -->
+
+      <div class="finals-grid">
+        <div class="prose">
+          <h3>Competition result</h3>
+          <p>I placed first as DUM-E with <strong>50/100</strong>. The organizer’s final breakdown reports five of 14 finalists reaching the first scored stage, three reaching the second, and one reaching the third. No finalist reached either of the final two stages. <a href="https://x.com/BitRobotNetwork/status/2109723728825417840">Organizer announcement</a></p>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Organizer finals results" tabindex="0">
+          <table>
+            <caption>Finals, organizer-reported</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">DUM-E placement</th><td>1st</td></tr>
+              <tr><th scope="row">DUM-E score</th><td>50/100</td></tr>
+              <tr><th scope="row">Teams reaching scored stages 1–3</th><td>5, 3, 1</td></tr>
+              <tr><th scope="row">Teams reaching scored stages 4–5</th><td>0, 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="lessons" aria-labelledby="lessons-title">
+    <section class="section" id="limits" aria-labelledby="limits-title">
       <div class="section-heading">
-        <h2 id="lessons-title">What I’d Test Next</h2>
-        <p>I want to understand where the early folds break down and what would let the policy recover before a misplaced crease carries into the next stage.</p>
+        <h2 id="limits-title">Open Questions</h2>
+        <p>These are the parts of the experiment history I still need to verify against the original recordings or run artifacts.</p>
       </div>
-      <ul class="questions">
-        <li>How does the policy behave when a fingertip stream drops out just before contact?</li>
-        <li>Do progress tokens help when a rollout stalls between two checkpoints?</li>
-        <li>How do direct action chunks and spline actions compare during presses and regrips?</li>
-      </ul>
-      <!-- Add observed failures and attempted fixes, then tie each proposed test to a specific rollout or measurement. -->
+      <div class="cards" id="lessons">
+        <article class="panel">
+          <h3>Manual prefix advance</h3>
+          <p><strong>Unverified.</strong> I recall advancing the prefix and seeing motion from the next checkpoint while the paper was still in the previous state. The saved logs show planner stage changes. I have yet to identify a synchronized recording and an explicit override event for that test.</p>
+        </article>
+        <article class="panel">
+          <h3>Training impact of tail trimming</h3>
+          <p><strong>Unverified.</strong> The stationary tail had low replay loss in the measured episode. I still need matched training runs to estimate what removing stationary ends did to policy behavior.</p>
+        </article>
+        <article class="panel">
+          <h3>Checkpoint used for scoring</h3>
+          <p><strong>Unverified.</strong> I can identify the September 29 Phase 2 live bundle and the Phase 3 package. I have yet to link an exact checkpoint step and image digest to the organizer’s scored attempt, or identify the exact parent checkpoint used to initialize the logged Phase 3 run.</p>
+        </article>
+      </div>
     </section>
 
     <section class="section" id="resources" aria-labelledby="resources-title">
       <div class="section-heading">
         <h2 id="resources-title">Resources &amp; Thanks</h2>
-        <p>I thank the challenge organizers and partners for the demonstrations, hardware, and evaluation.</p>
+        <p>I thank the challenge organizers and partners for the demonstrations, the Sharpa hardware, and the live evaluations.</p>
       </div>
       <ul class="resource-links">
         <li><a href="https://robotic-origami-challenge.github.io/">Robotic Origami Challenge</a></li>
         <li><a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer teleoperation dataset</a></li>
         <li><a href="https://x.com/BitRobotNetwork/status/2109723728825417840">Finals announcement</a></li>
       </ul>
-      <!-- Add code, weights, logs, author and teammate credits, and individual acknowledgments when ready to share. -->
     </section>
   </main>
   <footer class="site-footer">
