@@ -409,6 +409,20 @@ h3 { font-size: clamp(1.125rem, 1.85vw, 1.625rem); letter-spacing: -.045em; }
 .project-links a, .project-copy p a { color: var(--project-accent, var(--accent)); font-weight: 700; }
 .project-links a:hover, .project-copy p a:hover { color: var(--accent-hover); }
 
+.project-link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: .24rem .65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .4rem;
+  background: var(--surface-tinted);
+  font-size: .875rem;
+  text-decoration: none;
+}
+
+.project-link-button:hover { border-color: currentColor; }
+
 .project-video video, .workshop-video iframe {
   display: block;
   width: 100%;
