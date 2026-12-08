@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DUM-E's working write-up on training a bimanual vision–tactile policy for the IROS 2026 Robotic Origami Challenge.">
+  <meta name="description" content="How I trained a bimanual vision–tactile policy for the IROS 2026 Robotic Origami Challenge.">
   <meta name="robots" content="noindex">
   <title>Training a Robot to Fold a Paper Airplane | IROS 2026</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
@@ -40,11 +40,11 @@
     <section class="hero" aria-labelledby="title">
       <div>
         <h1 id="title">Training a Robot to Fold a Paper Airplane</h1>
-        <p class="quote">How we built DUM-E’s vision–tactile folding policy for IROS 2026.</p>
+        <p class="quote">How I built DUM-E’s vision–tactile folding policy for IROS 2026.</p>
         <p class="author"><a href="/">Aakash Arul Mozhi Nambi</a> · Team DUM-E</p>
         <p class="placement"><a href="https://x.com/BitRobotNetwork/status/2109723728825417840">1st place · 50/100 in the finals</a></p>
-        <p class="lede">At the IROS 2026 Robotic Origami Challenge in Pittsburgh, we trained a bimanual policy for a paper-airplane folding task. A small slip or a misplaced crease early in the sequence could change what the robot had to do several actions later.</p>
-        <p class="lede">Our experiments focused on three parts of that problem: unreliable fingertip observations, progress through a long demonstration, and how to represent coordinated actions for two dexterous hands.</p>
+        <p class="lede">At the IROS 2026 Robotic Origami Challenge in Pittsburgh, I trained a bimanual policy for a paper-airplane folding task. A small slip or a misplaced crease early in the sequence could change what the robot had to do several actions later.</p>
+        <p class="lede">I focused on handling unreliable fingertip observations, tracking progress through a long demonstration, and representing coordinated actions for two dexterous hands.</p>
         <p class="draft-note"><strong>Working draft.</strong> Detailed run logs, ablations, and deployment notes are forthcoming.</p>
         <div class="actions">
           <a class="button" href="#summary">Quick Summary</a>
@@ -65,20 +65,20 @@
     <section class="section" id="summary" aria-labelledby="summary-title">
       <div class="section-heading">
         <h2 id="summary-title">TL;DR</h2>
-        <p>We explored tactile representation, progress supervision, and continuous action trajectories around a π<sub>0.5</sub> policy. DUM-E reached the third scored fold and placed first in the finals.</p>
+        <p>I explored tactile representation, progress supervision, and continuous action trajectories around a π<sub>0.5</sub> policy. My policy reached the third scored fold, and I placed first in the finals.</p>
       </div>
       <div class="cards">
         <article class="panel">
           <h3><a href="#tactile">Tactile representation</a></h3>
-          <p>Train a teacher–student encoder to handle missing or unreliable data from ten fingertip cameras.</p>
+          <p>I trained a teacher–student encoder to handle missing or unreliable data from ten fingertip cameras.</p>
         </article>
         <article class="panel">
           <h3><a href="#progress">Progress labels</a></h3>
-          <p>Label checkpoints by hand, then transfer them to more episodes with weighted dynamic time warping.</p>
+          <p>I labeled checkpoints by hand, then transferred them to more episodes with weighted dynamic time warping.</p>
         </article>
         <article class="panel">
           <h3><a href="#actions">Spline actions</a></h3>
-          <p>Test denoising cubic-spline coefficients with the action expert and sample controller commands from the resulting curve.</p>
+          <p>I tested denoising cubic-spline coefficients with the action expert and sampled controller commands from the resulting curve.</p>
         </article>
       </div>
     </section>
@@ -86,12 +86,12 @@
     <section class="section" id="task" aria-labelledby="task-title">
       <div class="section-heading">
         <h2 id="task-title">Task &amp; Robot Setup</h2>
-        <p>The goal was to fold a traditional Japanese paper airplane on the organizers’ bimanual rig with Sharpa hands. The same sheet carries every crease forward, and a hand can block a camera’s view exactly when contact matters most.</p>
+        <p>My goal was to fold a traditional Japanese paper airplane on the organizers’ bimanual rig with Sharpa hands. The same sheet carries every crease forward, and a hand can block a camera’s view exactly when contact matters most.</p>
       </div>
       <div class="cards two-columns">
         <article class="panel">
           <h3>What the robot could see</h3>
-          <p>The progress-labeling pipeline used the left head camera, both wrist cameras, and tactile embeddings. The challenge rig supplied ten fingertip streams.</p>
+          <p>To label progress, I used the left head camera, both wrist cameras, and tactile embeddings. The challenge rig supplied ten fingertip streams.</p>
         </article>
         <article class="panel">
           <h3>What the robot had to do</h3>
@@ -104,12 +104,12 @@
     <section class="section" id="data" aria-labelledby="data-title">
       <div class="section-heading">
         <h2 id="data-title">Demonstrations &amp; Data</h2>
-        <p>The organizers released a real-robot teleoperation dataset. We annotated progress in 50 roughly three-minute episodes and transferred those labels to 600 more.</p>
+        <p>The organizers released a real-robot teleoperation dataset. I annotated progress in 50 roughly three-minute episodes and transferred those labels to 600 more.</p>
       </div>
       <div class="table-wrap" role="region" aria-label="Demonstration annotation summary" tabindex="0">
         <table>
           <thead>
-            <tr><th scope="col">Label source</th><th scope="col">Episodes</th><th scope="col">How we got the labels</th></tr>
+            <tr><th scope="col">Label source</th><th scope="col">Episodes</th><th scope="col">How I labeled the data</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">Reference episodes</th><td>50</td><td>Hand-labeled progress checkpoints</td></tr>
@@ -122,24 +122,24 @@
 
     <section class="section" id="training" aria-labelledby="training-title">
       <div class="section-heading">
-        <h2 id="training-title">How We Trained the Policy</h2>
-        <p>The experiments addressed what the policy could observe, how it could estimate where it was in a fold sequence, and what form its predicted actions should take.</p>
+        <h2 id="training-title">How I Trained the Policy</h2>
+        <p>My experiments addressed what the policy could observe, how it could estimate where it was in a fold sequence, and what form its predicted actions should take.</p>
       </div>
 
       <div class="training-notes">
         <article class="panel" id="tactile">
           <h3>Learn a tactile representation</h3>
-          <p>We trained a separate teacher–student tactile encoder to handle input from ten fingertip cameras when some streams were missing or unreliable.</p>
+          <p>I trained a separate teacher–student tactile encoder to handle input from ten fingertip cameras when some streams were missing or unreliable.</p>
           <!-- Add teacher and student inputs, masking, losses, training schedule, and missing-sensor checks. -->
         </article>
         <article class="panel" id="progress">
           <h3>Transfer checkpoints and train a progress head</h3>
-          <p>We aligned per-frame DINO embeddings from the left head and both wrist cameras together with tactile embeddings using weighted dynamic time warping. That alignment carried the hand-labeled checkpoints to more episodes. We used the resulting labels to train a progress head and tested adding its output tokens to the π<sub>0.5</sub> prefix.</p>
+          <p>I aligned per-frame DINO embeddings from the left head and both wrist cameras together with tactile embeddings using weighted dynamic time warping. That alignment carried the hand-labeled checkpoints to more episodes. I used the resulting labels to train a progress head and tested adding its output tokens to the π<sub>0.5</sub> prefix.</p>
           <!-- Add the checkpoint definitions, embedding weights, alignment visualization, head architecture, and progress-token ablation. -->
         </article>
         <article class="panel" id="actions">
           <h3>Predict actions as cubic splines</h3>
-          <p>We represented action trajectories with cubic splines and tested having the action expert denoise the spline coefficients. We sampled the resulting curves to produce commands for the Sharpa controller.</p>
+          <p>I represented action trajectories with cubic splines and tested having the action expert denoise the spline coefficients. I sampled the resulting curves to produce commands for the Sharpa controller.</p>
           <!-- Add the action space, coefficient layout, fitting method, denoising objective, sampling rate, and baseline comparison. -->
         </article>
       </div>
@@ -150,7 +150,7 @@
     <section class="section" id="deployment" aria-labelledby="deployment-title">
       <div class="section-heading">
         <h2 id="deployment-title">From Checkpoint to Robot</h2>
-        <p>The deployment path has to turn camera and fingertip observations into a stream of commands for the two hands. For the spline experiments, that included evaluating the predicted curves at the command times.</p>
+        <p>The deployment path has to turn camera and fingertip observations into a stream of commands for the two hands. For the spline experiments, I evaluated the predicted curves at the command times.</p>
       </div>
       <ol class="pipeline" aria-label="Spline policy inference path">
         <li>Receive robot observations</li>
@@ -164,7 +164,7 @@
     <section class="section" id="results" aria-labelledby="results-title">
       <div class="section-heading">
         <h2 id="results-title">Finals &amp; Results</h2>
-        <p>DUM-E reached the third of five scored folds and placed first with 50/100. The organizers reported that none of the finalists reached folds four or five.</p>
+        <p>My policy reached the third of five scored folds, and I placed first with 50/100. The organizers reported that none of the finalists reached folds four or five.</p>
       </div>
       <div class="table-wrap" role="region" aria-label="IROS 2026 finals result" tabindex="0">
         <table>
@@ -182,8 +182,8 @@
 
     <section class="section" id="lessons" aria-labelledby="lessons-title">
       <div class="section-heading">
-        <h2 id="lessons-title">What We’d Test Next</h2>
-        <p>We want to understand where the early folds break down and what would let the policy recover before a misplaced crease carries into the next stage.</p>
+        <h2 id="lessons-title">What I’d Test Next</h2>
+        <p>I want to understand where the early folds break down and what would let the policy recover before a misplaced crease carries into the next stage.</p>
       </div>
       <ul class="questions">
         <li>How does the policy behave when a fingertip stream drops out just before contact?</li>
@@ -196,7 +196,7 @@
     <section class="section" id="resources" aria-labelledby="resources-title">
       <div class="section-heading">
         <h2 id="resources-title">Resources &amp; Thanks</h2>
-        <p>Thanks to the challenge organizers and partners for the demonstrations, hardware, and evaluation.</p>
+        <p>I thank the challenge organizers and partners for the demonstrations, hardware, and evaluation.</p>
       </div>
       <ul class="resource-links">
         <li><a href="https://robotic-origami-challenge.github.io/">Robotic Origami Challenge</a></li>
