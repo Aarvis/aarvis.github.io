@@ -31,7 +31,7 @@ for (const button of document.querySelectorAll('.project-expand')) {
   else window.addEventListener('resize', updateControl);
 }
 
-const projectVideos = document.querySelectorAll('#work video');
+const projectVideos = document.querySelectorAll('#work video, #other-robotics video');
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const started = new WeakSet();

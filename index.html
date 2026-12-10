@@ -18,8 +18,8 @@
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js?v=light-header"></script>
-  <link rel="stylesheet" href="styles.css?v=other-robotics">
-  <script src="script.js?v=research-overflow" defer></script>
+  <link rel="stylesheet" href="styles.css?v=sprw-agv">
+  <script src="script.js?v=sprw-autoplay" defer></script>
   <script src="audio-player.js?v=theme-toggle" defer></script>
 </head>
 <body>
@@ -237,29 +237,48 @@
 
     <section class="other-robotics-section wrap" id="other-robotics" aria-labelledby="other-robotics-heading">
       <h2 class="section-heading" id="other-robotics-heading">Other Robotics Related Work</h2>
-      <article class="project-card" aria-labelledby="sprw-heading">
-        <div class="project-copy">
-          <h3 id="sprw-heading">SP Robotic Works</h3>
-          <p class="project-subtitle">Research and Product Development Intern · 2017–2019</p>
-          <div class="project-description">
-            <p>I developed PID-based motion control and battery-aware autonomous docking for an automated guided vehicle. Qualcomm deployed the vehicle to automate wireless connectivity testing in a room with multiple transmitters.</p>
-            <p>I built the full software stack for an interactive pick-and-place robot with two 4-DOF arms. The stack used ROS Kinetic, OpenCV, and a five-layer CNN for facial expression recognition, arm movement imitation, and object manipulation.</p>
+      <div class="sprw-role">
+        <h3>SP Robotic Works</h3>
+        <p>Research and Product Development Intern · 2017–2019</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card sprw-agv" aria-labelledby="sprw-agv-heading">
+          <div class="project-copy">
+            <h4 id="sprw-agv-heading">Automated Guided Vehicle</h4>
+            <div class="project-description">
+              <p>I developed PID-based motion control and battery-aware autonomous docking for an automated guided vehicle. Qualcomm deployed the vehicle to automate wireless connectivity testing in a room with multiple transmitters.</p>
+            </div>
           </div>
-          <div class="project-links">
-            <a href="https://www.youtube.com/watch?v=7aoz8ECf7JQ">Watch the vehicle demo</a>
+          <div class="sprw-agv-media" role="group" aria-label="Automated guided vehicle demos">
+            <figure class="project-video">
+              <iframe src="https://www.youtube-nocookie.com/embed/7aoz8ECf7JQ?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=7aoz8ECf7JQ&amp;playsinline=1&amp;controls=0&amp;disablekb=1" title="SP Robotic Works automated guided vehicle demo" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+              <figcaption><a href="https://www.youtube.com/watch?v=7aoz8ECf7JQ">AGV demo on YouTube</a></figcaption>
+            </figure>
+            <figure class="project-video">
+              <video src="assets/video/sprw-agv-testing.mp4" poster="assets/images/sprw-agv-testing.webp" width="848" height="478" muted loop playsinline controls preload="none" aria-label="AGV testing footage"></video>
+              <figcaption>AGV testing footage</figcaption>
+            </figure>
           </div>
-        </div>
-        <div class="sprw-demos" role="group" aria-label="SP Robotic Works dual-arm robot demos">
-          <figure class="project-video">
-            <video src="assets/video/sprw-arm-imitation.mp4" poster="assets/images/sprw-arm-imitation.webp" width="848" height="478" muted playsinline controls preload="none" aria-label="Arm movement imitation demo"></video>
-            <figcaption>Arm movement imitation</figcaption>
-          </figure>
-          <figure class="project-video">
-            <video src="assets/video/sprw-bimanual-manipulation.mp4" poster="assets/images/sprw-bimanual-manipulation.webp" width="848" height="478" muted playsinline controls preload="none" aria-label="Bimanual manipulation demo"></video>
-            <figcaption>Bimanual manipulation</figcaption>
-          </figure>
-        </div>
-      </article>
+        </article>
+        <article class="project-card" aria-labelledby="sprw-dual-arm-heading">
+          <div class="project-copy">
+            <h4 id="sprw-dual-arm-heading">Dual-Arm Pick-and-Place Robot</h4>
+            <div class="project-description">
+              <p>I built the full software stack for an interactive pick-and-place robot with two 4-DOF arms. The stack used ROS Kinetic, OpenCV, and a five-layer CNN for facial expression recognition, arm movement imitation, and object manipulation.</p>
+            </div>
+          </div>
+          <div class="sprw-demos" role="group" aria-label="SP Robotic Works dual-arm robot demos">
+            <figure class="project-video">
+              <video src="assets/video/sprw-arm-imitation.mp4" poster="assets/images/sprw-arm-imitation.webp" width="848" height="478" muted loop playsinline controls preload="none" aria-label="Arm movement imitation demo"></video>
+              <figcaption>Arm movement imitation</figcaption>
+            </figure>
+            <figure class="project-video">
+              <video src="assets/video/sprw-bimanual-manipulation.mp4" poster="assets/images/sprw-bimanual-manipulation.webp" width="848" height="478" muted loop playsinline controls preload="none" aria-label="Bimanual manipulation demo"></video>
+              <figcaption>Bimanual manipulation</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="teaching-section wrap" id="teaching" aria-labelledby="teaching-heading">
