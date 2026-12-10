@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js?v=light-header"></script>
-  <link rel="stylesheet" href="styles.css?v=rss-abstract-button">
+  <link rel="stylesheet" href="styles.css?v=project-subtitles">
   <script src="script.js?v=research-overflow" defer></script>
   <script src="audio-player.js?v=theme-toggle" defer></script>
 </head>
@@ -151,6 +151,7 @@
               <span class="project-tag project-status">Independent research</span>
             </div>
             <h3 id="origami-heading">Robotic Origami Challenge</h3>
+            <p class="project-subtitle">Towards Folding a Paper Airplane with Dexterous Robotic Hands</p>
             <div class="project-description" id="origami-description">
               <p>My long-horizon bimanual vision-tactile policy completed three of five paper-airplane folds with dexterous SHARPA hands. The challenge drew 65 international teams, and five of the 14 finalists completed a fold.</p>
               <p>I trained a separate teacher–student tactile encoder to handle missing or unreliable data from ten fingertip cameras. I hand-labeled progress checkpoints in 50 roughly three-minute episodes and transferred them to 600 more using weighted dynamic time warping on per-frame DINO embeddings from the left head camera and both wrist cameras, plus tactile embeddings.</p>
@@ -204,6 +205,7 @@
               <span class="project-tag project-status">Independent research</span>
             </div>
             <h3 id="lehome-heading">LeHome Challenge</h3>
+            <p class="project-subtitle">Pushing Robotic Garment Folding Further with Limited Teleop Data and No Robot Access</p>
             <div class="project-description" id="lehome-description">
               <p>I trained and submitted a π0.5 policy for bimanual garment folding without access to the target robot. I collected 8.4 hours of human demonstrations across varied starting configurations with a custom pipeline, then co-trained the policy on this data and the organizers’ real-robot and simulation demonstrations.</p>
               <p>I used HaPTIC to track each wrist’s 3D position and orientation in the top-camera frame. I trained a resampler and future-latent predictor, then appended the predicted visual latents as prefix tokens to condition the action expert. In some finals runs, the policy showed emergent recovery by trying to reposition garments and resume folding.</p>
