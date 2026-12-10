@@ -264,6 +264,10 @@ h3 {
   font-size: 0.95rem;
 }
 
+.draft-note {
+  margin: 0 0 12px;
+}
+
 .actions {
   margin-top: 24px;
 }
