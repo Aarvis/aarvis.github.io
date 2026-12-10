@@ -335,10 +335,11 @@ h1 {
 
 .work-section, .teaching-section, .hustles-section, .gallery-section { padding-block: clamp(1.9rem, 3.75vw, 3.3rem); }
 .work-section { padding-block: clamp(1.15rem, 2.45vw, 2rem) clamp(1.35rem, 2.55vw, 2.25rem); }
+.other-robotics-section { padding-block-end: clamp(1.35rem, 2.55vw, 2.25rem); }
 .teaching-section { padding-block-start: 0; }
 
 .section-heading { margin-bottom: 1.1rem; }
-.work-section .section-heading { margin-bottom: .85rem; }
+.work-section .section-heading, .other-robotics-section .section-heading { margin-bottom: .85rem; }
 
 h2 {
   margin-top: .5rem;
@@ -460,6 +461,12 @@ h3 { font-size: clamp(1.125rem, 1.85vw, 1.625rem); letter-spacing: -.045em; }
 }
 
 .garment-demos video { aspect-ratio: 9 / 16; object-fit: contain; }
+
+.sprw-demos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.4rem, 1vw, .75rem);
+}
 
 .teaching-entry { padding-top: .8rem; border-top: 1px solid var(--line); }
 .teaching-dates { margin-top: .3rem; color: var(--muted); font: .875rem/1.5 var(--mono); }
@@ -754,6 +761,7 @@ html:has(.image-dialog[open]) { overflow: hidden; }
   .wrap { width: calc(100% - 2.5rem); }
   .project-card { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .project-card > :not(.project-copy) { width: min(88%, 20rem); }
+  .project-card > .sprw-demos { width: min(100%, 24rem); }
   .lab-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
   .lab-gallery .gallery-ur5e img { aspect-ratio: 3 / 4; }
 }
