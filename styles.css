@@ -197,16 +197,7 @@ a:hover { color: var(--accent); }
   text-decoration: none;
 }
 
-.site-nav > a:not(.header-cv) { padding-block: .5rem; }
-
-.header-cv {
-  display: inline-flex;
-  align-items: center;
-  gap: .48rem;
-  padding: .42rem .74rem;
-  border: 1px solid var(--line);
-  border-radius: .35rem;
-}
+.site-nav > a { padding-block: .5rem; }
 
 .pdf-label { font: .75rem var(--mono); color: var(--muted); }
 
@@ -341,8 +332,6 @@ h1 {
 .project-expand[aria-expanded='true']::after { content: '▴'; }
 .project-expand:hover { text-decoration: underline; }
 .project-copy > .project-links { margin-top: .65rem; }
-
-.header-cv:hover { border-color: var(--accent); }
 
 .work-section, .teaching-section, .hustles-section, .gallery-section { padding-block: clamp(1.9rem, 3.75vw, 3.3rem); }
 .work-section { padding-block: clamp(1.15rem, 2.45vw, 2rem) clamp(1.35rem, 2.55vw, 2.25rem); }
@@ -781,8 +770,6 @@ html:has(.image-dialog[open]) { overflow: hidden; }
   .site-nav { column-gap: .25rem; }
   .site-nav > a { font-size: .875rem; }
   .social-links a { width: 1.75rem; }
-  .header-cv { padding-inline: .45rem; }
-  .header-cv .pdf-label { display: none; }
 }
 
 @media (max-width: 32rem) {
