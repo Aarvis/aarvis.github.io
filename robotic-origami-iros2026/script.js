@@ -112,7 +112,8 @@ function setupEpisodePlayer(viewer) {
     playbackRequest++;
     playing = false;
     tracks.forEach((track) => track.pause());
-    play.textContent = "Play";
+    play.removeAttribute("data-playing");
+    play.setAttribute("aria-label", "Play episode");
   }
 
   function seekTo(seconds) {
@@ -131,7 +132,8 @@ function setupEpisodePlayer(viewer) {
     if (clock.ended) seekTo(0);
     error.hidden = true;
     playing = true;
-    play.textContent = "Pause";
+    play.setAttribute("data-playing", "");
+    play.setAttribute("aria-label", "Pause episode");
     const request = ++playbackRequest;
     try {
       await Promise.all(tracks.map((track) => track.play()));

@@ -724,15 +724,8 @@ td code {
   overflow-x: auto;
 }
 
-.episode-view {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-}
-
 .episode-view figcaption {
-  padding: 6px 8px;
+  padding: 6px 0;
   font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
@@ -741,7 +734,7 @@ td code {
 .episode-view video {
   display: block;
   width: 100%;
-  height: max(90px, calc((100cqw - 52px) / 9.833333));
+  height: max(90px, calc((100cqw - 40px) / 9.833333));
   object-fit: contain;
   background: #000;
 }
@@ -751,22 +744,29 @@ td code {
   align-items: center;
   gap: 12px;
   margin-top: 8px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
 }
 
 .episode-play {
-  min-width: 60px;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
   background: var(--button-bg);
   color: var(--button-text);
-  font: inherit;
-  font-weight: 700;
   cursor: pointer;
+}
+
+.episode-play svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.episode-play:not([data-playing]) .episode-pause-icon,
+.episode-play[data-playing] .episode-play-icon {
+  display: none;
 }
 
 .episode-seek {
