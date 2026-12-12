@@ -703,3 +703,19 @@ td code {
 @media (max-width: 480px) {
   .approach-grid { grid-template-columns: 1fr; }
 }
+
+.dataset-table table {
+  min-width: 660px;
+}
+
+.dataset-episode video {
+  aspect-ratio: 1280 / 648;
+}
+
+.dataset-episode figcaption a {
+  display: inline;
+}
+
+.dataset-table + .feature-row {
+  margin-top: 24px;
+}

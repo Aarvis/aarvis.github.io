@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=12">
   <script src="./script.js?v=3" defer></script>
 </head>
 <body>
@@ -183,7 +183,58 @@
     <section class="section" id="data" data-reading-content="journey" aria-labelledby="data-title">
       <div class="section-heading">
         <h2 id="data-title">Demonstrations &amp; Data</h2>
-        <p>I started with the organizers’ real-robot teleoperation data. It included camera views, 65-dimensional joint state and action, and six-axis tactile readings at each of ten fingertips. I used the left head camera and both wrists for the visual pipeline. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer dataset</a></p>
+        <p>I trained on Sharpa’s bimanual paper-airplane folding demonstrations. The full LeRobot v3.0 release contains 682 episodes from 51 recording sessions, sampled at 30 Hz. I used the left head camera and both wrists in the visual pipeline, and built checkpoint and crop annotations on top of the recordings. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer dataset and schema</a></p>
+      </div>
+
+      <div class="table-wrap dataset-table" role="region" aria-label="Organizer-provided dataset features" tabindex="0">
+        <table>
+          <caption>Organizer-provided dataset features</caption>
+          <thead><tr><th scope="col">Source field</th><th scope="col">Type and size</th><th scope="col">What it records</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>observation.<wbr>state</code></th><td>float32 · 65</td><td>Measured joint state for the two arms, two hands, and torso/motor axes.</td></tr>
+            <tr><th scope="row"><code>action</code></th><td>float32 · 65</td><td>Recorded joint commands, in the same order as the state vector.</td></tr>
+            <tr><th scope="row"><code>observation.<wbr>state.<wbr>joint_torque</code></th><td>float32 · 65</td><td>Joint torque signal for the 65 joint axes.</td></tr>
+            <tr><th scope="row"><code>observation.<wbr>state.<wbr>tcp</code></th><td>float32 · 24</td><td>Tool-center-point pose and force fields for the left and right arms.</td></tr>
+            <tr><th scope="row"><code>observation.<wbr>tactile</code></th><td>float32 · 60</td><td>Force and torque at ten fingertips, with three force and three torque values per fingertip.</td></tr>
+            <tr><th scope="row"><code>observation.<wbr>images.<wbr>head_left</code></th><td>RGB video · 480 × 480</td><td>Left head view of the workspace.</td></tr>
+            <tr><th scope="row"><code>observation.<wbr>images.<wbr>head_right</code></th><td>RGB video · 480 × 480</td><td>Right head view of the workspace.</td></tr>
+            <tr><th scope="row"><code>observation.<wbr>images.<wbr>wrist_left</code></th><td>RGB video · 480 × 480</td><td>Left wrist view for close-up evidence of grasps and folds.</td></tr>
+            <tr><th scope="row"><code>observation.<wbr>images.<wbr>wrist_right</code></th><td>RGB video · 480 × 480</td><td>Right wrist view for close-up evidence of grasps and folds.</td></tr>
+            <tr><th scope="row"><code>observation.<wbr>images.<wbr>tactile_deform</code></th><td>RGB video · 480 × 1200</td><td>Fingertip image tiles emphasizing changes in the sensor surfaces during contact.</td></tr>
+            <tr><th scope="row"><code>observation.<wbr>images.<wbr>tactile_raw</code></th><td>RGB video · 480 × 1600</td><td>Raw fingertip camera tiles before deformation preprocessing.</td></tr>
+            <tr><th scope="row"><code>timestamp</code></th><td>float32 · scalar</td><td>Time in seconds associated with each observation frame.</td></tr>
+            <tr><th scope="row"><code>frame_index</code></th><td>int64 · scalar</td><td>Frame number within the episode.</td></tr>
+            <tr><th scope="row"><code>episode_index</code></th><td>int64 · scalar</td><td>Episode identifier within the season export.</td></tr>
+            <tr><th scope="row"><code>index</code></th><td>int64 · scalar</td><td>Row index in the LeRobot export.</td></tr>
+            <tr><th scope="row"><code>task_index</code></th><td>int64 · scalar</td><td>Identifier linking a row to the task metadata.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-note">The 65 joint dimensions are grouped as 7 left-arm, 22 left-hand, 7 right-arm, 22 right-hand, and 7 torso/motor axes. The tactile vector has one group per fingertip, ordered as <code>fx, fy, fz, tx, ty, tz</code>. The table follows the local LeRobot v3.0 metadata for the episode shown below.</p>
+
+      <figure class="report-figure wide-figure dataset-episode" id="dataset-episode">
+        <video controls muted playsinline preload="none" width="1280" height="648" poster="./assets/demonstration-episode-17.webp" aria-label="Six synchronized camera views of teleoperation episode 17">
+          <source src="./assets/demonstration-episode-17.mp4" type="video/mp4">
+          <a href="./assets/demonstration-episode-17.mp4">Open the six-view episode video</a>.
+        </video>
+        <figcaption><strong>Teleoperation episode 17 · July 23, 2026.</strong> The two head views, two wrist views, and both tactile streams share a timeline. The source episode has 4,115 frames at 30 Hz (2:17). This preview shows the full episode at 2× speed. Footage from the <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Sharpa Robotic Origami Challenge dataset</a> (CC BY 4.0), composited and sped up for this viewer.</figcaption>
+      </figure>
+
+      <div class="table-wrap dataset-table" role="region" aria-label="Fields extracted or added for training" tabindex="0">
+        <table>
+          <caption>Fields extracted or added for training</caption>
+          <thead><tr><th scope="col">Derived field</th><th scope="col">Saved artifact or representation</th><th scope="col">How I used it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Per-episode arrays</th><td><code>state_65d</code>, <code>action_65d</code>, <code>joint_torque_65d</code>, <code>tactile_60d</code>, <code>timestamps</code> and frame, episode, and task indices</td><td>I exported the numeric source fields as per-episode NumPy arrays for downstream loaders. Episode 17 contains 4,115 data frames.</td></tr>
+            <tr><th scope="row">Paper crop</th><td><code>ooi_inference_boxes.json</code>, <code>ooi.mp4</code></td><td>I predicted a square box around the paper in the left head view. The saved detections include box coordinates, confidence, and a presence flag. I exported a 224 × 224 crop stream for the planner.</td></tr>
+            <tr><th scope="row">Manual checkpoint labels</th><td><code>checkpoints.json</code></td><td>I annotated fold stages and transitions in reference demonstrations. Episode 17 is a transfer target.</td></tr>
+            <tr><th scope="row">Transferred checkpoint labels</th><td><code>transfer_checkpoints.json</code></td><td>I used dynamic time warping to transfer stage boundaries. Episode 17 has 29 labeled segments, with start and end frames and confidence values. The file also records the ten reference matches used for boundary voting.</td></tr>
+            <tr><th scope="row">Planner visual features</th><td>DINOv3 patch tokens</td><td>I extracted visual tokens from the camera views and paper crop for progress estimation. The planner used these with joint state and tactile readings.</td></tr>
+            <tr><th scope="row">Tactile policy tokens</th><td>FTP encoder output</td><td>I used a separate encoder to turn deformation and raw fingertip images into 40 conditioning tokens. These are model outputs computed from the footage.</td></tr>
+            <tr><th scope="row">Spline targets</th><td>Local cubic coefficients, B-spline points, and knot widths</td><td>I generated local spline targets anchored to the current robot state. The cubic target export for episode 17 contains 3,984 usable windows.</td></tr>
+            <tr><th scope="row">Direct action targets</th><td>Future 65-dimensional joint commands</td><td>I sampled future commands into action chunks. Logged variants included 10 and 25 targets at stride 1 and 15 targets at stride 2.</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="feature-row" id="task">
