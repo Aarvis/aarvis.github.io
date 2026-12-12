@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=23">
+  <link rel="stylesheet" href="./styles.css?v=24">
   <script src="./script.js?v=7" defer></script>
 </head>
 <body>
@@ -131,7 +131,7 @@
           <p>DUM-E placed first with 50/100. The organizers reported that one team reached the third scored stage.</p>
         </article>
       </div>
-      <figure class="report-figure wide-figure">
+      <figure class="report-figure wide-figure still-figure">
         <a href="./assets/policy-architecture.webp" target="_blank" rel="noopener"><img src="./assets/policy-architecture.webp" width="1830" height="862" loading="lazy" alt="Two pipelines compare the planner-conditioned experiments with the Phase 3 deployment package. The latter keeps tactile conditioning, masks the planner prefix, and outputs 25 joint targets."></a>
         <figcaption>The planner-conditioned experiments used an OOI crop and a learned progress prefix. The Phase 3 package kept FTP tactile conditioning, added a speed prompt, and masked the planner prefix.</figcaption>
       </figure>
@@ -381,7 +381,7 @@
             <p>A shared, frozen DINOv3 ViT-S+/16 encoder extracted patch features from the left-head image and both wrist cameras. Two cross-attention blocks let the left-head features attend to the wrist views. The model predicted the center and side length of one square in left-head image coordinates.</p>
             <p>The camera frames and early model inputs were 480 × 480. The later competition run resized the same camera views to 224 × 224, giving a 14 × 14 heatmap, and exported 224 × 224 crops. Both runs used the same four loss weights.</p>
           </div>
-          <figure class="report-figure">
+          <figure class="report-figure still-figure">
             <a href="./assets/ooi-architecture-480.png" target="_blank" rel="noopener"><img src="./assets/ooi-architecture-480.png" width="1491" height="1055" loading="lazy" alt="Crop architecture for 480 by 480 images. A frozen DINOv3 encoder processes the left-head and wrist views. Cross-attention combines their features before the model predicts a square crop in the left-head image."></a>
             <figcaption>The 480 × 480 crop-model architecture. The left-head image supplies the coordinate grid. The two wrist views supply context.</figcaption>
           </figure>
@@ -406,15 +406,15 @@
           <p>The three views below show the first frame of the same held-out marked-paper episode.</p>
         </div>
         <div class="cards section-grid">
-          <figure class="report-figure">
+          <figure class="report-figure still-figure">
             <a href="./assets/ooi-01-left-head.png" target="_blank" rel="noopener"><img src="./assets/ooi-01-left-head.png" width="480" height="480" loading="lazy" alt="Left-head camera frame showing the paper at the center of the workspace."></a>
             <figcaption>Original left-head image · 480 × 480</figcaption>
           </figure>
-          <figure class="report-figure">
+          <figure class="report-figure still-figure">
             <a href="./assets/ooi-02-predicted-box.png" target="_blank" rel="noopener"><img src="./assets/ooi-02-predicted-box.png" width="480" height="480" loading="lazy" alt="The same left-head frame with the predicted square outlined in red."></a>
             <figcaption>Predicted bounding box · 480 × 480 source image</figcaption>
           </figure>
-          <figure class="report-figure">
+          <figure class="report-figure still-figure">
             <a href="./assets/ooi-03-object-of-interest-crop.png" target="_blank" rel="noopener"><img src="./assets/ooi-03-object-of-interest-crop.png" width="224" height="224" loading="lazy" alt="The corresponding object-of-interest crop, with the paper much larger in the frame."></a>
             <figcaption>Exported object-of-interest crop · 224 × 224</figcaption>
           </figure>
@@ -427,7 +427,7 @@
       </div>
 
       <div class="feature-row" id="task">
-        <figure class="report-figure">
+        <figure class="report-figure still-figure">
           <a href="./assets/annotated-stages.webp" target="_blank" rel="noopener"><img src="./assets/annotated-stages.webp" width="1222" height="742" loading="lazy" alt="Four actual annotation segments show first triangle alignment, first crease, second triangle alignment, and center fold alignment."></a>
           <figcaption>I exported these clips from a labeled teleoperation episode to inspect the boundaries between stages.</figcaption>
         </figure>
@@ -449,7 +449,7 @@
           </tbody>
         </table>
       </div>
-      <figure class="report-figure wide-figure">
+      <figure class="report-figure wide-figure still-figure">
         <a href="./assets/dtw-rank.webp" target="_blank" rel="noopener"><img src="./assets/dtw-rank.webp" width="1560" height="547" loading="lazy" alt="Normalized DTW costs for 76 candidate references for one target. The ten lowest-cost reference matches are highlighted in gold."></a>
         <figcaption>One target episode’s recorded match costs against all 76 references. The transfer used the ten closest references for boundary voting.</figcaption>
       </figure>
@@ -461,7 +461,7 @@
         <p>The later planner run logged <strong>95.0% raw state accuracy</strong> at step 48,000 on its 12-episode validation split. This measures agreement with the checkpoint and phase labels.</p>
       </article>
 
-      <figure class="report-figure wide-figure">
+      <figure class="report-figure wide-figure still-figure">
         <a href="./assets/prefix-architecture.webp" target="_blank" rel="noopener"><img src="./assets/prefix-architecture.webp" width="1830" height="862" loading="lazy" alt="The planner uses camera, crop, state, and tactile observations to produce progress features. A separate tactile encoder uses a frozen SharpaWave tokenizer and a learned adapter to produce 40 prefix tokens."></a>
         <figcaption>The progress planner and FTP tactile encoder supplied different information to the policy. I trained the modules separately.</figcaption>
       </figure>
@@ -472,7 +472,7 @@
           <p>I deliberately withheld raw images in some training examples while keeping their features as training targets. At inference the encoder could fall back to deformation images.</p>
       </article>
 
-      <figure class="report-figure wide-figure">
+      <figure class="report-figure wide-figure still-figure">
         <a href="./assets/component-curves.webp" target="_blank" rel="noopener"><img src="./assets/component-curves.webp" width="1845" height="1200" loading="lazy" alt="Four logged charts show OOI validation losses, planner validation accuracy, early tactile embedding losses, and FTP prefix encoder training losses."></a>
         <figcaption>Recorded curves for the OOI model, checkpoint planner, early tactile embedding model, and FTP encoder. Each panel has its own objective and scale. The two tactile panels show training loss. The FTP panel uses the final contiguous trace.</figcaption>
       </figure>
@@ -511,7 +511,7 @@
           </tbody>
         </table>
       </div>
-      <figure class="report-figure wide-figure">
+      <figure class="report-figure wide-figure still-figure">
         <a href="./assets/policy-curves.webp" target="_blank" rel="noopener"><img src="./assets/policy-curves.webp" width="1845" height="1200" loading="lazy" alt="Four plots show recorded OpenPI flow-loss histories for three spline representations and several direct-chunk configurations."></a>
         <figcaption>Sampled W&amp;B training histories. The action representations and normalization differ by run, so the numerical losses describe training within each configuration.</figcaption>
       </figure>
@@ -525,7 +525,7 @@
       <div class="prose">
         <p>For each window, I compared the logged flow loss with the mean absolute change in the demonstration’s joint commands per frame. The nine windows starting in the last 120 source frames had zero median target motion. Their median flow loss was about 32× lower than in the middle 80% of the episode with the planner on, and about 24× lower with it dropped.</p>
       </div>
-      <figure class="report-figure wide-figure">
+      <figure class="report-figure wide-figure still-figure">
         <a href="./assets/tail-replay.webp" target="_blank" rel="noopener"><img src="./assets/tail-replay.webp" width="1710" height="930" loading="lazy" alt="The upper plot shows ground-truth action motion and the lower plot shows per-window flow loss for both planner modes. The highlighted final 120 frames have near-zero target motion and low median flow loss."></a>
         <figcaption>One recorded demonstration replay. Shading marks the final 120 source frames. The scatter plot shows per-window values on a logarithmic scale.</figcaption>
       </figure>

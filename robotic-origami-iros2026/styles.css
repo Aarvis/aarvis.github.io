@@ -627,6 +627,35 @@ tbody tr {
   font-size: 0.94rem;
 }
 
+.still-figure {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.still-figure > a {
+  padding: clamp(5px, 0.8vw, 12px);
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--line));
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 45% 55%, var(--surface-2), var(--surface) 85%);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.still-figure img {
+  border-radius: 5px;
+}
+
+.still-figure > a:focus-visible {
+  outline-offset: 3px;
+}
+
+.still-figure > figcaption {
+  margin-top: 9px;
+  padding: 0;
+  border: 0;
+}
+
 .wide-figure {
   width: min(100%, 1100px);
   margin: 24px auto 0;
