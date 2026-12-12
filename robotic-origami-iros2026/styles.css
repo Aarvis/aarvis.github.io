@@ -1,30 +1,30 @@
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --surface: #fffdf6;
-  --surface-2: #fff7df;
-  --text: #17130a;
-  --muted: #5d5036;
-  --line: #e6d59b;
-  --accent: #b8860b;
-  --button-bg: #fff0b8;
-  --button-text: #17130a;
-  --shadow: 0 18px 48px rgba(105, 80, 12, 0.14);
+  --bg: #f3ecde;
+  --surface: #fbf6eb;
+  --surface-2: #eadfc7;
+  --text: #1a1614;
+  --muted: #6b6258;
+  --line: #cbbfa5;
+  --accent: #c8372d;
+  --button-bg: #eadfc7;
+  --button-text: #1a1614;
+  --shadow: 0 18px 48px rgb(58 52 46 / 14%);
   --nav-offset: 96px;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #050505;
-  --surface: #0d0d0b;
-  --surface-2: #17140d;
-  --text: #ffffff;
-  --muted: #ddd5c2;
-  --line: #3f3414;
-  --accent: #d4af37;
-  --button-bg: #f1c232;
-  --button-text: #000000;
-  --shadow: 0 20px 68px rgba(0, 0, 0, 0.46);
+  --bg: #1a1614;
+  --surface: #241e1b;
+  --surface-2: #302822;
+  --text: #f3ecde;
+  --muted: #cbbfae;
+  --line: #5d4e42;
+  --accent: #f08074;
+  --button-bg: #3a342e;
+  --button-text: #f3ecde;
+  --shadow: 0 20px 68px rgb(0 0 0 / 46%);
 }
 
 * {
@@ -341,27 +341,27 @@ html[data-reading-path="journey"] [data-reading-content]:not([data-reading-conte
 }
 
 .reading-path--finals {
-  --path-bg: #ffe7a2;
-  --path-border: #c39a36;
-  --path-title: #5c3900;
+  --path-bg: #e8b4c0;
+  --path-border: #bf8389;
+  --path-title: #7a211e;
 }
 
 .reading-path--journey {
-  --path-bg: #cceee7;
-  --path-border: #64a799;
-  --path-title: #154d46;
+  --path-bg: #eadfc7;
+  --path-border: #aa9271;
+  --path-title: #3a342e;
 }
 
 html[data-theme="dark"] .reading-path--finals {
-  --path-bg: #47350f;
-  --path-border: #ae8030;
-  --path-title: #ffde85;
+  --path-bg: #492725;
+  --path-border: #ad6c6d;
+  --path-title: #ffc1ba;
 }
 
 html[data-theme="dark"] .reading-path--journey {
-  --path-bg: #1b3d35;
-  --path-border: #5a9d91;
-  --path-title: #aff0e4;
+  --path-bg: #372d24;
+  --path-border: #92795f;
+  --path-title: #f0d6ad;
 }
 
 .reading-path-header, .reading-path-label {
