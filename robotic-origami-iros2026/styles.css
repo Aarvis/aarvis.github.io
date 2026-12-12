@@ -641,6 +641,12 @@ tbody tr {
   box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
+.crop-architecture-figure {
+  width: 90%;
+  align-self: end;
+  justify-self: center;
+}
+
 .crop-architecture-figure > a {
   border: 1px solid #c8372d;
   overflow: hidden;
@@ -1001,6 +1007,6 @@ td code {
   }
 
   .crop-architecture-figure {
-    margin-top: 14px;
+    justify-self: end;
   }
 }
