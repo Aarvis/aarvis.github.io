@@ -34,7 +34,7 @@
     <a href="#summary" data-reading-content="journey">Quick Summary</a>
     <a href="#approach" data-reading-content="journey">Approach</a>
     <a href="#data" data-reading-content="journey">Annotations &amp; Data</a>
-    <a href="#planner" data-reading-content="journey">Planner &amp; Tactile Prefix</a>
+    <a href="#planner" data-reading-content="journey">Fold Checkpoints &amp; Progress Planner</a>
     <a href="#training" data-reading-content="journey">Policy Training</a>
     <a href="#replay" data-reading-content="journey">Replay Diagnostics</a>
     <a href="#results" data-reading-content="journey">Robot Tests</a>
@@ -147,7 +147,7 @@
           <h3>Demonstrations &amp; Data</h3>
           <p>Use camera views, fingertip readings, and joint trajectories from robot teleoperation demonstrations.</p>
         </a>
-        <a class="panel approach-card" href="#progress">
+        <a class="panel approach-card" href="#planner">
           <span class="approach-number" aria-hidden="true">2</span>
           <h3>Fold Checkpoints &amp; Progress Planner</h3>
           <p>Label fold checkpoints, transfer them across episodes with dynamic time warping, and estimate progress from workspace crops and robot observations.</p>
@@ -374,19 +374,76 @@
         </table>
       </div>
 
-      <div class="feature-row" id="task">
-        <div class="prose">
-          <h3>Marking the paper and the checkpoints</h3>
-          <p>I worked with two label types. The object-of-interest (OOI) annotations were square crop boxes around the paper. I used a CVAT workflow for the early crop labels and trained a model to predict the region as the paper moved through the scene.</p>
-          <p>The progress annotations split a demonstration into manipulation stages and completed transitions. I could mark alignment and creasing separately, which gave the planner finer supervision than a single label for each fold.</p>
+    </section>
+
+    <section class="section" id="planner" data-reading-content="journey" aria-labelledby="planner-title">
+      <div class="section-heading">
+        <h2 id="planner-title">Fold Checkpoints &amp; Progress Planner</h2>
+        <div>
+          <p>A paper-airplane demonstration lasts several minutes, and the same-looking grasp can serve different purposes at different points in the fold. I wanted to give the policy a way to place each observation in the shared fold sequence, so it could associate the current stage with the actions that belonged there.</p>
+          <p>I planned to label the checkpoints across episodes and train a separate planner to recognize the active checkpoint, detect transitions, and estimate local progress. The ordered checkpoints also give a coarse view of progress through the whole task. The first step was to make the paper easier to see.</p>
         </div>
-        <figure class="report-figure">
-          <a href="./assets/paper-crop.webp" target="_blank" rel="noopener"><img src="./assets/paper-crop.webp" width="1422" height="476" loading="lazy" alt="Side-by-side frames from a teleoperation episode show the full robot workspace and the predicted crop around a sheet of paper."></a>
-          <figcaption>The left-head view and the predicted OOI crop at the same time in a recorded episode.</figcaption>
-        </figure>
       </div>
 
-      <div class="feature-row">
+      <section id="ooi-crop" aria-labelledby="ooi-title">
+        <div class="prose">
+          <h3 id="ooi-title">Finding the paper in the left-head image</h3>
+          <p>The paper occupied a small part of the 480 × 480 image from the left-head (top) camera. I built a separate object-of-interest (OOI) model to follow it with a square crop. I kept the full left-head image for workspace context and passed the zoomed crop to the checkpoint planner as a separate visual input.</p>
+          <p>I annotated the paper in CVAT. The early plain-paper set had 50 annotated episodes, and the marked-paper competition set had 76. I used 72 episodes for training and four for validation in the later crop-model run.</p>
+        </div>
+
+        <div class="feature-row section-grid">
+          <div class="prose">
+            <h3>Crop model architecture</h3>
+            <p>A shared, frozen DINOv3 ViT-S+/16 encoder extracted patch features from the left-head image and both wrist cameras. Two cross-attention blocks let the left-head features attend to the wrist views. The model predicted the center and side length of one square in left-head image coordinates.</p>
+            <p>The camera frames and early model inputs were 480 × 480. The later competition run resized the same camera views to 224 × 224, giving a 14 × 14 heatmap, and exported 224 × 224 crops. Both runs used the same four loss weights.</p>
+          </div>
+          <figure class="report-figure">
+            <a href="./assets/ooi-architecture-480.png" target="_blank" rel="noopener"><img src="./assets/ooi-architecture-480.png" width="1491" height="1055" loading="lazy" alt="Crop architecture for 480 by 480 images. A frozen DINOv3 encoder processes the left-head and wrist views. Cross-attention combines their features before the model predicts a square crop in the left-head image."></a>
+            <figcaption>The 480 × 480 crop-model architecture. The left-head image supplies the coordinate grid. The two wrist views supply context.</figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Crop training losses" tabindex="0">
+          <table>
+            <caption>Crop training losses</caption>
+            <thead><tr><th scope="col">Loss</th><th scope="col">Weight</th><th scope="col">What it supervises</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Center heatmap · focal loss</th><td>1.0</td><td>Identify the cell containing the annotated box center. With 16-pixel patches, a 480 × 480 input gives a 30 × 30 heatmap.</td></tr>
+              <tr><th scope="row">Center offset · Smooth L1</th><td>1.0</td><td>Predict the horizontal and vertical offsets from the cell’s top-left corner to the annotated box center.</td></tr>
+              <tr><th scope="row">Square size · Smooth L1</th><td>1.0</td><td>Predict the side length of the square as a fraction of the image size.</td></tr>
+              <tr><th scope="row">Box overlap · 1 − IoU</th><td>0.5</td><td>Intersection over union (IoU) is the area shared by the predicted and annotated ground-truth bounding boxes divided by the total area covered by either box.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose section-grid">
+          <h3>Crop localization results</h3>
+          <p>In the later competition run, training loss fell from <strong>0.2954 to 0.2255</strong> over two epochs. The best saved validation loss was <strong>0.2412</strong>. I separately compared the exported crops against the CVAT boxes on the four held-out episodes. Mean IoU was <strong>0.837</strong> across 18,454 labeled frames and <strong>0.828</strong> across 156 annotation keyframes.</p>
+          <p>The three views below show the first frame of the same held-out marked-paper episode.</p>
+        </div>
+        <div class="cards section-grid">
+          <figure class="report-figure">
+            <a href="./assets/ooi-01-left-head.png" target="_blank" rel="noopener"><img src="./assets/ooi-01-left-head.png" width="480" height="480" loading="lazy" alt="Left-head camera frame showing the paper at the center of the workspace."></a>
+            <figcaption>Original left-head image · 480 × 480</figcaption>
+          </figure>
+          <figure class="report-figure">
+            <a href="./assets/ooi-02-predicted-box.png" target="_blank" rel="noopener"><img src="./assets/ooi-02-predicted-box.png" width="480" height="480" loading="lazy" alt="The same left-head frame with the predicted square outlined in red."></a>
+            <figcaption>Predicted bounding box · 480 × 480 source image</figcaption>
+          </figure>
+          <figure class="report-figure">
+            <a href="./assets/ooi-03-object-of-interest-crop.png" target="_blank" rel="noopener"><img src="./assets/ooi-03-object-of-interest-crop.png" width="224" height="224" loading="lazy" alt="The corresponding object-of-interest crop, with the paper much larger in the frame."></a>
+            <figcaption>Exported object-of-interest crop · 224 × 224</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="prose section-grid">
+        <h3>Labeling checkpoints and transitions</h3>
+        <p>With the zoomed view available, I needed a timeline of the fold. I built an annotation interface to label manipulation stages and the transitions between them. For example, aligning the first triangle and pressing its crease became separate checkpoints. I used the annotated boundaries to define a 0–1 progress target within each stage or transition.</p>
+      </div>
+
+      <div class="feature-row" id="task">
         <figure class="report-figure">
           <a href="./assets/annotated-stages.webp" target="_blank" rel="noopener"><img src="./assets/annotated-stages.webp" width="1222" height="742" loading="lazy" alt="Four actual annotation segments show first triangle alignment, first crease, second triangle alignment, and center fold alignment."></a>
           <figcaption>I exported these clips from a labeled teleoperation episode to inspect the boundaries between stages.</figcaption>
@@ -413,29 +470,25 @@
         <a href="./assets/dtw-rank.webp" target="_blank" rel="noopener"><img src="./assets/dtw-rank.webp" width="1560" height="547" loading="lazy" alt="Normalized DTW costs for 76 candidate references for one target. The ten lowest-cost reference matches are highlighted in gold."></a>
         <figcaption>One target episode’s recorded match costs against all 76 references. The transfer used the ten closest references for boundary voting.</figcaption>
       </figure>
-    </section>
 
-    <section class="section" id="planner" data-reading-content="journey" aria-labelledby="planner-title">
-      <div class="section-heading">
-        <h2 id="planner-title">Progress &amp; Tactile Prefixes</h2>
-        <p>I built separate modules for progress through the fold and contact at the fingertips. Both could condition π<sub>0.5</sub> through its input prefix.</p>
-      </div>
-      <figure class="report-figure">
+      <article class="panel section-grid" id="progress">
+        <h3>Training the checkpoint planner</h3>
+        <p>I trained a separate temporal model on a history of observations, combining visual tokens from the full left-head image, both wrist views, and the left-head crop with joint positions and 60D fingertip force/torque readings. The competition label set had 14 ordered checkpoints, each with a progress phase and a transition phase, plus a terminal state.</p>
+        <p>The model predicted the active checkpoint and phase, how far the robot had progressed within the checkpoint, and how far it had progressed through a transition. The checkpoint and phase located the robot in the overall sequence, while the local scores described progress within that part of the fold. The model also exported a history embedding, and the runtime computed uncertainty from the checkpoint probabilities. I tested these features as prefix tokens for π<sub>0.5</sub>.</p>
+        <p>The later planner run logged <strong>95.0% raw state accuracy</strong> at step 48,000 on its 12-episode validation split. This measures agreement with the checkpoint and phase labels.</p>
+      </article>
+
+      <figure class="report-figure wide-figure">
         <a href="./assets/prefix-architecture.webp" target="_blank" rel="noopener"><img src="./assets/prefix-architecture.webp" width="1830" height="862" loading="lazy" alt="The planner uses camera, crop, state, and tactile observations to produce progress features. A separate tactile encoder uses a frozen SharpaWave tokenizer and a learned adapter to produce 40 prefix tokens."></a>
         <figcaption>The progress planner and FTP tactile encoder supplied different information to the policy. I trained the modules separately.</figcaption>
       </figure>
-      <div class="cards two-columns section-grid">
-        <article class="panel" id="progress">
-          <h3>Checkpoint planner</h3>
-          <p>I trained the planner on camera patch tokens, optional crop tokens, joint state, and tactile readings over time. It predicted the checkpoint and phase distributions, within-checkpoint and transition progress, and a temporal embedding. The runtime computed an uncertainty summary from the checkpoint probabilities.</p>
-          <p>The later planner run logged a best raw state accuracy of <strong>95.0%</strong> at step 48,000 on its recorded validation split. This metric measures agreement with the planner labels.</p>
-        </article>
-        <article class="panel" id="tactile">
+
+      <article class="panel section-grid" id="tactile">
           <h3>FTP tactile encoder</h3>
           <p>I first experimented with a separate temporal tactile embedding model. For the policy input, I used FTP-1’s frozen SharpaWave image tokenizer and trained an adapter and resampler that produced 40 tokens of width 2,048. The input could include deformation and raw tactile images from ten fingertips.</p>
           <p>I deliberately withheld raw images in some training examples while keeping their features as training targets. At inference the encoder could fall back to deformation images.</p>
-        </article>
-      </div>
+      </article>
+
       <figure class="report-figure wide-figure">
         <a href="./assets/component-curves.webp" target="_blank" rel="noopener"><img src="./assets/component-curves.webp" width="1845" height="1200" loading="lazy" alt="Four logged charts show OOI validation losses, planner validation accuracy, early tactile embedding losses, and FTP prefix encoder training losses."></a>
         <figcaption>Recorded curves for the OOI model, checkpoint planner, early tactile embedding model, and FTP encoder. Each panel has its own objective and scale. The two tactile panels show training loss. The FTP panel uses the final contiguous trace.</figcaption>
