@@ -997,6 +997,6 @@ td code {
 
 @media (min-width: 901px) {
   #ooi-crop > .feature-row {
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   }
 }
