@@ -642,3 +642,53 @@ td code {
     grid-row: 2;
   }
 }
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.approach-card {
+  display: block;
+  padding: 12px;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.approach-card h3 {
+  margin-block: 10px 7px;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.approach-card:hover {
+  border-color: var(--accent);
+}
+
+.approach-card:hover h3, .approach-card:focus-visible h3 {
+  text-decoration: underline;
+}
+
+.approach-number {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+@media (max-width: 1170px) {
+  .approach-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+  .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .approach-grid { grid-template-columns: 1fr; }
+}

@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
   <script src="./script.js?v=3" defer></script>
 </head>
 <body>
@@ -141,35 +141,42 @@
       <div class="section-heading">
         <h2 id="approach-title">Approach</h2>
       </div>
-      <div class="cards">
-        <article class="panel">
-          <h3><a href="#data">Demonstrations &amp; Data</a></h3>
+      <div class="approach-grid">
+        <a class="panel approach-card" href="#data">
+          <span class="approach-number" aria-hidden="true">1</span>
+          <h3>Demonstrations &amp; Data</h3>
           <p>Use camera views, fingertip readings, and joint trajectories from robot teleoperation demonstrations.</p>
-        </article>
-        <article class="panel">
-          <h3><a href="#progress">Fold Checkpoints &amp; Progress Planner</a></h3>
+        </a>
+        <a class="panel approach-card" href="#progress">
+          <span class="approach-number" aria-hidden="true">2</span>
+          <h3>Fold Checkpoints &amp; Progress Planner</h3>
           <p>Label fold checkpoints, transfer them across episodes with dynamic time warping, and estimate progress from workspace crops and robot observations.</p>
-        </article>
-        <article class="panel">
-          <h3><a href="#tactile">Tactile Embeddings</a></h3>
+        </a>
+        <a class="panel approach-card" href="#tactile">
+          <span class="approach-number" aria-hidden="true">3</span>
+          <h3>Tactile Embeddings</h3>
           <p>Encode fingertip camera streams as policy tokens using a separately trained FTP-based encoder.</p>
-        </article>
-        <article class="panel">
-          <h3><a href="#actions">Splines vs. Direct Action Chunks</a></h3>
+        </a>
+        <a class="panel approach-card" href="#actions">
+          <span class="approach-number" aria-hidden="true">4</span>
+          <h3>Splines vs. Direct Action Chunks</h3>
           <p>Compare cubic spline trajectories with direct prediction of future joint commands.</p>
-        </article>
-        <article class="panel">
-          <h3><a href="#training">Policy Training Ladder</a></h3>
+        </a>
+        <a class="panel approach-card" href="#training">
+          <span class="approach-number" aria-hidden="true">5</span>
+          <h3>Policy Training Ladder</h3>
           <p>Test different policy architectures, prediction heads, and training targets, from planner-conditioned prefixes to cubic spline and direct action outputs.</p>
-        </article>
-        <article class="panel">
-          <h3><a href="#results">Robot Tests &amp; Finals Results</a></h3>
+        </a>
+        <a class="panel approach-card" href="#results">
+          <span class="approach-number" aria-hidden="true">6</span>
+          <h3>Robot Tests &amp; Finals Results</h3>
           <p>Review recorded robot tests and report how the final policy scored in the competition.</p>
-        </article>
-        <article class="panel">
-          <h3><a href="#limits">Next Research Directions</a></h3>
+        </a>
+        <a class="panel approach-card" href="#limits">
+          <span class="approach-number" aria-hidden="true">7</span>
+          <h3>Next Research Directions</h3>
           <p>Test how tactile conditioning, progress conditioning, and trimming stationary episode tails affect fold completion.</p>
-        </article>
+        </a>
       </div>
     </section>
 
