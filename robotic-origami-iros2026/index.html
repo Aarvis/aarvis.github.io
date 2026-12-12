@@ -7,19 +7,22 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=5">
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <script src="./script.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#top">Robotic Origami Challenge IROS 2026</a>
     <nav class="nav" aria-label="Page sections">
-      <a href="#summary">Quick Summary</a>
-      <a href="#data">Data</a>
-      <a href="#planner">Planner</a>
-      <a href="#training">Training</a>
-      <a href="#results">Results</a>
+      <a href="#reading-paths" class="reading-paths-link" hidden>Reading Paths</a>
+      <a href="#finals-policy" data-reading-content="finals">Finals Policy</a>
+      <a href="#summary" data-reading-content="journey">Quick Summary</a>
+      <a href="#data" data-reading-content="journey">Data</a>
+      <a href="#planner" data-reading-content="journey">Planner</a>
+      <a href="#training" data-reading-content="journey">Training</a>
+      <a href="#results" data-reading-content="journey">Robot Tests</a>
+      <a href="#competition-result" data-reading-content="finals journey">Finals Result</a>
     </nav>
     <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden>
       <span aria-hidden="true">☀</span><span aria-hidden="true">☾</span>
@@ -27,14 +30,15 @@
   </header>
 
   <nav class="side-rail" aria-label="Detailed section navigation">
-    <a href="#finals-policy">Finals Policy</a>
-    <a href="#summary">Quick Summary</a>
-    <a href="#data">Annotations &amp; Data</a>
-    <a href="#planner">Planner &amp; Tactile Prefix</a>
-    <a href="#training">Policy Training</a>
-    <a href="#replay">Replay Diagnostics</a>
-    <a href="#results">Robot Tests &amp; Finals</a>
-    <a href="#limits">Open Questions</a>
+    <a href="#finals-policy" data-reading-content="finals">Finals Policy</a>
+    <a href="#summary" data-reading-content="journey">Quick Summary</a>
+    <a href="#data" data-reading-content="journey">Annotations &amp; Data</a>
+    <a href="#planner" data-reading-content="journey">Planner &amp; Tactile Prefix</a>
+    <a href="#training" data-reading-content="journey">Policy Training</a>
+    <a href="#replay" data-reading-content="journey">Replay Diagnostics</a>
+    <a href="#results" data-reading-content="journey">Robot Tests</a>
+    <a href="#competition-result" data-reading-content="finals journey">Finals Result</a>
+    <a href="#limits" data-reading-content="journey">Open Questions</a>
   </nav>
 
   <main id="top" tabindex="-1">
@@ -57,18 +61,23 @@
       </figure>
     </section>
 
-    <nav id="reading-paths" class="reading-paths" aria-label="Ways to read the write-up">
-      <a class="reading-path reading-path--finals" href="#finals-policy">
-        <strong>Finals Policy</strong>
-        <span>See what I ran at IROS, from observations and tactile features to joint commands.</span>
-      </a>
-      <a class="reading-path reading-path--journey" href="#data">
-        <strong>Research Journey</strong>
-        <span>Follow my experiments from checkpoint annotations and splines to direct action chunks.</span>
-      </a>
-    </nav>
+    <section id="reading-paths" class="reading-choice" tabindex="-1" aria-labelledby="reading-paths-title" hidden>
+      <h2 id="reading-paths-title">Choose a reading path</h2>
+      <div class="reading-paths" role="group" aria-labelledby="reading-paths-title">
+        <button type="button" class="reading-path reading-path--finals" data-reading-choice="finals"
+          aria-pressed="false" aria-controls="finals-policy competition-result resources">
+          <strong>Finals Policy</strong>
+          <span>See what I ran at IROS, from observations and tactile features to joint commands.</span>
+        </button>
+        <button type="button" class="reading-path reading-path--journey" data-reading-choice="journey"
+          aria-pressed="false" aria-controls="summary data planner training replay results competition-result limits resources">
+          <strong>Research Journey</strong>
+          <span>Follow my experiments from checkpoint annotations and splines to direct action chunks.</span>
+        </button>
+      </div>
+    </section>
 
-    <section class="section" id="finals-policy" aria-labelledby="finals-policy-title">
+    <section class="section" id="finals-policy" data-reading-content="finals" tabindex="-1" aria-labelledby="finals-policy-title">
       <div class="section-heading">
         <h2 id="finals-policy-title">Finals Policy</h2>
         <p>In the finals, I used π<sub>0.5</sub> to predict joint-action chunks directly from robot observations. I supplied tactile features from a separately trained encoder.</p>
@@ -90,7 +99,7 @@
       <p class="section-note"><a href="#competition-result">See the scored finals result</a>. The exact checkpoint step and container digest for the scored run are still unverified.</p>
     </section>
 
-    <section class="section" id="summary" aria-labelledby="summary-title">
+    <section class="section" id="summary" data-reading-content="journey" tabindex="-1" aria-labelledby="summary-title">
       <div class="section-heading">
         <h2 id="summary-title">TL;DR</h2>
         <p>I annotated progress in teleoperation episodes, transferred labels with dynamic time warping, and trained a checkpoint planner and a separate tactile encoder. I tested both as conditioning for π<sub>0.5</sub> and compared spline targets with direct predictions of future joint positions.</p>
@@ -115,7 +124,7 @@
       </figure>
     </section>
 
-    <section class="section" id="data" aria-labelledby="data-title">
+    <section class="section" id="data" data-reading-content="journey" aria-labelledby="data-title">
       <div class="section-heading">
         <h2 id="data-title">Demonstrations &amp; Data</h2>
         <p>I started with the organizers’ real-robot teleoperation data. It included camera views, 65-dimensional joint state and action, and six-axis tactile readings at each of ten fingertips. I used the left head camera and both wrists for the visual pipeline. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer dataset</a></p>
@@ -162,7 +171,7 @@
       </figure>
     </section>
 
-    <section class="section" id="planner" aria-labelledby="planner-title">
+    <section class="section" id="planner" data-reading-content="journey" aria-labelledby="planner-title">
       <div class="section-heading">
         <h2 id="planner-title">Progress &amp; Tactile Prefixes</h2>
         <p>I built separate modules for progress through the fold and contact at the fingertips. Both could condition π<sub>0.5</sub> through its input prefix.</p>
@@ -189,7 +198,7 @@
       </figure>
     </section>
 
-    <section class="section" id="training" aria-labelledby="training-title">
+    <section class="section" id="training" data-reading-content="journey" aria-labelledby="training-title">
       <div class="section-heading">
         <h2 id="training-title">How I Trained the Policy</h2>
         <p>I started with a checkpoint-conditioned spline prototype. Direct action chunks were already in testing by early September while I continued the competition spline and B-spline-point experiments.</p>
@@ -228,7 +237,7 @@
       </figure>
     </section>
 
-    <section class="section" id="replay" aria-labelledby="replay-title">
+    <section class="section" id="replay" data-reading-content="journey" aria-labelledby="replay-title">
       <div class="section-heading">
         <h2 id="replay-title">What the Replay Revealed</h2>
         <p>I revisited the same teleoperation episode with the planner enabled and with its prefix dropped. The September 24 replay used the same 448 observation windows, the same tactile inputs, and a 15-target horizon at stride 2.</p>
@@ -253,9 +262,9 @@
       <p class="section-note"><strong>Unverified:</strong> the effect of tail trimming on retraining. This replay measures where one trained policy had low loss within one demonstration. I still need a matched training comparison to quantify the effect of removing the stationary windows.</p>
     </section>
 
-    <section class="section" id="results" aria-labelledby="results-title">
+    <section class="section" id="results" data-reading-content="journey" aria-labelledby="results-title">
       <div class="section-heading">
-        <h2 id="results-title">Robot Tests &amp; Finals</h2>
+        <h2 id="results-title">Robot Tests</h2>
         <p>The robot-test bundles show how the deployed policies changed over the course of the challenge. The videos below are head-left excerpts from two of those tests.</p>
       </div>
       <div class="cards two-columns media-grid">
@@ -289,10 +298,12 @@
           </tbody>
         </table>
       </div>
+    </section>
 
+    <section class="section" id="competition-result" data-reading-content="finals journey" aria-labelledby="competition-result-title">
       <div class="finals-grid">
         <div class="prose">
-          <h3 id="competition-result">Competition result</h3>
+          <h2 id="competition-result-title">Competition result</h2>
           <p>I placed first as DUM-E with <strong>50/100</strong>. The organizer’s final breakdown reports five of 14 finalists reaching the first scored stage, three reaching the second, and one reaching the third. No finalist reached either of the final two stages. <a href="https://x.com/BitRobotNetwork/status/2109723728825417840">Organizer announcement</a></p>
         </div>
         <div class="table-wrap" role="region" aria-label="Organizer finals results" tabindex="0">
@@ -310,7 +321,7 @@
       </div>
     </section>
 
-    <section class="section" id="limits" aria-labelledby="limits-title">
+    <section class="section" id="limits" data-reading-content="journey" aria-labelledby="limits-title">
       <div class="section-heading">
         <h2 id="limits-title">Open Questions</h2>
         <p>These are the parts of the experiment history I still need to verify against the original recordings or run artifacts.</p>
@@ -331,7 +342,7 @@
       </div>
     </section>
 
-    <section class="section" id="resources" aria-labelledby="resources-title">
+    <section class="section" id="resources" data-reading-content="finals journey" aria-labelledby="resources-title">
       <div class="section-heading">
         <h2 id="resources-title">Resources &amp; Thanks</h2>
         <p>I thank the challenge organizers and partners for the demonstrations, the Sharpa hardware, and the live evaluations.</p>
