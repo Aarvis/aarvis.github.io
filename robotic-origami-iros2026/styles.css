@@ -999,6 +999,24 @@ html[data-theme="dark"] .checkpoint-example {
   --segment-lightness: 62%;
 }
 
+.checkpoint-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 36px);
+}
+
+.checkpoint-editor > p,
+.checkpoint-editor > figure {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .checkpoint-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .checkpoint-viewer {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);

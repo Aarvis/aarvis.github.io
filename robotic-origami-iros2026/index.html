@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=35">
+  <link rel="stylesheet" href="./styles.css?v=36">
   <script src="./script.js?v=10" defer></script>
 </head>
 <body>
@@ -420,11 +420,13 @@
 
       <section class="checkpoint-example section-grid" id="manual-checkpoints" aria-labelledby="manual-checkpoints-title">
         <h3 id="manual-checkpoints-title">Labeling checkpoints and transitions</h3>
-        <p>I built FrameLine, a custom labeling tool, to mark checkpoints and transitions on the video and edit how progress changes within each segment. Aligning the first triangle and pressing its crease were separate checkpoints. Each checkpoint had a <strong>progress</strong> segment while the robot performed the action and a <strong>transition</strong> segment after it completed the action. I used the marked boundaries to turn position within each segment into a 0–1 training target.</p>
-        <figure class="report-figure wide-figure still-figure" style="grid-column: 1 / -1">
-          <img src="./assets/checkpoint-reference/frameline.png" loading="lazy" alt="FrameLine annotation editor with marked-paper episode 1, 29 labeled segments, and progress curves beneath the timeline">
-          <figcaption>FrameLine with all 29 annotated segments from marked-paper episode 1. The lower lane shows progress within each segment.</figcaption>
-        </figure>
+        <div class="checkpoint-editor">
+          <p>I built FrameLine, a custom labeling tool, to mark checkpoints and transitions on the video and edit how progress changes within each segment. Aligning the first triangle and pressing its crease were separate checkpoints. Each checkpoint had a <strong>progress</strong> segment while the robot performed the action and a <strong>transition</strong> segment after it completed the action. I used the marked boundaries to turn position within each segment into a 0–1 training target.</p>
+          <figure class="report-figure still-figure">
+            <img src="./assets/checkpoint-reference/frameline-editor.png" width="1913" height="941" loading="lazy" alt="FrameLine annotation editor with marked-paper episode 1, 29 labeled segments, and progress curves beneath the timeline">
+            <figcaption>FrameLine with all 29 annotated segments from marked-paper episode 1. The lower lane shows progress within each segment.</figcaption>
+          </figure>
+        </div>
         <div class="checkpoint-viewer">
           <div>
             <video class="checkpoint-video" controls muted playsinline preload="metadata" width="480" height="480" poster="./assets/checkpoint-reference/poster.webp" aria-label="Left-head video of the manually labeled marked-paper demonstration">
