@@ -1235,11 +1235,12 @@ html[data-theme="dark"] .checkpoint-example {
 }
 
 #task > :is(h3, h4, p, .table-wrap),
-.dtw-figure-row > div > p {
+#task .dtw-method-copy > :is(h4, p) {
   margin: 0;
 }
 
-#task > h4 {
+#task > h4,
+#task .dtw-method-copy > h4:not(:first-child) {
   margin-top: clamp(8px, 1.4vw, 20px);
 }
 
@@ -1247,7 +1248,11 @@ html[data-theme="dark"] .checkpoint-example {
   width: fit-content;
   max-width: 100%;
   overflow-x: auto;
-  padding-block: 4px;
+  overflow-y: hidden;
+  padding: 14px clamp(12px, 1.4vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
 }
 
 #task .dtw-equation mjx-container[display="true"] {
@@ -1255,37 +1260,37 @@ html[data-theme="dark"] .checkpoint-example {
   text-align: left;
 }
 
-.dtw-figure-row {
+.dtw-method {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, min(36%, 480px));
   align-items: start;
   gap: clamp(20px, 3.5vw, 52px);
 }
 
-.dtw-figure-row > div {
+.dtw-method-copy {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: 18px;
 }
 
-.dtw-figure-row > figure {
+.dtw-method-figures {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
   width: min(100%, 480px);
-  margin: 0;
-  justify-self: end;
 }
 
-.dtw-figure-row figcaption {
+.dtw-method-figures > figure {
+  margin: 0;
+}
+
+.dtw-method figcaption {
   margin-top: 12px;
   line-height: 1.5;
 }
 
 @media (max-width: 760px) {
-  .dtw-figure-row,
+  .dtw-method,
   .dtw-comparison {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .dtw-figure-row > figure {
-    justify-self: start;
   }
 }
