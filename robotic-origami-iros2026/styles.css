@@ -299,8 +299,6 @@ h3 {
   text-align: center;
 }
 
-html[data-reading-path="choose"] [data-reading-content],
-html[data-reading-path="choose"] .side-rail,
 html[data-reading-path="finals"] [data-reading-content]:not([data-reading-content~="finals"]),
 html[data-reading-path="journey"] [data-reading-content]:not([data-reading-content~="journey"]) {
   display: none;
@@ -371,6 +369,12 @@ html[data-theme="dark"] .reading-path--journey {
   color: var(--path-title);
   font-size: clamp(1.35rem, 2.5vw, 2.15rem);
   line-height: 1.12;
+}
+
+.reading-path small {
+  color: var(--path-title);
+  font-size: 0.875rem;
+  font-weight: 650;
 }
 
 .reading-path:hover strong,

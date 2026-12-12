@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=6">
-  <script src="./script.js?v=2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=7">
+  <script src="./script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -62,17 +62,19 @@
     </section>
 
     <section id="reading-paths" class="reading-choice" tabindex="-1" aria-labelledby="reading-paths-title" hidden>
-      <h2 id="reading-paths-title">Choose a reading path</h2>
+      <h2 id="reading-paths-title">Two ways to read</h2>
       <div class="reading-paths" role="group" aria-labelledby="reading-paths-title">
+        <button type="button" class="reading-path reading-path--journey" data-reading-choice="journey"
+          aria-pressed="true" aria-controls="summary data planner training replay results competition-result limits resources">
+          <strong>Research Journey</strong>
+          <small>Default · About 8 min</small>
+          <span>Follow how I built, tested, and simplified the policy, from checkpoint annotations to direct action chunks.</span>
+        </button>
         <button type="button" class="reading-path reading-path--finals" data-reading-choice="finals"
           aria-pressed="false" aria-controls="finals-policy competition-result resources">
           <strong>Finals Policy</strong>
-          <span>See what I ran at IROS, from observations and tactile features to joint commands.</span>
-        </button>
-        <button type="button" class="reading-path reading-path--journey" data-reading-choice="journey"
-          aria-pressed="false" aria-controls="summary data planner training replay results competition-result limits resources">
-          <strong>Research Journey</strong>
-          <span>Follow my experiments from checkpoint annotations and splines to direct action chunks.</span>
+          <small>Quick read · About 2 min</small>
+          <span>Short on time? See the policy I ran in the finals and how it performed.</span>
         </button>
       </div>
     </section>

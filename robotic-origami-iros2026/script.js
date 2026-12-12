@@ -56,14 +56,11 @@ function syncReadingPath() {
   const target = document.getElementById(location.hash.slice(1));
   const routes = target?.closest("[data-reading-content]")?.dataset.readingContent.split(" ") ?? [];
   const current = root.dataset.readingPath;
-  if (!routes.length) {
-    setReadingPath(location.hash ? current ?? "choose" : "choose");
-    return;
-  }
+  const preferred = (location.hash && current) || "journey";
+  const next = routes.length && !routes.includes(preferred) ? routes[0] : preferred;
 
-  const next = routes.includes(current) ? current : routes[0];
   setReadingPath(next);
-  if (next !== current) {
+  if (routes.length && next !== current) {
     requestAnimationFrame(() => target.scrollIntoView());
   }
 }
