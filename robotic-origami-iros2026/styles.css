@@ -787,7 +787,7 @@ td code {
 }
 
 .dataset-heading p {
-  max-width: 84ch;
+  max-width: none;
   margin-top: 12px;
 }
 
