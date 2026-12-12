@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=24">
+  <link rel="stylesheet" href="./styles.css?v=25">
   <script src="./script.js?v=7" defer></script>
 </head>
 <body>
@@ -369,21 +369,18 @@
       </div>
 
       <section id="ooi-crop" aria-labelledby="ooi-title">
-        <div class="prose">
-          <h3 id="ooi-title">Finding the paper in the left-head image</h3>
-          <p>The paper occupied a small part of the 480 × 480 image from the left-head (top) camera. I built a separate object-of-interest (OOI) model to follow it with a square crop. I kept the full left-head image for workspace context and passed the zoomed crop to the checkpoint planner as a separate visual input.</p>
-          <p>I annotated the paper in CVAT. The early plain-paper set had 50 annotated episodes, and the marked-paper competition set had 76. I used 72 episodes for training and four for validation in the later crop-model run.</p>
-        </div>
-
-        <div class="feature-row section-grid">
+        <div class="feature-row">
           <div class="prose">
-            <h3>Crop model architecture</h3>
+            <h3 id="ooi-title">Finding the paper in the left-head image</h3>
+            <p>The paper occupied a small part of the 480 × 480 image from the left-head (top) camera. I built a separate object-of-interest (OOI) model to follow it with a square crop. I kept the full left-head image for workspace context and passed the zoomed crop to the checkpoint planner as a separate visual input.</p>
+            <p>I annotated the paper in CVAT. The early plain-paper set had 50 annotated episodes, and the marked-paper competition set had 76. I used 72 episodes for training and four for validation in the later crop-model run.</p>
+
+            <h3 class="section-grid">Crop model architecture</h3>
             <p>A shared, frozen DINOv3 ViT-S+/16 encoder extracted patch features from the left-head image and both wrist cameras. Two cross-attention blocks let the left-head features attend to the wrist views. The model predicted the center and side length of one square in left-head image coordinates.</p>
             <p>The camera frames and early model inputs were 480 × 480. The later competition run resized the same camera views to 224 × 224, giving a 14 × 14 heatmap, and exported 224 × 224 crops. Both runs used the same four loss weights.</p>
           </div>
-          <figure class="report-figure still-figure">
+          <figure class="report-figure still-figure crop-architecture-figure">
             <a href="./assets/ooi-architecture-480.png" target="_blank" rel="noopener"><img src="./assets/ooi-architecture-480.png" width="1491" height="1055" loading="lazy" alt="Crop architecture for 480 by 480 images. A frozen DINOv3 encoder processes the left-head and wrist views. Cross-attention combines their features before the model predicts a square crop in the left-head image."></a>
-            <figcaption>The 480 × 480 crop-model architecture. The left-head image supplies the coordinate grid. The two wrist views supply context.</figcaption>
           </figure>
         </div>
 

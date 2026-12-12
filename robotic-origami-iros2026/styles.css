@@ -642,6 +642,10 @@ tbody tr {
   box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
+.crop-architecture-figure > a {
+  border: 0;
+}
+
 .still-figure img {
   border-radius: 5px;
 }
