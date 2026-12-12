@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=32">
-  <script src="./script.js?v=9" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=33">
+  <script src="./script.js?v=10" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -418,10 +418,165 @@
         </div>
       </section>
 
-      <div class="prose section-grid">
-        <h3>Labeling checkpoints and transitions</h3>
-        <p>With the zoomed view available, I needed a timeline of the fold. I built an annotation interface to label manipulation stages and the transitions between them. For example, aligning the first triangle and pressing its crease became separate checkpoints. I used the annotated boundaries to define a 0–1 progress target within each stage or transition.</p>
-      </div>
+      <section class="checkpoint-example section-grid" id="manual-checkpoints" aria-labelledby="manual-checkpoints-title">
+        <h3 id="manual-checkpoints-title">Labeling checkpoints and transitions</h3>
+        <p>I used a labeling interface to mark where each action began and when it was complete. Aligning the first triangle and pressing its crease were separate checkpoints. Each checkpoint had a <strong>progress</strong> segment while the robot performed the action and a <strong>transition</strong> segment after it completed the action. I used the marked boundaries to turn position within each segment into a 0–1 training target.</p>
+        <div class="checkpoint-viewer">
+          <div>
+            <video class="checkpoint-video" controls muted playsinline preload="metadata" width="480" height="480" poster="./assets/checkpoint-reference/poster.webp" aria-label="Left-head video of the manually labeled marked-paper demonstration">
+              <source src="./assets/checkpoint-reference/head-left.mp4" type="video/mp4">
+              <a href="./assets/checkpoint-reference/head-left.mp4">Open the marked-paper demonstration</a>.
+            </video>
+            <div class="checkpoint-controls" hidden>
+              <button type="button" class="episode-play checkpoint-play" aria-label="Play checkpoint demonstration">
+                <svg class="episode-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg>
+                <svg class="episode-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+              </button>
+              <div class="checkpoint-timeline">
+                <div class="checkpoint-segments" aria-hidden="true">
+                  <span data-phase="progress" style="flex-grow: 390"></span>
+                  <span data-phase="transition" style="flex-grow: 40"></span>
+                  <span data-phase="progress" style="flex-grow: 206"></span>
+                  <span data-phase="transition" style="flex-grow: 29"></span>
+                  <span data-phase="progress" style="flex-grow: 238"></span>
+                  <span data-phase="transition" style="flex-grow: 30"></span>
+                  <span data-phase="progress" style="flex-grow: 230"></span>
+                  <span data-phase="transition" style="flex-grow: 35"></span>
+                  <span data-phase="progress" style="flex-grow: 401"></span>
+                  <span data-phase="transition" style="flex-grow: 95"></span>
+                  <span data-phase="progress" style="flex-grow: 67"></span>
+                  <span data-phase="transition" style="flex-grow: 35"></span>
+                  <span data-phase="progress" style="flex-grow: 410"></span>
+                  <span data-phase="transition" style="flex-grow: 36"></span>
+                  <span data-phase="progress" style="flex-grow: 187"></span>
+                  <span data-phase="transition" style="flex-grow: 32"></span>
+                  <span data-phase="progress" style="flex-grow: 560"></span>
+                  <span data-phase="transition" style="flex-grow: 29"></span>
+                  <span data-phase="progress" style="flex-grow: 205"></span>
+                  <span data-phase="transition" style="flex-grow: 30"></span>
+                  <span data-phase="progress" style="flex-grow: 159"></span>
+                  <span data-phase="transition" style="flex-grow: 27"></span>
+                  <span data-phase="progress" style="flex-grow: 30"></span>
+                  <span data-phase="transition" style="flex-grow: 30"></span>
+                  <span data-phase="progress" style="flex-grow: 68"></span>
+                  <span data-phase="transition" style="flex-grow: 20"></span>
+                  <span data-phase="progress" style="flex-grow: 31"></span>
+                  <span data-phase="transition" style="flex-grow: 24"></span>
+                  <span data-phase="reset" style="flex-grow: 162"></span>
+                </div>
+                <input class="checkpoint-scrub" type="range" min="0" max="3836" value="0" step="1" aria-label="Seek through the labeled demonstration">
+                <span class="checkpoint-tooltip" aria-hidden="true" hidden></span>
+              </div>
+              <span class="checkpoint-clock">0:00 / 2:08</span>
+            </div>
+            <p class="section-note">Manually labeled marked-paper episode 1 · Left-head camera · 1× speed. Footage from the <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Sharpa Robotic Origami Challenge dataset</a> (CC BY 4.0).</p>
+          </div>
+          <aside class="checkpoint-reader panel" aria-label="Checkpoint viewer legend and current label">
+            <h4>Timeline legend</h4>
+            <ul class="checkpoint-legend">
+              <li><span data-phase="progress" aria-hidden="true"></span> Progress within a checkpoint</li>
+              <li><span data-phase="transition" aria-hidden="true"></span> Transition after a checkpoint</li>
+              <li><span data-phase="reset" aria-hidden="true"></span> Reset to default position</li>
+            </ul>
+            <p>Scrub the video or choose a checkpoint image to see its label.</p>
+            <div class="checkpoint-current" hidden>
+              <p class="checkpoint-phase"></p>
+              <strong class="checkpoint-label" aria-live="polite"></strong>
+              <p class="checkpoint-window"></p>
+              <label for="checkpoint-local-progress">Progress within this segment <output class="checkpoint-percent"></output></label>
+              <progress id="checkpoint-local-progress" max="1" value="0"></progress>
+            </div>
+          </aside>
+        </div>
+        <h4>Checkpoint frames</h4>
+        <ol class="checkpoint-frames">
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=0.000" data-checkpoint-start="0">
+              <img src="./assets/checkpoint-reference/checkpoint-01.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>01</strong> Align first triangle fold</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=14.333" data-checkpoint-start="430">
+              <img src="./assets/checkpoint-reference/checkpoint-02.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>02</strong> Creasing on first triangle fold</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=22.167" data-checkpoint-start="665">
+              <img src="./assets/checkpoint-reference/checkpoint-03.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>03</strong> Align second triangle fold</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=31.100" data-checkpoint-start="933">
+              <img src="./assets/checkpoint-reference/checkpoint-04.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>04</strong> Creasing on second triangle fold</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=39.933" data-checkpoint-start="1198">
+              <img src="./assets/checkpoint-reference/checkpoint-05.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>05</strong> Folding and aligning along center crease</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=56.467" data-checkpoint-start="1694">
+              <img src="./assets/checkpoint-reference/checkpoint-06.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>06</strong> Creasing again along center fold</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=59.867" data-checkpoint-start="1796">
+              <img src="./assets/checkpoint-reference/checkpoint-07.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>07</strong> Align first wing fold</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=74.733" data-checkpoint-start="2242">
+              <img src="./assets/checkpoint-reference/checkpoint-08.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>08</strong> Creasing on first wing fold</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=82.033" data-checkpoint-start="2461">
+              <img src="./assets/checkpoint-reference/checkpoint-09.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>09</strong> Align second wing fold</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=101.667" data-checkpoint-start="3050">
+              <img src="./assets/checkpoint-reference/checkpoint-10.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>10</strong> Creasing on second wing fold</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=109.500" data-checkpoint-start="3285">
+              <img src="./assets/checkpoint-reference/checkpoint-11.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>11</strong> Aligning and holding airplane center</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=115.700" data-checkpoint-start="3471">
+              <img src="./assets/checkpoint-reference/checkpoint-12.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>12</strong> Creasing wings along airplane center</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=117.700" data-checkpoint-start="3531">
+              <img src="./assets/checkpoint-reference/checkpoint-13.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>13</strong> Picking up airplane about the center</span>
+            </a>
+          </li>
+          <li>
+            <a href="./assets/checkpoint-reference/head-left.mp4#t=120.633" data-checkpoint-start="3619">
+              <img src="./assets/checkpoint-reference/checkpoint-14.webp" width="288" height="288" loading="lazy" alt="">
+              <span><strong>14</strong> Placing down finished airplane</span>
+            </a>
+          </li>
+        </ol>
+        <script type="application/json" class="checkpoint-data">{"fps":30,"frames":3836,"segments":[["align first triangle fold",0,390],["completed alignment of first triangle fold",390,430],["creasing on first triangle fold",430,636],["completed creasing and first triangle fold",636,665],["align second triangle fold",665,903],["completed alignment of second triangle fold",903,933],["creasing on second triangle fold",933,1163],["completed creasing and second triangle fold",1163,1198],["folding and aligning along center crease",1198,1599],["completed aligning fold along center crease",1599,1694],["creasing again along center fold",1694,1761],["completed creasing along center fold",1761,1796],["align first wing fold",1796,2206],["completed alignment of first wing fold",2206,2242],["creasing on first wing fold",2242,2429],["completed creasing on first wing fold",2429,2461],["align second wing fold",2461,3021],["completed alignment of second wing fold",3021,3050],["creasing on second wing fold",3050,3255],["completed creasing on second wing fold",3255,3285],["aligning and holding airplane center",3285,3444],["completed alignment and held airplane center",3444,3471],["creasing wings along airplane center",3471,3501],["completed creasing wings along airplane center",3501,3531],["picking up airplane about the center",3531,3599],["completed picking up airplane about the center",3599,3619],["placing down finished airplane",3619,3650],["completed placing down finished airplane",3650,3674],["reset to default position",3674,3836]]}</script>
+      </section>
 
       <div class="feature-row" id="task">
         <figure class="report-figure still-figure">
