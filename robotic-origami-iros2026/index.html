@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=42">
+  <link rel="stylesheet" href="./styles.css?v=43">
   <script src="./script.js?v=11" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
@@ -610,13 +610,52 @@ D(i,j)&=d(i,j)\\
 \end{aligned}\]</div>
       <p>Starting at the first cell, DTW advances one episode or both at each step. This lets one reference frame align with several target frames when an action takes longer. Backtracking from the last cell recovers the minimum-total-cost path. Sampling both axes at stride 10 gives roughly 100 times fewer cells than a full-frame grid.</p>
       <h4>How references vote on a boundary</h4>
-      <p>Suppose a manually marked boundary is at sampled reference index 39. In the example grid, that row matches target indices 51 and 52. I collect all target indices matched to reference rows 36 through 42 and take their median. Every matched pair contributes one entry. The 13 entries run from 48 to 60, so the seventh entry, 54, is this reference’s vote. Row 40 contributes five matches, which explains why the vote lands later than either direct match for row 39.</p>
-      <p>For each target, I aligned all 76 references, ranked them by average path cost, and kept the 10 lowest-cost matches. A path with 400 matched pairs and total cost 80 has an average cost of 0.20. I converted that average into a voting weight. For example, costs of 0.10 and 0.18 yield weights of about 0.287 and 0.105. Each selected reference uses its weight for every boundary in that target.</p>
+      <p>Suppose I marked a boundary at sampled reference index 39. Its direct matches are 51 and 52. To give that reference one vote, I pool every target index matched to reference rows 36 through 42, three sampled steps on either side of the annotation.</p>
+      <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · DTW matches around one boundary" tabindex="0">
+        <table>
+          <caption>Worked example · DTW matches around one boundary</caption>
+          <thead><tr><th scope="col">Reference index</th><th scope="col">Matched target indices</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">36</th><td>48</td></tr>
+          <tr><th scope="row">37</th><td>49</td></tr>
+          <tr><th scope="row">38</th><td>50</td></tr>
+          <tr class="dtw-example-result"><th scope="row">39 · annotated boundary</th><td>51, 52</td></tr>
+          <tr><th scope="row">40</th><td>53, 54, 55, 56, 57</td></tr>
+          <tr><th scope="row">41</th><td>58</td></tr>
+          <tr><th scope="row">42</th><td>59, 60</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The pool contains 13 entries, from 48 through 60. The middle entry, seventh in order, is <strong>54</strong>. That is this reference’s vote. A longer stretch on either side of the annotation can shift the median, as row 40 does here.</p>
+      <p>For each target, I ranked all 76 references by average DTW path cost and kept the 10 lowest-cost matches. The average is the sum of the visited cell costs divided by the number of matched pairs. I converted each average into a voting weight that stays fixed across boundaries for that target.</p>
       <div class="dtw-equation" aria-label="Reference path cost and vote weight">\[\begin{aligned}
 c_r&=\frac{\sum_{(i,j)\in P_r}d(i,j)}{|P_r|}\\
 w_r&=\exp(-c_r/0.08)
 \end{aligned}\]</div>
-      <p>I sorted the votes by their proposed target locations and selected the first location where the cumulative weight reached half the total. For example, votes at 51, 54, and 58 with weight shares of 20%, 35%, and 45% produce running totals of 20%, 55%, and 100%. The weighted median is 54, so the coarse boundary is original frame 540.</p>
+      <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · Rank three references by average path cost" tabindex="0">
+        <table>
+          <caption>Worked example · Rank three references by average path cost</caption>
+          <thead><tr><th scope="col">Reference</th><th scope="col">Total path cost</th><th scope="col">Matched pairs</th><th scope="col">Average cost</th><th scope="col">Vote weight</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">A</th><td>40</td><td>400</td><td>0.100</td><td>0.287</td></tr>
+          <tr><th scope="row">B</th><td>60</td><td>500</td><td>0.120</td><td>0.223</td></tr>
+          <tr><th scope="row">C</th><td>66</td><td>400</td><td>0.165</td><td>0.127</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Reference A has an average cost of 40 ÷ 400 = 0.10 and weight exp(−0.10 ÷ 0.08) ≈ 0.287. Now suppose C, B, and A vote for sampled indices 51, 54, and 58. To find the weighted median, I sort by <em>proposed location</em> and add the weights in that order. The table shows the same weights as rounded percentages.</p>
+      <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · Combine the three boundary votes" tabindex="0">
+        <table>
+          <caption>Worked example · Combine the three boundary votes</caption>
+          <thead><tr><th scope="col">Proposed index</th><th scope="col">Reference</th><th scope="col">Weight share</th><th scope="col">Cumulative share</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">51</th><td>C</td><td>20%</td><td>20%</td></tr>
+          <tr class="dtw-example-result"><th scope="row">54</th><td>B</td><td>35%</td><td>55%</td></tr>
+          <tr><th scope="row">58</th><td>A</td><td>45%</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>54 wins</strong> because the cumulative weight first passes halfway there. With stride 10, the coarse boundary is original frame <strong>540</strong>.</p>
       <h4>Refine the boundary at the original frame rate</h4>
       <p>Starting from frame 540, I tested each eligible split from 532 through 548 using only head-left CLS features and recorded tactile readings. I computed head-left embeddings for the frames needed around the boundaries. For each signal, I averaged frames 530–531 to build a before example and frames 549–550 to build an after example, then normalized the averages.</p>
       <p>For each frame, I computed cosine similarity to both examples. The before and after scores combine the head-left feature \(h_i\) and tactile vector \(q_i\) with weights 0.6 and 0.3. The corresponding before and after prototypes are \(p_h^\pm\) and \(p_q^\pm\). A split at frame <var>t</var> assigns frames before it to the before example, and frame <var>t</var> onward to the after example.</p>
@@ -625,7 +664,32 @@ s_i^\pm &= 0.6\,\cos(h_i,p_h^\pm)+0.3\,\cos(q_i,p_q^\pm)\\
 S(t)&=\sum_{i=532}^{t-1}s_i^-+\sum_{i=t}^{548}s_i^+\\
 t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 \end{aligned}\]</div>
-      <p>Moving the split one frame later changes only the assignment of frame <var>t</var>, so the score changes by sₜ⁻ − sₜ⁺. In an illustrative example, frames 540 and 541 gain 0.39 and 0.21 when moved to the before side, while frame 542 loses 0.39. Among those four candidate splits, 542 scores highest. The pipeline checks the full window and keeps the best eligible split while preserving segment order and at least ten frames per segment. If 542 wins, frame 541 ends the preceding segment and frame 542 begins the next one.</p>
+      <p>Consider frame 540 in the target episode. The table shows illustrative cosine similarities to the two examples made from the target frames outside the search window.</p>
+      <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · Score frame 540 against both sides" tabindex="0">
+        <table>
+          <caption>Worked example · Score frame 540 against both sides</caption>
+          <thead><tr><th scope="col">Signal</th><th scope="col">Before similarity</th><th scope="col">After similarity</th><th scope="col">Scale</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Head-left</th><td>0.90</td><td>0.40</td><td>0.6</td></tr>
+          <tr><th scope="row">Tactile</th><td>0.80</td><td>0.50</td><td>0.3</td></tr>
+          <tr class="dtw-example-result"><th scope="row">Weighted score</th><td>0.78</td><td>0.39</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A split at 540 puts frame 540 on the after side. A split at 541 moves only that frame to before, raising the score by 0.78 − 0.39 = 0.39. The next row uses the same calculation for frame 541. Scores below are relative to the split at 540.</p>
+      <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · Move the split through neighboring frames" tabindex="0">
+        <table>
+          <caption>Worked example · Move the split through neighboring frames</caption>
+          <thead><tr><th scope="col">Candidate split</th><th scope="col">Frame moved to before</th><th scope="col">Before score</th><th scope="col">After score</th><th scope="col">Change</th><th scope="col">Score vs. 540</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">540</th><td>None</td><td></td><td></td><td></td><td>0.00</td></tr>
+          <tr><th scope="row">541</th><td>540</td><td>0.78</td><td>0.39</td><td>+0.39</td><td>+0.39</td></tr>
+          <tr class="dtw-example-result"><th scope="row">542</th><td>541</td><td>0.71</td><td>0.50</td><td>+0.21</td><td>+0.60</td></tr>
+          <tr><th scope="row">543</th><td>542</td><td>0.36</td><td>0.75</td><td>−0.39</td><td>+0.21</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>542 wins among these four candidates.</strong> The pipeline scores every eligible split in the full search window, preserves the order of the segments, and keeps at least ten frames in each. If 542 has the highest score across the window, frame 541 ends the previous segment and frame 542 starts the next.</p>
     </div>
     <div class="dtw-method-figures">
       <figure class="report-figure still-figure">

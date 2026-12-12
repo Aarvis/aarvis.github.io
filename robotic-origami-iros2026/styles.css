@@ -1273,6 +1273,21 @@ html[data-theme="dark"] .checkpoint-example {
   row-gap: 18px;
 }
 
+.dtw-example-table {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dtw-example-table :is(caption, th, td) {
+  padding: 8px 12px;
+}
+
+.dtw-example-result {
+  background: var(--surface-2);
+  font-weight: 700;
+}
+
 .dtw-method-figures {
   display: grid;
   gap: clamp(24px, 3vw, 40px);
