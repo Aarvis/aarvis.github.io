@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
   <script src="./script.js?v=3" defer></script>
 </head>
 <body>
@@ -66,15 +66,25 @@
       <div class="reading-paths" role="group" aria-labelledby="reading-paths-title">
         <button type="button" class="reading-path reading-path--journey" data-reading-choice="journey"
           aria-pressed="true" aria-controls="summary data planner training replay results competition-result limits resources">
-          <strong>Research Journey</strong>
-          <small>Default · About 8 min</small>
-          <span>Follow how I built, tested, and simplified the policy, from checkpoint annotations to direct action chunks.</span>
+          <span class="reading-path-header">
+            <span class="reading-path-label">
+              <strong>Research Journey</strong>
+              <span class="reading-path-status" aria-hidden="true">Selected</span>
+            </span>
+            <small>8 min read</small>
+          </span>
+          <span class="reading-path-description">Follow my experiments from checkpoint annotations to direct action chunks.</span>
         </button>
         <button type="button" class="reading-path reading-path--finals" data-reading-choice="finals"
           aria-pressed="false" aria-controls="finals-policy competition-result resources">
-          <strong>Finals Policy</strong>
-          <small>Quick read · About 2 min</small>
-          <span>Short on time? See the policy I ran in the finals and how it performed.</span>
+          <span class="reading-path-header">
+            <span class="reading-path-label">
+              <strong>Finals Policy</strong>
+              <span class="reading-path-status" aria-hidden="true">Selected</span>
+            </span>
+            <small>Quick read · 2 min</small>
+          </span>
+          <span class="reading-path-description">See the policy I ran in the finals and how it performed.</span>
         </button>
       </div>
     </section>
