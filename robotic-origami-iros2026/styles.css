@@ -673,6 +673,53 @@ tbody tr {
   margin: 24px auto 0;
 }
 
+.planner-architecture-figure {
+  width: min(100%, 1480px);
+  margin-top: 26px;
+}
+
+.planner-architecture-figure > a {
+  overflow: hidden;
+}
+
+.planner-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(28px, 5vw, 76px);
+  row-gap: 26px;
+  width: min(100%, 1120px);
+  margin: 36px auto 0;
+}
+
+.planner-details h4 {
+  margin: 0 0 9px;
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+
+.planner-details p {
+  margin: 0 0 12px;
+}
+
+.planner-metric {
+  width: min(100%, 1120px);
+  margin: 24px auto 8px;
+  padding: 13px 18px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.planner-metric p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .planner-details {
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+}
+
 .report-figure + .table-wrap {
   margin-top: 20px;
 }

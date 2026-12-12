@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=43">
+  <link rel="stylesheet" href="./styles.css?v=44">
   <script src="./script.js?v=11" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
@@ -766,10 +766,41 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 
       <article class="panel section-grid" id="progress">
         <h3>Training the checkpoint planner</h3>
-        <p>I trained a separate temporal model on a history of observations, combining visual tokens from the full left-head image, both wrist views, and the left-head crop with joint positions and 60D fingertip force/torque readings. The competition label set had 14 ordered checkpoints, each with a progress phase and a transition phase, plus a terminal state.</p>
-        <p>The model predicted the active checkpoint and phase, how far the robot had progressed within the checkpoint, and how far it had progressed through a transition. The checkpoint and phase located the robot in the overall sequence, while the local scores described progress within that part of the fold. The model also exported a history embedding, and the runtime computed uncertainty from the checkpoint probabilities. I tested these features as prefix tokens for π<sub>0.5</sub>.</p>
-        <p>The later planner run logged <strong>95.0% raw state accuracy</strong> at step 48,000 on its 12-episode validation split. This measures agreement with the checkpoint and phase labels.</p>
+        <p>A paper-folding episode lasts a few minutes, so asking a policy to infer the whole task phase from raw observations alone gives it a long horizon to manage. I trained a checkpoint planner to summarize where the fold was, whether a checkpoint was underway or transitioning, and how far each phase had progressed. The competition labels covered 14 ordered checkpoints, each with a progress and transition phase, followed by a terminal state.</p>
+        <p>The planner processed a short history of camera, robot-state, and tactile observations. Its prediction heads described the current labeled state; a separate temporal feature retained information from the observation history. An adapter packaged these outputs as four prefix tokens for policy experiments. The diagram shows the later 224 px head-left and tactile-conditioned planner variant.</p>
       </article>
+
+      <figure class="report-figure wide-figure still-figure planner-architecture-figure">
+        <a href="./assets/checkpoint-planner-architecture.svg" target="_blank" rel="noopener"><img src="./assets/checkpoint-planner-architecture.svg" width="1600" height="940" loading="lazy" alt="Checkpoint planner architecture: DINOv3 camera and paper-crop tokens, 65D joint state, and 60D tactile values form per-frame features. A 30-step causal transformer feeds checkpoint, phase, progress, and history outputs, which are converted into four policy-prefix tokens."></a>
+        <figcaption>Architecture of the later checkpoint planner experiment. The crop-aware and crop-free visual branches shared the frame and temporal encoders; the crop-free branch was trained to match the crop-aware representation.</figcaption>
+      </figure>
+
+      <article class="planner-details section-grid">
+        <div>
+          <h4>1 · Encode each observation</h4>
+          <p>For each time step, I used DINOv3 ViT-S/16+ patch features from the head-left image, both wrist images, and the object-of-interest (OOI) paper crop. A 224 × 224 image produced a 14 × 14 grid of 384-dimensional patch tokens. Learned resamplers compressed each wrist view to 128 tokens; the OOI crop attended to the camera context so the planner could represent the paper together with the hands around it.</p>
+          <p>In parallel, a small MLP encoded the 65D joint state as 128 features, and another encoded the 60D tactile vector as 64 features. The visual, state, and tactile features were fused into a 512D token for that time step.</p>
+        </div>
+        <div>
+          <h4>2 · Read the recent history</h4>
+          <p>The model processed up to 30 sampled time steps with a four-layer, eight-head causal transformer. Causal attention let each token use earlier observations without looking into the future. Timestamps and rotary position encoding represented temporal order and spacing. The final token became a 512D summary of the recent history.</p>
+          <p>The architecture kept two visual routes: a crop-aware route with the OOI tokens and a context route without them. Both produced planner predictions, while a distillation loss encouraged the context route to reproduce the crop-aware representation. This tested whether the model could retain useful localization when the crop signal was absent.</p>
+        </div>
+        <div>
+          <h4>3 · Predict checkpoint and progress</h4>
+          <p>A shared 256D trunk fed three supervised heads. The checkpoint head classified 14 checkpoints plus <code>DONE</code>. The phase head predicted progress versus transition for each checkpoint. The two-value regression head estimated progress within the checkpoint and progress through its transition.</p>
+          <p>The runtime combined checkpoint and conditional phase probabilities into a 29-state belief: 14 checkpoints × 2 phases, plus <code>DONE</code>. It derived three confidence features from the checkpoint probabilities—normalized entropy, maximum probability, and the gap between the two highest probabilities. These uncertainty values were computed from the distribution, not predicted by another learned head.</p>
+        </div>
+        <div>
+          <h4>4 · Package the policy prefix</h4>
+          <p>A prefix adapter projected four pieces of planner output into the policy’s hidden width: the 29-value state belief, the two progress values, the three confidence values, and the 512D history embedding. Type embeddings identified each token. I evaluated these tokens as additional context for π<sub>0.5</sub>.</p>
+          <p>The planner was one stage in the research path, not the final policy architecture. The final competition policy used direct observation-to-action-chunk prediction with its separately trained tactile encoder.</p>
+        </div>
+      </article>
+
+      <aside class="planner-metric">
+        <p><strong>Recorded validation result</strong> · At training step 48,000, the later run reported <strong>95.0% raw state accuracy</strong> and 97.1% checkpoint accuracy on a 12-episode validation split. Raw state accuracy required both the checkpoint and its progress/transition phase to match.</p>
+      </aside>
 
       <figure class="report-figure wide-figure still-figure">
         <a href="./assets/prefix-architecture.webp" target="_blank" rel="noopener"><img src="./assets/prefix-architecture.webp" width="1830" height="862" loading="lazy" alt="The planner uses camera, crop, state, and tactile observations to produce progress features. A separate tactile encoder uses a frozen SharpaWave tokenizer and a learned adapter to produce 40 prefix tokens."></a>

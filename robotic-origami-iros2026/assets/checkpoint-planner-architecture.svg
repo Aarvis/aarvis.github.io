@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940" role="img" aria-labelledby="title desc">
+  <title id="title">Checkpoint planner architecture</title>
+  <desc id="desc">Camera, paper crop, robot state, and tactile inputs are encoded into per-frame features. A causal temporal transformer processes up to 30 observations and predicts checkpoint, phase, progress, confidence, and a history representation. An adapter turns four outputs into policy prefix tokens.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a84239"/></marker>
+    <style>
+      .bg{fill:#fbf6eb}.ink{fill:#1a1614}.muted{fill:#62584e}.line{stroke:#cbbfa5}.accent{fill:#c8372d}.accent-stroke{stroke:#c8372d}
+      .panel{fill:#fffaf1;stroke:#cbbfa5;stroke-width:2}.warm{fill:#f7e7d8;stroke:#d4ac91;stroke-width:2}.red{fill:#f8e5e1;stroke:#c8372d;stroke-width:2}
+      .dark{fill:#2b211d;stroke:#2b211d;stroke-width:2}.darktext{fill:#fff8ef}
+      .title{font:700 34px Inter,system-ui,sans-serif;fill:#1a1614}.kicker{font:700 17px Inter,system-ui,sans-serif;letter-spacing:2px;fill:#a84239}
+      .head{font:700 22px Inter,system-ui,sans-serif;fill:#1a1614}.body{font:500 17px Inter,system-ui,sans-serif;fill:#342b25}.small{font:500 14px Inter,system-ui,sans-serif;fill:#62584e}
+      .whitehead{font:700 20px Inter,system-ui,sans-serif;fill:#fff8ef}.whitebody{font:500 16px Inter,system-ui,sans-serif;fill:#fff1e5}
+      .arrow{fill:none;stroke:#a84239;stroke-width:3;marker-end:url(#arrow)}.thin{fill:none;stroke:#b8a990;stroke-width:2;stroke-dasharray:7 7}
+      .num{fill:#f0d2c8}.numtext{font:700 16px Inter,system-ui,sans-serif;fill:#792920}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="940" rx="18"/>
+  <text x="52" y="58" class="kicker">CHECKPOINT / PROGRESS PLANNER</text>
+  <text x="52" y="103" class="title">From observations to a compact task-state prefix</text>
+  <text x="52" y="132" class="small">The planner summarizes recent fold progress; the policy can condition its action generation on that summary.</text>
+
+  <text x="52" y="181" class="kicker">1 · INPUTS PER TIME STEP</text>
+  <rect x="48" y="199" width="300" height="267" rx="15" class="panel"/>
+  <circle cx="78" cy="233" r="16" class="num"/><text x="73" y="239" class="numtext">A</text>
+  <text x="106" y="240" class="head">Three camera views</text>
+  <text x="72" y="279" class="body">Head-left + both wrists</text>
+  <text x="72" y="306" class="body">DINOv3 ViT-S/16+</text>
+  <text x="72" y="333" class="body">196 patch tokens per view</text>
+  <text x="72" y="360" class="body">384 features per patch</text>
+  <path d="M72 383h250" class="line"/>
+  <text x="72" y="414" class="small">Left-head image only; no head-right view</text>
+  <rect x="48" y="482" width="300" height="121" rx="15" class="red"/>
+  <text x="72" y="519" class="head">OOI paper crop</text>
+  <text x="72" y="550" class="body">224 × 224 crop · 196 × 384</text>
+  <text x="72" y="578" class="small">Attends to camera context</text>
+  <rect x="48" y="619" width="300" height="92" rx="15" class="warm"/>
+  <text x="72" y="655" class="head">Robot state · 65D</text><text x="72" y="684" class="small">Normalized → 128D MLP features</text>
+  <rect x="48" y="727" width="300" height="92" rx="15" class="warm"/>
+  <text x="72" y="763" class="head">Tactile readings · 60D</text><text x="72" y="792" class="small">Normalized → 64D MLP features</text>
+
+  <path d="M350 332H388" class="arrow"/><path d="M350 539H388" class="arrow"/><path d="M350 665H388" class="arrow"/><path d="M350 773H388" class="arrow"/>
+  <text x="395" y="181" class="kicker">2 · VISUAL + FRAME ENCODING</text>
+  <rect x="392" y="199" width="347" height="194" rx="15" class="panel"/>
+  <text x="416" y="238" class="head">Resample camera context</text>
+  <text x="416" y="275" class="body">Each camera view: 196 → 128 tokens</text>
+  <text x="416" y="305" class="body">Head-left patches add scene context</text>
+  <text x="416" y="346" class="small">384D tokens · learned view-specific queries</text>
+  <rect x="392" y="415" width="347" height="188" rx="15" class="red"/>
+  <text x="416" y="454" class="head">Crop-aware visual route</text>
+  <text x="416" y="491" class="body">OOI crop queries wrist context</text>
+  <text x="416" y="521" class="body">One cross-attention fusion block</text>
+  <text x="416" y="560" class="small">Crop-free context route runs in parallel</text>
+  <text x="416" y="584" class="small">and is distilled toward crop-aware features</text>
+  <rect x="392" y="625" width="347" height="194" rx="15" class="dark"/>
+  <text x="416" y="665" class="whitehead">Fuse each frame</text>
+  <text x="416" y="701" class="whitebody">Visual 384 + state 128 + tactile 64</text>
+  <text x="416" y="731" class="whitebody">576D combined input</text>
+  <text x="416" y="769" class="whitebody">MLP → 512D frame token</text>
+  <text x="416" y="796" class="small" style="fill:#e7c9bd">Two visual routes share downstream design</text>
+  <path d="M565 393V610" class="thin"/><path d="M565 603V610" class="thin"/>
+  <path d="M565 610V625" class="arrow"/>
+
+  <text x="788" y="181" class="kicker">3 · TEMPORAL MODEL + HEADS</text>
+  <rect x="785" y="199" width="325" height="620" rx="15" class="panel"/>
+  <text x="812" y="241" class="head">Up to 30 sampled frames</text>
+  <text x="812" y="273" class="small">Timestamps + rotary position encoding</text>
+  <g transform="translate(812 302)">
+    <rect x="0" y="0" width="246" height="34" rx="7" class="warm"/><text x="14" y="23" class="small">t − 29</text>
+    <rect x="0" y="43" width="246" height="34" rx="7" class="warm"/><text x="14" y="66" class="small">t − 28</text>
+    <rect x="0" y="86" width="246" height="34" rx="7" class="warm"/><text x="14" y="109" class="small">…</text>
+    <rect x="0" y="129" width="246" height="34" rx="7" class="red"/><text x="14" y="152" class="small">current t</text>
+  </g>
+  <path d="M765 722V583H780" class="arrow"/>
+  <path d="M935 479v37" class="arrow"/>
+  <rect x="812" y="522" width="271" height="123" rx="13" class="dark"/>
+  <text x="835" y="563" class="whitehead">Causal transformer</text>
+  <text x="835" y="595" class="whitebody">4 layers · 8 attention heads</text>
+  <text x="835" y="622" class="whitebody">Current history summary: 512D</text>
+  <path d="M948 647v34" class="arrow"/>
+  <rect x="812" y="686" width="271" height="91" rx="13" class="warm"/>
+  <text x="835" y="722" class="head">Shared projection · 256D</text>
+  <text x="835" y="751" class="small">Branches to supervised prediction heads</text>
+
+  <text x="1158" y="181" class="kicker">4 · TASK OUTPUTS</text>
+  <rect x="1155" y="199" width="394" height="130" rx="15" class="red"/>
+  <text x="1181" y="239" class="head">Checkpoint · 15 classes</text>
+  <text x="1181" y="272" class="body">14 ordered stages + DONE</text>
+  <text x="1181" y="300" class="small">Softmax belief over task location</text>
+  <rect x="1155" y="347" width="394" height="130" rx="15" class="panel"/>
+  <text x="1181" y="387" class="head">Phase · 28 logits</text>
+  <text x="1181" y="420" class="body">Progress / transition per checkpoint</text>
+  <text x="1181" y="448" class="small">Conditional phase probabilities</text>
+  <rect x="1155" y="495" width="394" height="112" rx="15" class="panel"/>
+  <text x="1181" y="535" class="head">Local progress · 2 values</text>
+  <text x="1181" y="570" class="body">Checkpoint progress + transition progress</text>
+  <rect x="1155" y="625" width="394" height="112" rx="15" class="panel"/>
+  <text x="1181" y="665" class="head">Confidence + history</text>
+  <text x="1181" y="698" class="body">3 confidence values + 512D history</text>
+  <path d="M1110 730H1136M1136 264V681" class="thin"/>
+  <path d="M1136 264H1145M1136 412H1145M1136 551H1145M1136 681H1145" class="arrow"/>
+  <path d="M1352 329v13" class="thin"/><path d="M1352 477v13" class="thin"/>
+  <text x="1181" y="773" class="small">14 × 2 phases + DONE → 29 states</text>
+
+  <path d="M1548 681H1565V835H800" class="thin"/>
+  <path d="M800 835H780" class="arrow"/>
+  <rect x="48" y="854" width="1501" height="58" rx="14" class="dark"/>
+  <text x="75" y="891" class="whitehead">Prefix adapter</text>
+  <text x="262" y="891" class="whitebody">4 typed tokens → π₀.₅: state belief · two progress values · three confidence values · 512D history</text>
+</svg>
