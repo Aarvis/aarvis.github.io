@@ -7,8 +7,8 @@
   --muted: #6b6258;
   --line: #cbbfa5;
   --accent: #c8372d;
-  --button-bg: #eadfc7;
-  --button-text: #1a1614;
+  --button-bg: #241b19;
+  --button-text: #fff3ed;
   --shadow: 0 18px 48px rgb(58 52 46 / 14%);
   --nav-offset: 96px;
 }
@@ -22,8 +22,8 @@ html[data-theme="dark"] {
   --muted: #cbbfae;
   --line: #5d4e42;
   --accent: #f08074;
-  --button-bg: #3a342e;
-  --button-text: #f3ecde;
+  --button-bg: #f5dfd8;
+  --button-text: #2b1817;
   --shadow: 0 20px 68px rgb(0 0 0 / 46%);
 }
 
@@ -329,7 +329,7 @@ html[data-reading-path="journey"] [data-reading-content]:not([data-reading-conte
   border-radius: 12px;
   background: var(--path-bg);
   box-shadow: 0 3px 0 var(--path-border);
-  color: var(--text);
+  color: var(--path-title);
   font: inherit;
   text-align: start;
   cursor: pointer;
@@ -341,27 +341,27 @@ html[data-reading-path="journey"] [data-reading-content]:not([data-reading-conte
 }
 
 .reading-path--finals {
-  --path-bg: #e8b4c0;
+  --path-bg: #482528;
   --path-border: #bf8389;
-  --path-title: #7a211e;
+  --path-title: #ffd9da;
 }
 
 .reading-path--journey {
-  --path-bg: #eadfc7;
-  --path-border: #aa9271;
-  --path-title: #3a342e;
+  --path-bg: #241b19;
+  --path-border: #bd8176;
+  --path-title: #fff3ed;
 }
 
 html[data-theme="dark"] .reading-path--finals {
-  --path-bg: #492725;
+  --path-bg: #ecc4c8;
   --path-border: #ad6c6d;
-  --path-title: #ffc1ba;
+  --path-title: #481f25;
 }
 
 html[data-theme="dark"] .reading-path--journey {
-  --path-bg: #372d24;
-  --path-border: #92795f;
-  --path-title: #f0d6ad;
+  --path-bg: #fae9df;
+  --path-border: #bf8477;
+  --path-title: #38231e;
 }
 
 .reading-path-header, .reading-path-label {
