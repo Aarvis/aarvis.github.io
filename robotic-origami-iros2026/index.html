@@ -116,26 +116,7 @@
     <section class="section" id="summary" data-reading-content="journey" tabindex="-1" aria-labelledby="summary-title">
       <div class="section-heading">
         <h2 id="summary-title">TL;DR</h2>
-        <p>I annotated progress in teleoperation episodes, transferred labels with dynamic time warping, and trained a checkpoint planner and a separate tactile encoder. I tested both as conditioning for π<sub>0.5</sub> and compared spline targets with direct predictions of future joint positions.</p>
       </div>
-      <div class="cards">
-        <article class="panel">
-          <h3><a href="#data">610 episodes in the transfer set</a></h3>
-          <p>The competition dataset had 76 reference episodes and 534 targets for label transfer.</p>
-        </article>
-        <article class="panel">
-          <h3><a href="#replay">Low loss on a stationary tail</a></h3>
-          <p>On one matched replay, flow loss fell sharply where the demonstration’s target joint positions stopped changing.</p>
-        </article>
-        <article class="panel">
-          <h3><a href="#results">Third scored stage in the finals</a></h3>
-          <p>DUM-E placed first with 50/100. The organizers reported that one team reached the third scored stage.</p>
-        </article>
-      </div>
-      <figure class="report-figure wide-figure still-figure">
-        <a href="./assets/policy-architecture.webp" target="_blank" rel="noopener"><img src="./assets/policy-architecture.webp" width="1830" height="862" loading="lazy" alt="Two pipelines compare the planner-conditioned experiments with the Phase 3 deployment package. The latter keeps tactile conditioning, masks the planner prefix, and outputs 25 joint targets."></a>
-        <figcaption>The planner-conditioned experiments used an OOI crop and a learned progress prefix. The Phase 3 package kept FTP tactile conditioning, added a speed prompt, and masked the planner prefix.</figcaption>
-      </figure>
     </section>
 
     <section class="section" id="approach" data-reading-content="journey" aria-labelledby="approach-title">
