@@ -999,4 +999,8 @@ td code {
   #ooi-crop > .feature-row {
     grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   }
+
+  .crop-architecture-figure {
+    margin-top: 14px;
+  }
 }
