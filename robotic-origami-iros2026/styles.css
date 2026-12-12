@@ -1233,10 +1233,23 @@ html[data-theme="dark"] .checkpoint-example {
   padding: .65rem .85rem;
   background: var(--surface);
   border-radius: 5px;
-  white-space: pre;
+}
+
+.dtw-figure-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 36px);
+}
+
+.dtw-figure-row > figure {
+  width: min(100%, 480px);
+  margin: 0;
+  justify-self: end;
 }
 
 @media (max-width: 760px) {
+  .dtw-figure-row,
   .dtw-comparison {
     grid-template-columns: minmax(0, 1fr);
   }

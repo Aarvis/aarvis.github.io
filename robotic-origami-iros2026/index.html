@@ -7,8 +7,9 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=39">
+  <link rel="stylesheet" href="./styles.css?v=40">
   <script src="./script.js?v=11" defer></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -599,30 +600,44 @@
       <tr><th scope="row">Recorded 60D tactile readings</th><td>0.20</td></tr>
     </tbody></table>
   </div>
+  <div class="dtw-figure-row">
+    <div>
   <p>Each grid cell compares sampled reference frame <var>i</var> with sampled target frame <var>j</var>. Its cost is one minus cosine similarity between their fused vectors. Similar observations give low costs. Since the same scale is applied to both vectors, each unit-length modality contributes in proportion to its squared scale.</p>
-  <pre class="dtw-equation" aria-label="Frame-pair cost and DTW recurrence">d(i,j) = 1 − cos(zᵢ, z′ⱼ)
-D(i,j) = d(i,j) + min{D(i−1,j), D(i,j−1), D(i−1,j−1)}</pre>
+  <div class="dtw-equation" aria-label="Frame-pair cost and DTW recurrence">\[\begin{aligned}
+d(i,j)&=1-\cos(z_i,z'_j)\\
+D(i,j)&=d(i,j)+\min\{D(i-1,j),\,D(i,j-1),\,D(i-1,j-1)\}
+\end{aligned}\]</div>
   <p>Starting at the first cell, DTW advances one episode or both at each step. This lets one reference frame align with several target frames when an action takes longer. Backtracking from the last cell recovers the minimum-total-cost path. Sampling both axes at stride 10 gives roughly 100 times fewer cells than a full-frame grid.</p>
-  <figure class="report-figure wide-figure still-figure">
+    </div>
+  <figure class="report-figure still-figure">
     <a href="./assets/dtw/early-alignment.png" aria-label="Enlarge the full-episode DTW grid"><img src="./assets/dtw/early-alignment.png" loading="lazy" alt="Full episode cosine-distance grid with the real DINOv3 alignment path overlaid"></a>
     <figcaption>Full-episode alignment from an earlier DINOv3 experiment on zoomed episode 2. The saved path contains 923 matched pairs. This figure illustrates how an alignment can stretch locally when the two demonstrations proceed at different speeds.</figcaption>
   </figure>
+  </div>
   <h4>How references vote on a boundary</h4>
+  <div class="dtw-figure-row">
+    <div>
   <p>Suppose a manually marked boundary is at sampled reference index 39. In the example below, that row matches target indices 51 and 52. I collect all target indices matched to reference rows 36 through 42 and take their median. Every matched pair contributes one entry. The 13 entries run from 48 to 60, so the seventh entry, 54, is this reference’s vote. Row 40 contributes five matches, which explains why the vote lands later than either direct match for row 39.</p>
-  <figure class="report-figure wide-figure still-figure">
+    </div>
+  <figure class="report-figure still-figure">
     <a href="./assets/dtw/boundary-vote.png" aria-label="Enlarge the boundary voting example"><img src="./assets/dtw/boundary-vote.png" width="2000" height="1000" loading="lazy" alt="Illustrative DTW path through reference rows 36 to 42, with the annotated row and median vote marked"></a>
     <figcaption>Illustrative boundary vote. The highlighted row is the annotated boundary. The dashed line is the median of the pooled target matches.</figcaption>
   </figure>
+  </div>
   <p>For each target, I aligned all 76 references, ranked them by average path cost, and kept the 10 lowest-cost matches. A path with 400 matched pairs and total cost 80 has an average cost of 0.20. I converted that average into a voting weight. For example, costs of 0.10 and 0.18 yield weights of about 0.287 and 0.105. Each selected reference uses its weight for every boundary in that target.</p>
-  <pre class="dtw-equation" aria-label="Reference path cost and vote weight">cᵣ = Σ d(i,j) over the matched pairs in Pᵣ / number of matched pairs in Pᵣ
-wᵣ = exp(−cᵣ / 0.08)</pre>
+  <div class="dtw-equation" aria-label="Reference path cost and vote weight">\[\begin{aligned}
+c_r&=\frac{\sum_{(i,j)\in P_r}d(i,j)}{|P_r|}\\
+w_r&=\exp(-c_r/0.08)
+\end{aligned}\]</div>
   <p>I sorted the votes by their proposed target locations and selected the first location where the cumulative weight reached half the total. For example, votes at 51, 54, and 58 with weight shares of 20%, 35%, and 45% produce running totals of 20%, 55%, and 100%. The weighted median is 54, so the coarse boundary is original frame 540.</p>
   <h4>Refine the boundary at the original frame rate</h4>
   <p>Starting from frame 540, I tested each eligible split from 532 through 548 using only head-left CLS features and recorded tactile readings. I computed head-left embeddings for the frames needed around the boundaries. For each signal, I averaged frames 530–531 to build a before example and frames 549–550 to build an after example, then normalized the averages.</p>
-  <p>For each frame, I computed cosine similarity to both examples. The before and after scores each combine head-left similarity with weight 0.6 and tactile similarity with weight 0.3. A split at frame <var>t</var> assigns frames before it to the before example, and frame <var>t</var> onward to the after example.</p>
-  <pre class="dtw-equation" aria-label="Frame scores and local split score">sᵢ⁻ = 0.6 × cos(headᵢ, head-before) + 0.3 × cos(tactileᵢ, tactile-before)
-sᵢ⁺ = 0.6 × cos(headᵢ, head-after)  + 0.3 × cos(tactileᵢ, tactile-after)
-S(t) = Σ sᵢ⁻ for 532 ≤ i &lt; t  +  Σ sᵢ⁺ for t ≤ i ≤ 548</pre>
+  <p>For each frame, I computed cosine similarity to both examples. The before and after scores combine the head-left feature \(h_i\) and tactile vector \(q_i\) with weights 0.6 and 0.3. The corresponding before and after prototypes are \(p_h^\pm\) and \(p_q^\pm\). A split at frame <var>t</var> assigns frames before it to the before example, and frame <var>t</var> onward to the after example.</p>
+  <div class="dtw-equation" aria-label="Frame scores and local split score">\[\begin{aligned}
+s_i^\pm &= 0.6\,\cos(h_i,p_h^\pm)+0.3\,\cos(q_i,p_q^\pm)\\
+S(t)&=\sum_{i=532}^{t-1}s_i^-+\sum_{i=t}^{548}s_i^+\\
+t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
+\end{aligned}\]</div>
   <p>Moving the split one frame later changes only the assignment of frame <var>t</var>, so the score changes by sₜ⁻ − sₜ⁺. In an illustrative example, frames 540 and 541 gain 0.39 and 0.21 when moved to the before side, while frame 542 loses 0.39. Among those four candidate splits, 542 scores highest. The pipeline checks the full window and keeps the best eligible split while preserving segment order and at least ten frames per segment. If 542 wins, frame 541 ends the preceding segment and frame 542 begins the next one.</p>
   <h4>A manual reference and a transferred episode</h4>
   <p>These episodes come from the same July 14 recording session. Episode 1 had the lowest average DTW cost among the 76 references for episode 17. It was one of the ten references that voted on the transferred boundaries. Scrub either timeline to compare where the same checkpoints and transitions occur. Boundary accuracy against an independently labeled holdout remains unverified.</p>
