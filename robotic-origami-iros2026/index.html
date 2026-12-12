@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=40">
+  <link rel="stylesheet" href="./styles.css?v=41">
   <script src="./script.js?v=11" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
@@ -605,7 +605,8 @@
   <p>Each grid cell compares sampled reference frame <var>i</var> with sampled target frame <var>j</var>. Its cost is one minus cosine similarity between their fused vectors. Similar observations give low costs. Since the same scale is applied to both vectors, each unit-length modality contributes in proportion to its squared scale.</p>
   <div class="dtw-equation" aria-label="Frame-pair cost and DTW recurrence">\[\begin{aligned}
 d(i,j)&=1-\cos(z_i,z'_j)\\
-D(i,j)&=d(i,j)+\min\{D(i-1,j),\,D(i,j-1),\,D(i-1,j-1)\}
+D(i,j)&=d(i,j)\\
+&\quad+\min\{D(i-1,j),\,D(i,j-1),\,D(i-1,j-1)\}
 \end{aligned}\]</div>
   <p>Starting at the first cell, DTW advances one episode or both at each step. This lets one reference frame align with several target frames when an action takes longer. Backtracking from the last cell recovers the minimum-total-cost path. Sampling both axes at stride 10 gives roughly 100 times fewer cells than a full-frame grid.</p>
     </div>

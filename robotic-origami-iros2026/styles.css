@@ -1228,18 +1228,44 @@ html[data-theme="dark"] .checkpoint-example {
   grid-template-columns: minmax(0, 1fr);
 }
 
+#task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(16px, 2vw, 24px);
+}
+
+#task > :is(h3, h4, p, .table-wrap),
+.dtw-figure-row > div > p {
+  margin: 0;
+}
+
+#task > h4 {
+  margin-top: clamp(8px, 1.4vw, 20px);
+}
+
 .dtw-equation {
+  width: fit-content;
+  max-width: 100%;
   overflow-x: auto;
-  padding: .65rem .85rem;
-  background: var(--surface);
-  border-radius: 5px;
+  padding-block: 4px;
+}
+
+#task .dtw-equation mjx-container[display="true"] {
+  margin: 0;
+  text-align: left;
 }
 
 .dtw-figure-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(36%, 480px));
   align-items: start;
-  gap: clamp(16px, 3vw, 36px);
+  gap: clamp(20px, 3.5vw, 52px);
+}
+
+.dtw-figure-row > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 18px;
 }
 
 .dtw-figure-row > figure {
@@ -1248,9 +1274,18 @@ html[data-theme="dark"] .checkpoint-example {
   justify-self: end;
 }
 
+.dtw-figure-row figcaption {
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
 @media (max-width: 760px) {
   .dtw-figure-row,
   .dtw-comparison {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dtw-figure-row > figure {
+    justify-self: start;
   }
 }
