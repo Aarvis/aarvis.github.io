@@ -85,3 +85,87 @@ syncReadingPath();
 addEventListener("hashchange", syncReadingPath);
 addEventListener("scroll", updateRail, { passive: true });
 addEventListener("resize", updateRail);
+
+function setupEpisodePlayer(viewer) {
+  const tracks = Array.from(viewer.querySelectorAll("video"));
+  const [clock, ...followers] = tracks;
+  const controls = viewer.querySelector(".episode-controls");
+  const play = viewer.querySelector(".episode-play");
+  const seek = viewer.querySelector(".episode-seek");
+  const time = viewer.querySelector(".episode-time");
+  const error = viewer.querySelector(".episode-error");
+  let playbackRequest = 0;
+  let playing = false;
+
+  function formatTime(seconds) {
+    const wholeSeconds = Math.floor(seconds);
+    return Math.floor(wholeSeconds / 60) + ":" + String(wholeSeconds % 60).padStart(2, "0");
+  }
+
+  function updateProgress() {
+    seek.value = clock.currentTime;
+    time.textContent = formatTime(clock.currentTime) + " / " + formatTime(Number(seek.max));
+    seek.setAttribute("aria-valuetext", time.textContent);
+  }
+
+  function pause() {
+    playbackRequest++;
+    playing = false;
+    tracks.forEach((track) => track.pause());
+    play.textContent = "Play";
+  }
+
+  function seekTo(seconds) {
+    tracks.forEach((track) => {
+      track.currentTime = seconds;
+    });
+    updateProgress();
+  }
+
+  play.addEventListener("click", async () => {
+    if (playing) {
+      pause();
+      return;
+    }
+
+    if (clock.ended) seekTo(0);
+    error.hidden = true;
+    playing = true;
+    play.textContent = "Pause";
+    const request = ++playbackRequest;
+    try {
+      await Promise.all(tracks.map((track) => track.play()));
+    } catch {
+      if (request !== playbackRequest) return;
+      pause();
+      error.hidden = false;
+    }
+  });
+
+  seek.addEventListener("input", () => seekTo(Number(seek.value)));
+  clock.addEventListener("loadedmetadata", () => {
+    seek.max = clock.duration;
+    updateProgress();
+  });
+  clock.addEventListener("timeupdate", () => {
+    updateProgress();
+    if (!playing || clock.seeking) return;
+
+    for (const track of followers) {
+      if (track.readyState >= 2 && !track.seeking && Math.abs(track.currentTime - clock.currentTime) > 0.12) {
+        track.currentTime = clock.currentTime;
+      }
+    }
+  });
+  clock.addEventListener("ended", pause);
+  for (const track of tracks) {
+    track.addEventListener("error", () => {
+      pause();
+      error.hidden = false;
+    });
+  }
+  controls.hidden = false;
+  updateProgress();
+}
+
+setupEpisodePlayer(document.getElementById("dataset-episode"));

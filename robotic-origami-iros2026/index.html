@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=12">
-  <script src="./script.js?v=3" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=13">
+  <script src="./script.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -186,6 +186,50 @@
         <p>I trained on Sharpa’s bimanual paper-airplane folding demonstrations. The full LeRobot v3.0 release contains 682 episodes from 51 recording sessions, sampled at 30 Hz. I used the left head camera and both wrists in the visual pipeline, and built checkpoint and crop annotations on top of the recordings. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer dataset and schema</a></p>
       </div>
 
+      <section class="dataset-episode" id="dataset-episode" aria-labelledby="dataset-episode-title">
+        <h3 id="dataset-episode-title">Teleoperation episode 17</h3>
+        <div class="episode-views" role="region" aria-label="Six camera views" tabindex="0">
+          <figure class="episode-view">
+            <figcaption>Left head</figcaption>
+            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left head"
+              poster="./assets/episode-17-head-left.webp" src="./assets/episode-17-head-left.mp4"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Right head</figcaption>
+            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right head"
+              poster="./assets/episode-17-head-right.webp" src="./assets/episode-17-head-right.mp4"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Left wrist</figcaption>
+            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left wrist"
+              poster="./assets/episode-17-wrist-left.webp" src="./assets/episode-17-wrist-left.mp4"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Right wrist</figcaption>
+            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right wrist"
+              poster="./assets/episode-17-wrist-right.webp" src="./assets/episode-17-wrist-right.mp4"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Tactile deformation</figcaption>
+            <video muted playsinline preload="metadata" width="750" height="300" aria-label="Tactile deformation"
+              poster="./assets/episode-17-tactile-deform.webp" src="./assets/episode-17-tactile-deform.mp4"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Raw tactile</figcaption>
+            <video muted playsinline preload="metadata" width="1000" height="300" aria-label="Raw tactile"
+              poster="./assets/episode-17-tactile-raw.webp" src="./assets/episode-17-tactile-raw.mp4"></video>
+          </figure>
+        </div>
+        <div class="episode-controls" role="group" aria-label="Shared episode playback" hidden>
+          <button type="button" class="episode-play">Play</button>
+          <input class="episode-seek" type="range" min="0" max="68.6" value="0" step="0.03333" aria-label="Seek all six videos">
+          <span class="episode-time">0:00 / 1:08</span>
+        </div>
+        <p class="episode-error section-note" role="status" hidden>The episode could not be played. <a href="./assets/demonstration-episode-17.mp4">Open the combined video instead</a>.</p>
+        <noscript><p class="section-note"><a href="./assets/demonstration-episode-17.mp4">Play the full episode with all six views</a>.</p></noscript>
+        <p class="section-note">Recorded July 23, 2026. The full 4,115-frame demonstration plays at 2× speed. All six views share the same timeline. Footage from the <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Sharpa Robotic Origami Challenge dataset</a> (CC BY 4.0).</p>
+      </section>
+
       <div class="table-wrap dataset-table" role="region" aria-label="Organizer-provided dataset features" tabindex="0">
         <table>
           <caption>Organizer-provided dataset features</caption>
@@ -210,14 +254,6 @@
         </table>
       </div>
       <p class="section-note">The 65 joint dimensions are grouped as 7 left-arm, 22 left-hand, 7 right-arm, 22 right-hand, and 7 torso/motor axes. The tactile vector has one group per fingertip, ordered as <code>fx, fy, fz, tx, ty, tz</code>. Both tactile grids place the left hand above the right, with fingers ordered thumb to little finger. The 24-channel TCP field is omitted because it contained only zeros in all 38 local competition seasons I checked. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge#tactile-modality">Sharpa dataset documentation</a></p>
-
-      <figure class="report-figure wide-figure dataset-episode" id="dataset-episode">
-        <video controls muted playsinline preload="none" width="1280" height="648" poster="./assets/demonstration-episode-17.webp" aria-label="Six synchronized camera views of teleoperation episode 17">
-          <source src="./assets/demonstration-episode-17.mp4" type="video/mp4">
-          <a href="./assets/demonstration-episode-17.mp4">Open the six-view episode video</a>.
-        </video>
-        <figcaption><strong>Teleoperation episode 17 · July 23, 2026.</strong> The two head views, two wrist views, and both tactile streams share a timeline. The source episode has 4,115 frames at 30 Hz (2:17). This preview shows the full episode at 2× speed. Footage from the <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Sharpa Robotic Origami Challenge dataset</a> (CC BY 4.0), composited and sped up for this viewer.</figcaption>
-      </figure>
 
       <div class="table-wrap dataset-table" role="region" aria-label="Fields extracted or added for training" tabindex="0">
         <table>
