@@ -123,12 +123,7 @@ function setupEpisodePlayer(viewer) {
     updateProgress();
   }
 
-  play.addEventListener("click", async () => {
-    if (playing) {
-      pause();
-      return;
-    }
-
+  async function startPlayback() {
     if (clock.ended) seekTo(0);
     error.hidden = true;
     playing = true;
@@ -142,6 +137,11 @@ function setupEpisodePlayer(viewer) {
       pause();
       error.hidden = false;
     }
+  }
+
+  play.addEventListener("click", () => {
+    if (playing) pause();
+    else startPlayback();
   });
 
   seek.addEventListener("input", () => seekTo(Number(seek.value)));
@@ -166,6 +166,37 @@ function setupEpisodePlayer(viewer) {
       error.hidden = false;
     });
   }
+  const zoom = document.querySelector(".episode-zoom");
+  const zoomVideo = zoom.querySelector("video");
+  const zoomTitle = zoom.querySelector("h2");
+  viewer.querySelectorAll(".episode-expand").forEach((button, index) => {
+    const track = tracks[index];
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const startTime = clock.currentTime;
+      const wasPlaying = playing;
+      pause();
+
+      zoomTitle.textContent = viewer.querySelector("h3").textContent + " · " + track.getAttribute("aria-label");
+      zoom.style.setProperty("--episode-zoom-width", track.width + "px");
+      zoomVideo.poster = track.poster;
+      zoomVideo.src = track.src;
+      zoomVideo.currentTime = startTime;
+      zoom.showModal();
+      if (wasPlaying) zoomVideo.play().catch(() => {});
+
+      zoom.addEventListener("close", () => {
+        const resume = zoomVideo.readyState ? !zoomVideo.paused && !zoomVideo.ended : wasPlaying;
+        const time = zoomVideo.readyState ? zoomVideo.currentTime : startTime;
+        zoomVideo.pause();
+        zoomVideo.removeAttribute("src");
+        zoomVideo.load();
+        seekTo(time);
+        if (resume) startPlayback();
+      }, { once: true });
+    });
+  });
+
   controls.hidden = false;
   updateProgress();
 }

@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=16">
-  <script src="./script.js?v=6" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=17">
+  <script src="./script.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -192,33 +192,57 @@
         <div class="episode-views" role="region" aria-label="Six camera views" tabindex="0">
           <figure class="episode-view">
             <figcaption>Left head</figcaption>
-            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left head"
-              poster="./assets/episode-plain-01-head-left.webp" src="./assets/episode-plain-01-head-left.mp4"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge left head video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="480" height="480" aria-label="Left head"
+              poster="./assets/episode-plain-01-head-left.webp" src="./assets/episode-plain-01-head-left.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Right head</figcaption>
-            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right head"
-              poster="./assets/episode-plain-01-head-right.webp" src="./assets/episode-plain-01-head-right.mp4"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge right head video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="480" height="480" aria-label="Right head"
+              poster="./assets/episode-plain-01-head-right.webp" src="./assets/episode-plain-01-head-right.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Left wrist</figcaption>
-            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left wrist"
-              poster="./assets/episode-plain-01-wrist-left.webp" src="./assets/episode-plain-01-wrist-left.mp4"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge left wrist video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="480" height="480" aria-label="Left wrist"
+              poster="./assets/episode-plain-01-wrist-left.webp" src="./assets/episode-plain-01-wrist-left.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Right wrist</figcaption>
-            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right wrist"
-              poster="./assets/episode-plain-01-wrist-right.webp" src="./assets/episode-plain-01-wrist-right.mp4"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge right wrist video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="480" height="480" aria-label="Right wrist"
+              poster="./assets/episode-plain-01-wrist-right.webp" src="./assets/episode-plain-01-wrist-right.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Tactile deformation</figcaption>
-            <video muted playsinline preload="metadata" width="750" height="300" aria-label="Tactile deformation"
-              poster="./assets/episode-plain-01-tactile-deform.webp" src="./assets/episode-plain-01-tactile-deform.mp4"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge tactile deformation video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="1200" height="480" aria-label="Tactile deformation"
+              poster="./assets/episode-plain-01-tactile-deform.webp" src="./assets/episode-plain-01-tactile-deform.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Raw tactile</figcaption>
-            <video muted playsinline preload="metadata" width="1000" height="300" aria-label="Raw tactile"
-              poster="./assets/episode-plain-01-tactile-raw.webp" src="./assets/episode-plain-01-tactile-raw.mp4"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge raw tactile video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="1600" height="480" aria-label="Raw tactile"
+              poster="./assets/episode-plain-01-tactile-raw.webp" src="./assets/episode-plain-01-tactile-raw.mp4?v=3"></video>
+
           </figure>
         </div>
         <div class="episode-controls" role="group" aria-label="Shared episode playback" hidden>
@@ -229,7 +253,7 @@
           <input class="episode-seek" type="range" min="0" max="228.933333" value="0" step="0.03333" aria-label="Seek all six videos">
           <span class="episode-time">0:00 / 3:48</span>
         </div>
-        <p class="episode-error section-note" role="status" hidden>The episode could not be played. <a href="./assets/episode-plain-01-head-left.mp4">Open the left-head video</a>.</p>
+        <p class="episode-error section-note" role="status" hidden>The episode could not be played. <a href="./assets/episode-plain-01-head-left.mp4?v=3">Open the left-head video</a>.</p>
         <noscript><p class="section-note"><a href="./assets/episode-plain-01-head-left.mp4">Open the left-head video</a>.</p></noscript>
         <p class="section-note">Teleoperation episode 1 · 1× speed</p>
       </section>
@@ -240,33 +264,57 @@
         <div class="episode-views" role="region" aria-label="Six camera views" tabindex="0">
           <figure class="episode-view">
             <figcaption>Left head</figcaption>
-            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left head"
-              poster="./assets/episode-17-head-left.webp" src="./assets/episode-17-head-left.mp4?v=2"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge left head video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="480" height="480" aria-label="Left head"
+              poster="./assets/episode-17-head-left.webp" src="./assets/episode-17-head-left.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Right head</figcaption>
-            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right head"
-              poster="./assets/episode-17-head-right.webp" src="./assets/episode-17-head-right.mp4?v=2"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge right head video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="480" height="480" aria-label="Right head"
+              poster="./assets/episode-17-head-right.webp" src="./assets/episode-17-head-right.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Left wrist</figcaption>
-            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left wrist"
-              poster="./assets/episode-17-wrist-left.webp" src="./assets/episode-17-wrist-left.mp4?v=2"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge left wrist video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="480" height="480" aria-label="Left wrist"
+              poster="./assets/episode-17-wrist-left.webp" src="./assets/episode-17-wrist-left.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Right wrist</figcaption>
-            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right wrist"
-              poster="./assets/episode-17-wrist-right.webp" src="./assets/episode-17-wrist-right.mp4?v=2"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge right wrist video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="480" height="480" aria-label="Right wrist"
+              poster="./assets/episode-17-wrist-right.webp" src="./assets/episode-17-wrist-right.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Tactile deformation</figcaption>
-            <video muted playsinline preload="metadata" width="750" height="300" aria-label="Tactile deformation"
-              poster="./assets/episode-17-tactile-deform.webp" src="./assets/episode-17-tactile-deform.mp4?v=2"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge tactile deformation video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="1200" height="480" aria-label="Tactile deformation"
+              poster="./assets/episode-17-tactile-deform.webp" src="./assets/episode-17-tactile-deform.mp4?v=3"></video>
+
           </figure>
           <figure class="episode-view">
             <figcaption>Raw tactile</figcaption>
-            <video muted playsinline preload="metadata" width="1000" height="300" aria-label="Raw tactile"
-              poster="./assets/episode-17-tactile-raw.webp" src="./assets/episode-17-tactile-raw.mp4?v=2"></video>
+            <button type="button" class="episode-expand" aria-label="Enlarge raw tactile video" aria-haspopup="dialog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+            </button>
+            <video muted playsinline preload="metadata" width="1600" height="480" aria-label="Raw tactile"
+              poster="./assets/episode-17-tactile-raw.webp" src="./assets/episode-17-tactile-raw.mp4?v=3"></video>
+
           </figure>
         </div>
         <div class="episode-controls" role="group" aria-label="Shared episode playback" hidden>
@@ -277,8 +325,8 @@
           <input class="episode-seek" type="range" min="0" max="137.166667" value="0" step="0.03333" aria-label="Seek all six videos">
           <span class="episode-time">0:00 / 2:17</span>
         </div>
-        <p class="episode-error section-note" role="status" hidden>The episode could not be played. <a href="./assets/episode-17-head-left.mp4?v=2">Open the left-head video</a>.</p>
-        <noscript><p class="section-note"><a href="./assets/episode-17-head-left.mp4?v=2">Open the left-head video</a>.</p></noscript>
+        <p class="episode-error section-note" role="status" hidden>The episode could not be played. <a href="./assets/episode-17-head-left.mp4?v=3">Open the left-head video</a>.</p>
+        <noscript><p class="section-note"><a href="./assets/episode-17-head-left.mp4?v=3">Open the left-head video</a>.</p></noscript>
         <p class="section-note">Teleoperation episode 17 · 1× speed</p>
       </section>
 
@@ -555,5 +603,15 @@
     <a href="/lehome2026/">LEHome 2026</a>
     <a href="/#contact">Contact</a>
   </footer>
+  <dialog class="episode-zoom" aria-labelledby="episode-zoom-title">
+    <div class="episode-zoom-heading">
+      <h2 id="episode-zoom-title"></h2>
+      <form method="dialog">
+        <button type="submit" class="episode-zoom-close" aria-label="Close enlarged video" autofocus>×</button>
+      </form>
+    </div>
+    <video controls muted playsinline></video>
+  </dialog>
+
 </body>
 </html>
