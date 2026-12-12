@@ -1001,7 +1001,7 @@ html[data-theme="dark"] .checkpoint-example {
 
 .checkpoint-editor {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
   align-items: start;
   gap: clamp(16px, 3vw, 36px);
 }
@@ -1009,11 +1009,6 @@ html[data-theme="dark"] .checkpoint-example {
 .checkpoint-editor > p,
 .checkpoint-editor > figure {
   margin: 0;
-}
-
-.checkpoint-editor > figure {
-  width: min(100%, 640px);
-  justify-self: end;
 }
 
 @media (max-width: 760px) {
