@@ -357,23 +357,6 @@
       </div>
       <p class="section-note">The 65 joint dimensions are grouped as 7 left-arm, 22 left-hand, 7 right-arm, 22 right-hand, and 7 torso/motor axes. The tactile vector has one group per fingertip, ordered as <code>fx, fy, fz, tx, ty, tz</code>. Both tactile grids place the left hand above the right, with fingers ordered thumb to little finger. The 24-channel TCP field is omitted because it contained only zeros in all 38 local competition seasons I checked. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge#tactile-modality">Sharpa dataset documentation</a></p>
 
-      <div class="table-wrap dataset-table" role="region" aria-label="Fields extracted or added for training" tabindex="0">
-        <table>
-          <caption>Fields extracted or added for training</caption>
-          <thead><tr><th scope="col">Derived field</th><th scope="col">Saved artifact or representation</th><th scope="col">How I used it</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Per-episode arrays</th><td><code>state_65d</code>, <code>action_65d</code>, <code>tactile_60d</code>, <code>timestamps</code> and frame, episode, and task indices</td><td>I exported the numeric source fields as per-episode NumPy arrays for downstream loaders. Episode 17 contains 4,115 data frames.</td></tr>
-            <tr><th scope="row">Paper crop</th><td><code>ooi_inference_boxes.json</code>, <code>ooi.mp4</code></td><td>I predicted a square box around the paper in the left head view. The saved detections include box coordinates, confidence, and a presence flag. I exported a 224 × 224 crop stream for the planner.</td></tr>
-            <tr><th scope="row">Manual checkpoint labels</th><td><code>checkpoints.json</code></td><td>I annotated fold stages and transitions in reference demonstrations. Episode 17 is a transfer target.</td></tr>
-            <tr><th scope="row">Transferred checkpoint labels</th><td><code>transfer_checkpoints.json</code></td><td>I used dynamic time warping to transfer stage boundaries. Episode 17 has 29 labeled segments, with start and end frames and confidence values. The file also records the ten reference matches used for boundary voting.</td></tr>
-            <tr><th scope="row">Planner visual features</th><td>DINOv3 patch tokens</td><td>I extracted visual tokens from the camera views and paper crop for progress estimation. The planner used these with joint state and tactile readings.</td></tr>
-            <tr><th scope="row">Per-fingertip tactile crops and tokens</th><td>Episode clips, 224 × 224 fingertip crops, and FTP encoder output</td><td>I cut both supplied streams into episodes using the source timestamps, split each grid into ten fingertip tiles, and resized them for a separate encoder that produced 40 conditioning tokens. Sharpa supplied the deformation maps. The exact depth-to-video scaling for this release is unverified.</td></tr>
-            <tr><th scope="row">Spline targets</th><td>Local cubic coefficients, B-spline points, and knot widths</td><td>I generated local spline targets anchored to the current robot state. The cubic target export for episode 17 contains 3,984 usable windows.</td></tr>
-            <tr><th scope="row">Direct action targets</th><td>Future 65-dimensional joint commands</td><td>I sampled future commands into action chunks. Logged variants included 10 and 25 targets at stride 1 and 15 targets at stride 2.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
     </section>
 
     <section class="section" id="planner" data-reading-content="journey" aria-labelledby="planner-title">
