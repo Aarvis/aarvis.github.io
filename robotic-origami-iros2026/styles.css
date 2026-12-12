@@ -991,12 +991,14 @@ td code {
   --checkpoint-progress: #527c71;
   --checkpoint-transition: #c68843;
   --checkpoint-reset: #75677f;
+  --segment-lightness: 45%;
 }
 
 html[data-theme="dark"] .checkpoint-example {
   --checkpoint-progress: #77a598;
   --checkpoint-transition: #e0a965;
   --checkpoint-reset: #a99ab3;
+  --segment-lightness: 62%;
 }
 
 .checkpoint-viewer {
@@ -1068,6 +1070,14 @@ html[data-theme="dark"] .checkpoint-example {
 
 .checkpoint-example [data-phase="reset"] {
   background: var(--checkpoint-reset);
+}
+
+.checkpoint-example .checkpoint-segments > span {
+  background-color: hsl(var(--segment-hue) 56% var(--segment-lightness));
+}
+
+.checkpoint-example [data-phase="transition"] {
+  background-image: repeating-linear-gradient(135deg, transparent 0 2px, rgb(0 0 0 / 35%) 2px 4px);
 }
 
 .checkpoint-scrub {
