@@ -610,7 +610,8 @@ D(i,j)&=d(i,j)\\
 \end{aligned}\]</div>
       <p>Starting at the first cell, DTW advances one episode or both at each step. This lets one reference frame align with several target frames when an action takes longer. Backtracking from the last cell recovers the minimum-total-cost path. Sampling both axes at stride 10 gives roughly 100 times fewer cells than a full-frame grid.</p>
       <h4>How references vote on a boundary</h4>
-      <p>Suppose I marked a boundary at sampled reference index 39. Its direct matches are 51 and 52. To give that reference one vote, I pool every target index matched to reference rows 36 through 42, three sampled steps on either side of the annotation.</p>
+      <p>A manually annotated boundary gives the first frame of a new segment in a reference episode. To transfer it, I use the DTW path to collect the target indices matched to the boundary and to the three sampled positions on either side. Each matched pair contributes one entry, including when a reference position matches several target positions. The median of those entries is that reference’s proposed boundary in the target.</p>
+      <p><strong>Example.</strong> Suppose a boundary is at sampled reference index 39. Its direct matches are target indices 51 and 52. The table shows all the matches from the reference neighborhood, indices 36 through 42.</p>
       <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · DTW matches around one boundary" tabindex="0">
         <table>
           <caption>Worked example · DTW matches around one boundary</caption>
@@ -627,11 +628,13 @@ D(i,j)&=d(i,j)\\
         </table>
       </div>
       <p>The pool contains 13 entries, from 48 through 60. The middle entry, seventh in order, is <strong>54</strong>. That is this reference’s vote. A longer stretch on either side of the annotation can shift the median, as row 40 does here.</p>
-      <p>For each target, I ranked all 76 references by average DTW path cost and kept the 10 lowest-cost matches. The average is the sum of the visited cell costs divided by the number of matched pairs. I converted each average into a voting weight that stays fixed across boundaries for that target.</p>
+      <p>For each target, I aligned all 76 references and ranked them by average DTW path cost. If \(P_r\) is the alignment path for reference \(r\), its average cost \(c_r\) is the sum of the matched-pair costs divided by the number of matched pairs. The 10 lowest-cost references get to vote. The weight \(w_r\) gives closer episode matches more influence, and the same weight is used for all boundaries for that target.</p>
       <div class="dtw-equation" aria-label="Reference path cost and vote weight">\[\begin{aligned}
 c_r&=\frac{\sum_{(i,j)\in P_r}d(i,j)}{|P_r|}\\
 w_r&=\exp(-c_r/0.08)
 \end{aligned}\]</div>
+      <p>For each boundary, I sort those references’ votes by their <em>proposed locations in the target</em>. I walk along that timeline, adding their weights until the cumulative weight reaches half the total. That location is the weighted median. I convert the winning sampled index back to the original frame timeline using the sampling stride.</p>
+      <p><strong>Example.</strong> Suppose three selected references have the following alignment costs and path lengths.</p>
       <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · Rank three references by average path cost" tabindex="0">
         <table>
           <caption>Worked example · Rank three references by average path cost</caption>
@@ -643,7 +646,7 @@ w_r&=\exp(-c_r/0.08)
           </tbody>
         </table>
       </div>
-      <p>Reference A has an average cost of 40 ÷ 400 = 0.10 and weight exp(−0.10 ÷ 0.08) ≈ 0.287. Now suppose C, B, and A vote for sampled indices 51, 54, and 58. To find the weighted median, I sort by <em>proposed location</em> and add the weights in that order. The table shows the same weights as rounded percentages.</p>
+      <p>Reference A has an average cost of \(40/400=0.10\) and weight \(\exp(-0.10/0.08)\approx 0.287\). Suppose C, B, and A vote for sampled target indices 51, 54, and 58 respectively. The table sorts the votes by location and shows the weights as rounded percentages.</p>
       <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · Combine the three boundary votes" tabindex="0">
         <table>
           <caption>Worked example · Combine the three boundary votes</caption>
@@ -657,14 +660,17 @@ w_r&=\exp(-c_r/0.08)
       </div>
       <p><strong>54 wins</strong> because the cumulative weight first passes halfway there. With stride 10, the coarse boundary is original frame <strong>540</strong>.</p>
       <h4>Refine the boundary at the original frame rate</h4>
-      <p>Starting from frame 540, I tested each eligible split from 532 through 548 using only head-left CLS features and recorded tactile readings. I computed head-left embeddings for the frames needed around the boundaries. For each signal, I averaged frames 530–531 to build a before example and frames 549–550 to build an after example, then normalized the averages.</p>
-      <p>For each frame, I computed cosine similarity to both examples. The before and after scores combine the head-left feature \(h_i\) and tactile vector \(q_i\) with weights 0.6 and 0.3. The corresponding before and after prototypes are \(p_h^\pm\) and \(p_q^\pm\). A split at frame <var>t</var> assigns frames before it to the before example, and frame <var>t</var> onward to the after example.</p>
+      <p>Coarse DTW places the boundary on the sampled timeline. I refine that estimate by searching every original frame within eight frames of the coarse boundary, subject to keeping segments in order and at least ten frames long. I use head-left CLS embeddings from the local neighborhood and the corresponding recorded tactile readings.</p>
+      <p>For each signal, I average the two frames immediately before the search window to build a <em>before</em> prototype and the two immediately after to build an <em>after</em> prototype. I normalize each average. These prototypes give the search examples of what the two neighboring segments look and feel like in the target episode.</p>
+      <p>Within the search window, I compare each frame with both prototypes using cosine similarity. The before and after scores \(s_i^-\) and \(s_i^+\) each combine its head-left feature \(h_i\) and its tactile vector \(q_i\), using weights 0.6 and 0.3. The corresponding prototypes are \(p_h^\pm\) and \(p_q^\pm\).</p>
+      <p>Let \(L\) and \(R\) be the first and last frames in the search window. For a candidate boundary \(t\), I add the before scores for frames earlier than \(t\) and the after scores from \(t\) onward. The eligible split with the highest total score becomes the first frame of the next segment.</p>
       <div class="dtw-equation" aria-label="Frame scores and local split score">\[\begin{aligned}
 s_i^\pm &= 0.6\,\cos(h_i,p_h^\pm)+0.3\,\cos(q_i,p_q^\pm)\\
-S(t)&=\sum_{i=532}^{t-1}s_i^-+\sum_{i=t}^{548}s_i^+\\
+S(t)&=\sum_{i=L}^{t-1}s_i^-+\sum_{i=t}^{R}s_i^+\\
 t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 \end{aligned}\]</div>
-      <p>Consider frame 540 in the target episode. The table shows illustrative cosine similarities to the two examples made from the target frames outside the search window.</p>
+      <p>Moving the candidate split one frame later changes only the assignment of the frame it moves past. That frame’s before score replaces its after score, so the total rises if it fits the before prototype better.</p>
+      <p><strong>Example.</strong> Suppose the coarse boundary is frame 540, as in the voting example. The search window is frames 532–548. I use frames 530–531 to form the before prototypes and frames 549–550 to form the after prototypes. The table shows example similarities for frame 540.</p>
       <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · Score frame 540 against both sides" tabindex="0">
         <table>
           <caption>Worked example · Score frame 540 against both sides</caption>
@@ -676,7 +682,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
           </tbody>
         </table>
       </div>
-      <p>A split at 540 puts frame 540 on the after side. A split at 541 moves only that frame to before, raising the score by 0.78 − 0.39 = 0.39. The next row uses the same calculation for frame 541. Scores below are relative to the split at 540.</p>
+      <p>A split at 540 puts frame 540 on the after side. Moving the split to 541 puts that frame on the before side, so the score rises by \(0.78-0.39=0.39\). Moving the split again applies the same calculation to frame 541, then to frame 542. The table gives the scores relative to the split at 540.</p>
       <div class="table-wrap dtw-example-table" role="region" aria-label="Worked example · Move the split through neighboring frames" tabindex="0">
         <table>
           <caption>Worked example · Move the split through neighboring frames</caption>
@@ -689,7 +695,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
           </tbody>
         </table>
       </div>
-      <p><strong>542 wins among these four candidates.</strong> The pipeline scores every eligible split in the full search window, preserves the order of the segments, and keeps at least ten frames in each. If 542 has the highest score across the window, frame 541 ends the previous segment and frame 542 starts the next.</p>
+      <p><strong>542 scores highest among the four candidates shown.</strong> If it also scores highest across the full search window, frame 541 ends the previous segment and frame 542 starts the next.</p>
     </div>
     <div class="dtw-method-figures">
       <figure class="report-figure still-figure">
