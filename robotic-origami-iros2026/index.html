@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=25">
+  <link rel="stylesheet" href="./styles.css?v=26">
   <script src="./script.js?v=7" defer></script>
 </head>
 <body>
@@ -371,8 +371,22 @@
       <section id="ooi-crop" aria-labelledby="ooi-title">
         <div class="feature-row">
           <div class="prose">
-            <h3 id="ooi-title">Finding the paper in the left-head image</h3>
-            <p>The paper occupied a small part of the 480 × 480 image from the left-head (top) camera. I built a separate object-of-interest (OOI) model to follow it with a square crop. I kept the full left-head image for workspace context and passed the zoomed crop to the checkpoint planner as a separate visual input.</p>
+            <h3 id="ooi-title" class="crop-title">Finding the paper in the top image</h3>
+            <div class="crop-example" id="ooi-example" role="group" aria-label="Figure 1. Three views of the same frame">
+              <figure class="report-figure still-figure">
+                <a href="./assets/ooi-01-left-head.png" target="_blank" rel="noopener"><img src="./assets/ooi-01-left-head.png" width="480" height="480" loading="lazy" alt="Left-head camera frame showing the paper at the center of the workspace."></a>
+                <figcaption><strong>Fig. 1a</strong> · Left-head image</figcaption>
+              </figure>
+              <figure class="report-figure still-figure">
+                <a href="./assets/ooi-02-predicted-box.png" target="_blank" rel="noopener"><img src="./assets/ooi-02-predicted-box.png" width="480" height="480" loading="lazy" alt="The same left-head frame with the predicted square outlined in red."></a>
+                <figcaption><strong>Fig. 1b</strong> · Predicted box</figcaption>
+              </figure>
+              <figure class="report-figure still-figure">
+                <a href="./assets/ooi-03-object-of-interest-crop.png" target="_blank" rel="noopener"><img src="./assets/ooi-03-object-of-interest-crop.png" width="224" height="224" loading="lazy" alt="The corresponding object-of-interest crop, with the paper much larger in the frame."></a>
+                <figcaption><strong>Fig. 1c</strong> · Exported crop</figcaption>
+              </figure>
+            </div>
+            <p>The paper occupied a small part of the 480 × 480 image from the left-head (top) camera. I built a separate object-of-interest (OOI) model to follow it with a square crop. I kept the full left-head image for workspace context and passed the zoomed crop to the checkpoint planner as a separate visual input. <a href="#ooi-example">Figure 1</a> shows the 480 × 480 left-head frame, the predicted crop box, and the 224 × 224 crop from the same held-out episode.</p>
             <p>I annotated the paper in CVAT. The early plain-paper set had 50 annotated episodes, and the marked-paper competition set had 76. I used 72 episodes for training and four for validation in the later crop-model run.</p>
 
             <h3 class="section-grid">Crop model architecture</h3>
@@ -400,21 +414,6 @@
         <div class="prose section-grid">
           <h3>Crop localization results</h3>
           <p>In the later competition run, training loss fell from <strong>0.2954 to 0.2255</strong> over two epochs. The best saved validation loss was <strong>0.2412</strong>. I separately compared the exported crops against the CVAT boxes on the four held-out episodes. Mean IoU was <strong>0.837</strong> across 18,454 labeled frames and <strong>0.828</strong> across 156 annotation keyframes.</p>
-          <p>The three views below show the first frame of the same held-out marked-paper episode.</p>
-        </div>
-        <div class="cards section-grid">
-          <figure class="report-figure still-figure">
-            <a href="./assets/ooi-01-left-head.png" target="_blank" rel="noopener"><img src="./assets/ooi-01-left-head.png" width="480" height="480" loading="lazy" alt="Left-head camera frame showing the paper at the center of the workspace."></a>
-            <figcaption>Original left-head image · 480 × 480</figcaption>
-          </figure>
-          <figure class="report-figure still-figure">
-            <a href="./assets/ooi-02-predicted-box.png" target="_blank" rel="noopener"><img src="./assets/ooi-02-predicted-box.png" width="480" height="480" loading="lazy" alt="The same left-head frame with the predicted square outlined in red."></a>
-            <figcaption>Predicted bounding box · 480 × 480 source image</figcaption>
-          </figure>
-          <figure class="report-figure still-figure">
-            <a href="./assets/ooi-03-object-of-interest-crop.png" target="_blank" rel="noopener"><img src="./assets/ooi-03-object-of-interest-crop.png" width="224" height="224" loading="lazy" alt="The corresponding object-of-interest crop, with the paper much larger in the frame."></a>
-            <figcaption>Exported object-of-interest crop · 224 × 224</figcaption>
-          </figure>
         </div>
       </section>
 

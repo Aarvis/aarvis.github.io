@@ -635,15 +635,32 @@ tbody tr {
 }
 
 .still-figure > a {
-  padding: clamp(5px, 0.8vw, 12px);
-  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--line));
+  border: 0;
   border-radius: 8px;
   background: radial-gradient(ellipse at 45% 55%, var(--surface-2), var(--surface) 85%);
   box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .crop-architecture-figure > a {
-  border: 0;
+  border: 1px solid #c8372d;
+  overflow: hidden;
+}
+
+.crop-title {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+}
+
+.crop-example {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 14px);
+  max-width: 540px;
+  margin-block: 12px 16px;
+}
+
+.crop-example > figure > figcaption {
+  margin-top: 6px;
+  font-size: clamp(0.75rem, 1.15vw, 0.9rem);
 }
 
 .still-figure img {
