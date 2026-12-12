@@ -32,6 +32,7 @@
   <nav class="side-rail" aria-label="Detailed section navigation">
     <a href="#finals-policy" data-reading-content="finals">Finals Policy</a>
     <a href="#summary" data-reading-content="journey">Quick Summary</a>
+    <a href="#approach" data-reading-content="journey">Approach</a>
     <a href="#data" data-reading-content="journey">Annotations &amp; Data</a>
     <a href="#planner" data-reading-content="journey">Planner &amp; Tactile Prefix</a>
     <a href="#training" data-reading-content="journey">Policy Training</a>
@@ -65,7 +66,7 @@
       <h2 id="reading-paths-title">Two ways to read</h2>
       <div class="reading-paths" role="group" aria-labelledby="reading-paths-title">
         <button type="button" class="reading-path reading-path--journey" data-reading-choice="journey"
-          aria-pressed="true" aria-controls="summary data planner training replay results competition-result limits resources">
+          aria-pressed="true" aria-controls="summary approach data planner training replay results competition-result limits resources">
           <span class="reading-path-header">
             <span class="reading-path-label">
               <strong>Research Journey</strong>
@@ -134,6 +135,39 @@
         <a href="./assets/policy-architecture.webp" target="_blank" rel="noopener"><img src="./assets/policy-architecture.webp" width="1830" height="862" loading="lazy" alt="Two pipelines compare the planner-conditioned experiments with the Phase 3 deployment package. The latter keeps tactile conditioning, masks the planner prefix, and outputs 25 joint targets."></a>
         <figcaption>The planner-conditioned experiments used an OOI crop and a learned progress prefix. The Phase 3 package kept FTP tactile conditioning, added a speed prompt, and masked the planner prefix.</figcaption>
       </figure>
+    </section>
+
+    <section class="section" id="approach" data-reading-content="journey" aria-labelledby="approach-title">
+      <div class="section-heading">
+        <h2 id="approach-title">Approach</h2>
+        <p>I started by giving the policy an explicit estimate of where it was in the fold. I then tested how that estimate, fingertip contact, and the choice of action representation affected what the robot did.</p>
+      </div>
+      <div class="cards">
+        <article class="panel">
+          <h3><a href="#data">Label the fold sequence</a></h3>
+          <p>I built a checkpoint annotation tool and used dynamic time warping to transfer labels to other teleoperation episodes.</p>
+        </article>
+        <article class="panel">
+          <h3><a href="#progress">Estimate progress</a></h3>
+          <p>I trained an object-of-interest model to crop the work area. I fed crop tokens and other observations to a planner that estimated checkpoints and transitions and supplied a temporal embedding to the policy.</p>
+        </article>
+        <article class="panel">
+          <h3><a href="#tactile">Encode fingertip contact</a></h3>
+          <p>I trained a separate FTP-based tactile encoder to turn fingertip images into policy tokens, with deformation images as a fallback when raw images were missing.</p>
+        </article>
+        <article class="panel">
+          <h3><a href="#training">Compare splines and action chunks</a></h3>
+          <p>I tested checkpoint-conditioned cubic splines and direct joint-action chunks in π<sub>0.5</sub>. Small changes between adjacent targets led me to test longer windows and coarser sampling.</p>
+        </article>
+        <article class="panel">
+          <h3><a href="#replay">Check loss against motion</a></h3>
+          <p>I replayed the same demonstration with and without the planner prefix. Flow loss was low on the stationary tail in that replay. The effect of trimming those windows during training remains unverified.</p>
+        </article>
+        <article class="panel">
+          <h3><a href="#actions">Simplify the finals policy</a></h3>
+          <p>I kept the tactile encoder and used direct joint-action chunks from robot observations in the finals. The exact checkpoint for the scored run is still unverified.</p>
+        </article>
+      </div>
     </section>
 
     <section class="section" id="data" data-reading-content="journey" aria-labelledby="data-title">
