@@ -646,7 +646,6 @@ tbody tr {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(6px, 1vw, 14px);
-  max-width: 540px;
   margin-block: 12px 16px;
 }
 
