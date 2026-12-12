@@ -170,4 +170,4 @@ function setupEpisodePlayer(viewer) {
   updateProgress();
 }
 
-setupEpisodePlayer(document.getElementById("dataset-episode"));
+document.querySelectorAll(".dataset-episode").forEach(setupEpisodePlayer);

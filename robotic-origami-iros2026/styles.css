@@ -735,6 +735,7 @@ td code {
   display: block;
   width: 100%;
   height: max(90px, calc((100cqw - 40px) / 9.833333));
+  border-radius: 8px;
   object-fit: contain;
   background: #000;
 }
@@ -779,4 +780,23 @@ td code {
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.dataset-heading {
+  display: block;
+}
+
+.dataset-heading p {
+  max-width: 84ch;
+  margin-top: 12px;
+}
+
+.episode-count {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.episode-credit {
+  margin-bottom: 20px;
 }

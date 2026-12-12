@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=14">
-  <script src="./script.js?v=5" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=15">
+  <script src="./script.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -181,43 +181,44 @@
     </section>
 
     <section class="section" id="data" data-reading-content="journey" aria-labelledby="data-title">
-      <div class="section-heading">
+      <div class="section-heading dataset-heading">
         <h2 id="data-title">Demonstrations &amp; Data</h2>
-        <p>I trained on Sharpa’s bimanual paper-airplane folding demonstrations. The full LeRobot v3.0 release contains 682 episodes from 51 recording sessions, sampled at 30 Hz. I used the left head camera and both wrists in the visual pipeline, and built checkpoint and crop annotations on top of the recordings. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer dataset and schema</a></p>
+        <p>The organizers provided bimanual paper-airplane folding demonstrations. The published LeRobot v3.0 release lists 682 episodes across 51 recording sessions at 30 Hz. The examples below show plain paper and paper with printed fold guides, with counts from the local May manifest and the reprocessed July competition collection. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer dataset and schema</a></p>
       </div>
 
-      <section class="dataset-episode" id="dataset-episode" aria-labelledby="dataset-episode-title">
-        <h3 id="dataset-episode-title">Teleoperation episode 17</h3>
+      <section class="dataset-episode" id="plain-paper-episode" aria-labelledby="plain-paper-episode-title">
+        <h3 id="plain-paper-episode-title">Plain paper</h3>
+        <p class="episode-count">595 episodes across 46 sessions in the local May manifest for the plain-paper collection.</p>
         <div class="episode-views" role="region" aria-label="Six camera views" tabindex="0">
           <figure class="episode-view">
             <figcaption>Left head</figcaption>
             <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left head"
-              poster="./assets/episode-17-head-left.webp" src="./assets/episode-17-head-left.mp4"></video>
+              poster="./assets/episode-plain-01-head-left.webp" src="./assets/episode-plain-01-head-left.mp4"></video>
           </figure>
           <figure class="episode-view">
             <figcaption>Right head</figcaption>
             <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right head"
-              poster="./assets/episode-17-head-right.webp" src="./assets/episode-17-head-right.mp4"></video>
+              poster="./assets/episode-plain-01-head-right.webp" src="./assets/episode-plain-01-head-right.mp4"></video>
           </figure>
           <figure class="episode-view">
             <figcaption>Left wrist</figcaption>
             <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left wrist"
-              poster="./assets/episode-17-wrist-left.webp" src="./assets/episode-17-wrist-left.mp4"></video>
+              poster="./assets/episode-plain-01-wrist-left.webp" src="./assets/episode-plain-01-wrist-left.mp4"></video>
           </figure>
           <figure class="episode-view">
             <figcaption>Right wrist</figcaption>
             <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right wrist"
-              poster="./assets/episode-17-wrist-right.webp" src="./assets/episode-17-wrist-right.mp4"></video>
+              poster="./assets/episode-plain-01-wrist-right.webp" src="./assets/episode-plain-01-wrist-right.mp4"></video>
           </figure>
           <figure class="episode-view">
             <figcaption>Tactile deformation</figcaption>
             <video muted playsinline preload="metadata" width="750" height="300" aria-label="Tactile deformation"
-              poster="./assets/episode-17-tactile-deform.webp" src="./assets/episode-17-tactile-deform.mp4"></video>
+              poster="./assets/episode-plain-01-tactile-deform.webp" src="./assets/episode-plain-01-tactile-deform.mp4"></video>
           </figure>
           <figure class="episode-view">
             <figcaption>Raw tactile</figcaption>
             <video muted playsinline preload="metadata" width="1000" height="300" aria-label="Raw tactile"
-              poster="./assets/episode-17-tactile-raw.webp" src="./assets/episode-17-tactile-raw.mp4"></video>
+              poster="./assets/episode-plain-01-tactile-raw.webp" src="./assets/episode-plain-01-tactile-raw.mp4"></video>
           </figure>
         </div>
         <div class="episode-controls" role="group" aria-label="Shared episode playback" hidden>
@@ -225,13 +226,63 @@
             <svg class="episode-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg>
             <svg class="episode-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
           </button>
-          <input class="episode-seek" type="range" min="0" max="68.6" value="0" step="0.03333" aria-label="Seek all six videos">
-          <span class="episode-time">0:00 / 1:08</span>
+          <input class="episode-seek" type="range" min="0" max="228.933333" value="0" step="0.03333" aria-label="Seek all six videos">
+          <span class="episode-time">0:00 / 3:48</span>
         </div>
-        <p class="episode-error section-note" role="status" hidden>The episode could not be played. <a href="./assets/demonstration-episode-17.mp4">Open the combined video instead</a>.</p>
-        <noscript><p class="section-note"><a href="./assets/demonstration-episode-17.mp4">Play the full episode with all six views</a>.</p></noscript>
-        <p class="section-note">Recorded July 23, 2026. The full 4,115-frame demonstration plays at 2× speed. All six views share the same timeline. Footage from the <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Sharpa Robotic Origami Challenge dataset</a> (CC BY 4.0).</p>
+        <p class="episode-error section-note" role="status" hidden>The episode could not be played. <a href="./assets/episode-plain-01-head-left.mp4">Open the left-head video</a>.</p>
+        <noscript><p class="section-note"><a href="./assets/episode-plain-01-head-left.mp4">Open the left-head video</a>.</p></noscript>
+        <p class="section-note">Teleoperation episode 1 · 1× speed</p>
       </section>
+
+      <section class="dataset-episode" id="dataset-episode" aria-labelledby="dataset-episode-title">
+        <h3 id="dataset-episode-title">Marked paper</h3>
+        <p class="episode-count">610 episodes in the reprocessed July competition collection. The sheets have printed fold guides.</p>
+        <div class="episode-views" role="region" aria-label="Six camera views" tabindex="0">
+          <figure class="episode-view">
+            <figcaption>Left head</figcaption>
+            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left head"
+              poster="./assets/episode-17-head-left.webp" src="./assets/episode-17-head-left.mp4?v=2"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Right head</figcaption>
+            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right head"
+              poster="./assets/episode-17-head-right.webp" src="./assets/episode-17-head-right.mp4?v=2"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Left wrist</figcaption>
+            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Left wrist"
+              poster="./assets/episode-17-wrist-left.webp" src="./assets/episode-17-wrist-left.mp4?v=2"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Right wrist</figcaption>
+            <video muted playsinline preload="metadata" width="300" height="300" aria-label="Right wrist"
+              poster="./assets/episode-17-wrist-right.webp" src="./assets/episode-17-wrist-right.mp4?v=2"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Tactile deformation</figcaption>
+            <video muted playsinline preload="metadata" width="750" height="300" aria-label="Tactile deformation"
+              poster="./assets/episode-17-tactile-deform.webp" src="./assets/episode-17-tactile-deform.mp4?v=2"></video>
+          </figure>
+          <figure class="episode-view">
+            <figcaption>Raw tactile</figcaption>
+            <video muted playsinline preload="metadata" width="1000" height="300" aria-label="Raw tactile"
+              poster="./assets/episode-17-tactile-raw.webp" src="./assets/episode-17-tactile-raw.mp4?v=2"></video>
+          </figure>
+        </div>
+        <div class="episode-controls" role="group" aria-label="Shared episode playback" hidden>
+          <button type="button" class="episode-play" aria-label="Play episode">
+            <svg class="episode-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg>
+            <svg class="episode-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+          </button>
+          <input class="episode-seek" type="range" min="0" max="137.166667" value="0" step="0.03333" aria-label="Seek all six videos">
+          <span class="episode-time">0:00 / 2:17</span>
+        </div>
+        <p class="episode-error section-note" role="status" hidden>The episode could not be played. <a href="./assets/episode-17-head-left.mp4?v=2">Open the left-head video</a>.</p>
+        <noscript><p class="section-note"><a href="./assets/episode-17-head-left.mp4?v=2">Open the left-head video</a>.</p></noscript>
+        <p class="section-note">Teleoperation episode 17 · 1× speed</p>
+      </section>
+
+      <p class="section-note episode-credit">Both demonstrations use footage from the Sharpa Robotic Origami Challenge dataset (CC BY 4.0).</p>
 
       <div class="table-wrap dataset-table" role="region" aria-label="Organizer-provided dataset features" tabindex="0">
         <table>
