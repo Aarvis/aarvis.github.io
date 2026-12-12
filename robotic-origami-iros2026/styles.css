@@ -1217,3 +1217,27 @@ html[data-theme="dark"] .checkpoint-example {
   .checkpoint-viewer { grid-template-columns: 1fr; }
   .checkpoint-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.dtw-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 36px);
+}
+
+.dtw-episode .checkpoint-viewer {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dtw-equation {
+  overflow-x: auto;
+  padding: .65rem .85rem;
+  background: var(--surface);
+  border-radius: 5px;
+  white-space: pre;
+}
+
+@media (max-width: 760px) {
+  .dtw-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

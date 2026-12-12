@@ -246,105 +246,106 @@ figurePreview.addEventListener("close", () => {
   previewTrigger.focus({ preventScroll: true });
 });
 
-const checkpointExample = document.getElementById("manual-checkpoints");
-const checkpointVideo = checkpointExample.querySelector("video");
-const checkpointControls = checkpointExample.querySelector(".checkpoint-controls");
-const checkpointPlay = checkpointExample.querySelector(".checkpoint-play");
-const checkpointScrub = checkpointExample.querySelector(".checkpoint-scrub");
-const checkpointClock = checkpointExample.querySelector(".checkpoint-clock");
-const checkpointTooltip = checkpointExample.querySelector(".checkpoint-tooltip");
-const checkpointCurrent = checkpointExample.querySelector(".checkpoint-current");
-const checkpointPhase = checkpointExample.querySelector(".checkpoint-phase");
-const checkpointLabel = checkpointExample.querySelector(".checkpoint-label");
-const checkpointWindow = checkpointExample.querySelector(".checkpoint-window");
-const checkpointPercent = checkpointExample.querySelector(".checkpoint-percent");
-const checkpointProgress = checkpointExample.querySelector("progress");
-const checkpointSegments = Array.from(checkpointExample.querySelectorAll(".checkpoint-segments span"));
-const { fps: checkpointFps, frames: checkpointFrames, segments: annotatedSegments } = JSON.parse(
-  checkpointExample.querySelector(".checkpoint-data").textContent,
-);
-let activeCheckpointSegment = -1;
+for (const checkpointExample of document.querySelectorAll(".checkpoint-example")) {
+  const checkpointVideo = checkpointExample.querySelector("video");
+  const checkpointControls = checkpointExample.querySelector(".checkpoint-controls");
+  const checkpointPlay = checkpointExample.querySelector(".checkpoint-play");
+  const checkpointScrub = checkpointExample.querySelector(".checkpoint-scrub");
+  const checkpointClock = checkpointExample.querySelector(".checkpoint-clock");
+  const checkpointTooltip = checkpointExample.querySelector(".checkpoint-tooltip");
+  const checkpointCurrent = checkpointExample.querySelector(".checkpoint-current");
+  const checkpointPhase = checkpointExample.querySelector(".checkpoint-phase");
+  const checkpointLabel = checkpointExample.querySelector(".checkpoint-label");
+  const checkpointWindow = checkpointExample.querySelector(".checkpoint-window");
+  const checkpointPercent = checkpointExample.querySelector(".checkpoint-percent");
+  const checkpointProgress = checkpointExample.querySelector("progress");
+  const checkpointSegments = Array.from(checkpointExample.querySelectorAll(".checkpoint-segments span"));
+  const { fps: checkpointFps, frames: checkpointFrames, segments: annotatedSegments } = JSON.parse(
+    checkpointExample.querySelector(".checkpoint-data").textContent,
+  );
+  let activeCheckpointSegment = -1;
 
-function locateCheckpoint(frame) {
-  const index = annotatedSegments.findIndex(([, , end]) => frame < end);
-  return index === -1 ? annotatedSegments.length - 1 : index;
-}
-
-function checkpointPhaseName(index) {
-  if (index === annotatedSegments.length - 1) return "Reset";
-  return index % 2 === 0 ? "Progress" : "Transition";
-}
-
-function checkpointTime(seconds) {
-  const whole = Math.floor(seconds);
-  return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
-}
-
-function refreshCheckpointTimeline() {
-  const frame = Math.min(checkpointFrames, Math.floor(checkpointVideo.currentTime * checkpointFps + 0.0001));
-  const index = locateCheckpoint(frame);
-  const [label, start, end] = annotatedSegments[index];
-  const phase = checkpointPhaseName(index);
-  const progress = Math.min(1, (frame - start) / Math.max(1, end - start - 1));
-  checkpointScrub.value = frame;
-  checkpointClock.textContent = checkpointTime(frame / checkpointFps) + " / " + checkpointTime(Math.ceil(checkpointFrames / checkpointFps));
-  checkpointProgress.value = progress;
-  checkpointPercent.textContent = Math.round(progress * 100) + "%";
-
-  if (activeCheckpointSegment !== index) {
-    checkpointSegments[activeCheckpointSegment]?.removeAttribute("data-active");
-    checkpointSegments[index].setAttribute("data-active", "");
-    activeCheckpointSegment = index;
-    checkpointPhase.textContent = phase === "Reset" ? phase : "Checkpoint " + (Math.floor(index / 2) + 1) + " · " + phase;
-    checkpointLabel.textContent = label;
-    checkpointWindow.textContent = (start / checkpointFps).toFixed(1) + "–" + (end / checkpointFps).toFixed(1) + " s";
-    checkpointScrub.setAttribute("aria-valuetext", phase + ": " + label);
+  function locateCheckpoint(frame) {
+    const index = annotatedSegments.findIndex(([, , end]) => frame < end);
+    return index === -1 ? annotatedSegments.length - 1 : index;
   }
-}
 
-function seekCheckpoint(frame) {
-  checkpointVideo.currentTime = frame / checkpointFps;
+  function checkpointPhaseName(index) {
+    if (index === annotatedSegments.length - 1) return "Reset";
+    return index % 2 === 0 ? "Progress" : "Transition";
+  }
+
+  function checkpointTime(seconds) {
+    const whole = Math.floor(seconds);
+    return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+  }
+
+  function refreshCheckpointTimeline() {
+    const frame = Math.min(checkpointFrames, Math.floor(checkpointVideo.currentTime * checkpointFps + 0.0001));
+    const index = locateCheckpoint(frame);
+    const [label, start, end] = annotatedSegments[index];
+    const phase = checkpointPhaseName(index);
+    const progress = Math.min(1, (frame - start) / Math.max(1, end - start - 1));
+    checkpointScrub.value = frame;
+    checkpointClock.textContent = checkpointTime(frame / checkpointFps) + " / " + checkpointTime(Math.ceil(checkpointFrames / checkpointFps));
+    checkpointProgress.value = progress;
+    checkpointPercent.textContent = Math.round(progress * 100) + "%";
+
+    if (activeCheckpointSegment !== index) {
+      checkpointSegments[activeCheckpointSegment]?.removeAttribute("data-active");
+      checkpointSegments[index].setAttribute("data-active", "");
+      activeCheckpointSegment = index;
+      checkpointPhase.textContent = phase === "Reset" ? phase : "Checkpoint " + (Math.floor(index / 2) + 1) + " · " + phase;
+      checkpointLabel.textContent = label;
+      checkpointWindow.textContent = (start / checkpointFps).toFixed(1) + "–" + (end / checkpointFps).toFixed(1) + " s";
+      checkpointScrub.setAttribute("aria-valuetext", phase + ": " + label);
+    }
+  }
+
+  function seekCheckpoint(frame) {
+    checkpointVideo.currentTime = frame / checkpointFps;
+    refreshCheckpointTimeline();
+  }
+
+  checkpointPlay.addEventListener("click", () => {
+    if (checkpointVideo.paused) {
+      checkpointVideo.play().catch(() => {
+        checkpointVideo.controls = true;
+        checkpointPlay.hidden = true;
+      });
+    } else {
+      checkpointVideo.pause();
+    }
+  });
+  for (const event of ["play", "pause", "ended"]) {
+    checkpointVideo.addEventListener(event, () => {
+      const playing = !checkpointVideo.paused && !checkpointVideo.ended;
+      checkpointPlay.toggleAttribute("data-playing", playing);
+      checkpointPlay.setAttribute("aria-label", playing ? "Pause checkpoint demonstration" : "Play checkpoint demonstration");
+    });
+  }
+  checkpointVideo.addEventListener("timeupdate", refreshCheckpointTimeline);
+  checkpointVideo.addEventListener("seeked", refreshCheckpointTimeline);
+  checkpointScrub.addEventListener("input", () => seekCheckpoint(Number(checkpointScrub.value)));
+  checkpointScrub.addEventListener("pointermove", (event) => {
+    const bounds = checkpointScrub.getBoundingClientRect();
+    const frame = Math.max(0, Math.floor((event.clientX - bounds.left) / bounds.width * checkpointFrames));
+    const index = locateCheckpoint(frame);
+    checkpointTooltip.textContent = checkpointPhaseName(index) + ": " + annotatedSegments[index][0];
+    checkpointTooltip.hidden = false;
+    checkpointTooltip.style.left = Math.max(0, Math.min(bounds.width - checkpointTooltip.offsetWidth, event.clientX - bounds.left - checkpointTooltip.offsetWidth / 2)) + "px";
+  });
+  checkpointScrub.addEventListener("pointerleave", () => { checkpointTooltip.hidden = true; });
+  for (const tile of checkpointExample.querySelectorAll("[data-checkpoint-start]")) {
+    tile.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      seekCheckpoint(Number(tile.dataset.checkpointStart));
+      checkpointVideo.scrollIntoView({ block: "center" });
+    });
+  }
+  checkpointVideo.controls = false;
+  checkpointControls.hidden = false;
+  checkpointCurrent.hidden = false;
   refreshCheckpointTimeline();
 }
-
-checkpointPlay.addEventListener("click", () => {
-  if (checkpointVideo.paused) {
-    checkpointVideo.play().catch(() => {
-      checkpointVideo.controls = true;
-      checkpointPlay.hidden = true;
-    });
-  } else {
-    checkpointVideo.pause();
-  }
-});
-for (const event of ["play", "pause", "ended"]) {
-  checkpointVideo.addEventListener(event, () => {
-    const playing = !checkpointVideo.paused && !checkpointVideo.ended;
-    checkpointPlay.toggleAttribute("data-playing", playing);
-    checkpointPlay.setAttribute("aria-label", playing ? "Pause checkpoint demonstration" : "Play checkpoint demonstration");
-  });
-}
-checkpointVideo.addEventListener("timeupdate", refreshCheckpointTimeline);
-checkpointVideo.addEventListener("seeked", refreshCheckpointTimeline);
-checkpointScrub.addEventListener("input", () => seekCheckpoint(Number(checkpointScrub.value)));
-checkpointScrub.addEventListener("pointermove", (event) => {
-  const bounds = checkpointScrub.getBoundingClientRect();
-  const frame = Math.max(0, Math.floor((event.clientX - bounds.left) / bounds.width * checkpointFrames));
-  const index = locateCheckpoint(frame);
-  checkpointTooltip.textContent = checkpointPhaseName(index) + ": " + annotatedSegments[index][0];
-  checkpointTooltip.hidden = false;
-  checkpointTooltip.style.left = Math.max(0, Math.min(bounds.width - checkpointTooltip.offsetWidth, event.clientX - bounds.left - checkpointTooltip.offsetWidth / 2)) + "px";
-});
-checkpointScrub.addEventListener("pointerleave", () => { checkpointTooltip.hidden = true; });
-for (const tile of checkpointExample.querySelectorAll("[data-checkpoint-start]")) {
-  tile.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    seekCheckpoint(Number(tile.dataset.checkpointStart));
-    checkpointVideo.scrollIntoView({ block: "center" });
-  });
-}
-checkpointVideo.controls = false;
-checkpointControls.hidden = false;
-checkpointCurrent.hidden = false;
-refreshCheckpointTimeline();
