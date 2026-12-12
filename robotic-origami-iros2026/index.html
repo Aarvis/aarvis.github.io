@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=30">
+  <link rel="stylesheet" href="./styles.css?v=31">
   <script src="./script.js?v=9" defer></script>
 </head>
 <body>
@@ -363,8 +363,9 @@
       <div class="section-heading planner-heading">
         <h2 id="planner-title">Fold Checkpoints &amp; Progress Planner</h2>
         <div>
-          <p>A paper-airplane demonstration lasts several minutes, and the same-looking grasp can serve different purposes at different points in the fold. I wanted to give the policy a way to place each observation in the shared fold sequence, so it could associate the current stage with the actions that belonged there.</p>
-          <p>I planned to label the checkpoints across episodes and train a separate planner to recognize the active checkpoint, detect transitions, and estimate local progress. The ordered checkpoints also give a coarse view of progress through the whole task. The first step was to make the paper easier to see.</p>
+          <p>A paper-airplane demonstration lasts a few minutes. I expected it to be hard for the policy to work out what to do next from camera images and tactile readings alone over that span. The same grasp can look similar at two points in the fold, even when the next motion should be different.</p>
+          <p>My idea was to break the shared fold sequence into intermediate goals and track them as the robot worked. For example, 20 checkpoints over a three-minute episode would average about nine seconds each. Knowing the current checkpoint would give the policy a nearer-term goal for the next action chunks. Tracking progress within the checkpoint and through the transition would help it know when to move on. The checkpoint’s position in the sequence would also give it a coarse estimate of how far it had come through the whole fold.</p>
+          <p>I labeled these checkpoints across demonstrations and trained a separate planner to estimate where the robot was from its observations. The planner produced a distribution over checkpoints and phases, along with estimates of local progress. I passed this information to the action policy as prefix tokens so it could use the estimated stage when choosing its next movements.</p>
         </div>
       </div>
 
@@ -386,7 +387,7 @@
                 <figcaption><strong>Fig. 1c</strong> · Exported crop</figcaption>
               </figure>
             </div>
-            <p>The paper occupied a small part of the 480 × 480 image from the left-head (top) camera. I built a separate object-of-interest (OOI) model to follow it with a square crop. I kept the full left-head image for workspace context and passed the zoomed crop to the checkpoint planner as a separate visual input. <a href="#ooi-example">Figure 1</a> shows the 480 × 480 left-head frame, the predicted crop box, and the 224 × 224 crop from the same held-out episode.</p>
+            <p>Before training the planner, I looked at what it would see. The paper takes up only a small fraction of the 480 × 480 left-head image, and subtle changes in its outline or crease are easy to miss in the full view. I trained a separate object-of-interest (OOI) model to locate the paper and predict a square crop around it. I fed that closer view to the checkpoint planner alongside the full left-head image, so it could see the details of the fold and still have the workspace context. <a href="#ooi-example">Figure 1</a> shows the original frame, the predicted box, and the resulting 224 × 224 crop from the same held-out episode.</p>
             <p>I annotated the paper in CVAT. The early plain-paper set had 50 annotated episodes, and the marked-paper competition set had 76. I used 72 episodes for training and four for validation in the later crop-model run.</p>
 
             <h3 class="section-grid">Crop model architecture</h3>

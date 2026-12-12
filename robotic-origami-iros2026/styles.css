@@ -422,25 +422,11 @@ html[data-theme="dark"] .reading-path--journey {
 }
 
 .section-heading {
-  display: grid;
-  grid-template-columns: minmax(230px, 0.75fr) minmax(0, 1.25fr);
-  align-items: start;
-  gap: 30px;
   margin-bottom: 28px;
 }
 
 .section-heading p {
-  max-width: 74ch;
-}
-
-.planner-heading {
-  display: block;
-  text-align: left;
-}
-
-.planner-heading p {
   margin-top: 12px;
-  max-width: 84ch;
 }
 
 .cards, .pipeline {
@@ -547,7 +533,7 @@ tbody tr {
   .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 38px; }
   .hero-media { width: min(100%, 680px); }
   .hero-media figcaption { text-align: left; }
-  .section-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+  .section-heading { margin-bottom: 20px; }
   .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -567,7 +553,7 @@ tbody tr {
   html { scroll-behavior: auto; }
 }
 
-.prose {
+.feature-row > .prose, .finals-grid > .prose {
   max-width: 80ch;
 }
 
@@ -848,15 +834,6 @@ td code {
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.dataset-heading {
-  display: block;
-}
-
-.dataset-heading p {
-  max-width: none;
-  margin-top: 12px;
 }
 
 .episode-count {
