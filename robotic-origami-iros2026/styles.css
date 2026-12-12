@@ -1011,6 +1011,11 @@ html[data-theme="dark"] .checkpoint-example {
   margin: 0;
 }
 
+.checkpoint-editor > figure {
+  width: min(100%, 640px);
+  justify-self: end;
+}
+
 @media (max-width: 760px) {
   .checkpoint-editor {
     grid-template-columns: minmax(0, 1fr);
