@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
   <script src="./script.js" defer></script>
 </head>
 <body>
@@ -27,6 +27,7 @@
   </header>
 
   <nav class="side-rail" aria-label="Detailed section navigation">
+    <a href="#finals-policy">Finals Policy</a>
     <a href="#summary">Quick Summary</a>
     <a href="#data">Annotations &amp; Data</a>
     <a href="#planner">Planner &amp; Tactile Prefix</a>
@@ -46,11 +47,6 @@
         <p class="placement"><a href="https://x.com/BitRobotNetwork/status/2109723728825417840">1st place · 50/100 in the finals</a></p>
         <p class="lede">A paper airplane forces a robot to commit to its earlier actions. If one corner slips or a crease lands a few millimeters off, the next grasp starts from a different shape. At IROS 2026, I used teleoperation demonstrations to train a bimanual policy for this task on the organizers’ Sharpa hands.</p>
         <p class="lede">I tried to give the policy an estimate of where it was in the fold sequence, a tactile input that could survive missing fingertip images, and a way to predict coordinated motions for both hands. The experiments took me from checkpoint-conditioned splines to direct action chunks.</p>
-        <div class="actions">
-          <a class="button" href="#summary">Quick Summary</a>
-          <a class="button" href="#training">Training Runs</a>
-          <a class="button" href="#results">Robot Tests &amp; Results</a>
-        </div>
       </div>
       <figure class="hero-media">
         <video controls autoplay loop muted playsinline width="1920" height="1080" poster="../assets/images/origami-demo.webp" aria-label="DUM-E’s paper-airplane folding demonstration">
@@ -59,6 +55,39 @@
         </video>
         <figcaption>DUM-E paper-airplane folding demo</figcaption>
       </figure>
+    </section>
+
+    <nav id="reading-paths" class="reading-paths" aria-label="Ways to read the write-up">
+      <a class="reading-path reading-path--finals" href="#finals-policy">
+        <strong>Finals Policy</strong>
+        <span>See what I ran at IROS, from observations and tactile features to joint commands.</span>
+      </a>
+      <a class="reading-path reading-path--journey" href="#data">
+        <strong>Research Journey</strong>
+        <span>Follow my experiments from checkpoint annotations and splines to direct action chunks.</span>
+      </a>
+    </nav>
+
+    <section class="section" id="finals-policy" aria-labelledby="finals-policy-title">
+      <div class="section-heading">
+        <h2 id="finals-policy-title">Finals Policy</h2>
+        <p>In the finals, I used π<sub>0.5</sub> to predict joint-action chunks directly from robot observations. I supplied tactile features from a separately trained encoder.</p>
+      </div>
+      <div class="cards">
+        <article class="panel">
+          <h3>Robot observations</h3>
+          <p>The policy received camera views and the robot’s current joint state.</p>
+        </article>
+        <article class="panel">
+          <h3>Tactile features</h3>
+          <p>My FTP tactile encoder converted fingertip images into tokens for the policy.</p>
+        </article>
+        <article class="panel">
+          <h3>Joint commands</h3>
+          <p>The action expert generated a sequence of future joint commands for both arms and hands.</p>
+        </article>
+      </div>
+      <p class="section-note"><a href="#competition-result">See the scored finals result</a>. The exact checkpoint step and container digest for the scored run are still unverified.</p>
     </section>
 
     <section class="section" id="summary" aria-labelledby="summary-title">
@@ -263,7 +292,7 @@
 
       <div class="finals-grid">
         <div class="prose">
-          <h3>Competition result</h3>
+          <h3 id="competition-result">Competition result</h3>
           <p>I placed first as DUM-E with <strong>50/100</strong>. The organizer’s final breakdown reports five of 14 finalists reaching the first scored stage, three reaching the second, and one reaching the third. No finalist reached either of the final two stages. <a href="https://x.com/BitRobotNetwork/status/2109723728825417840">Organizer announcement</a></p>
         </div>
         <div class="table-wrap" role="region" aria-label="Organizer finals results" tabindex="0">

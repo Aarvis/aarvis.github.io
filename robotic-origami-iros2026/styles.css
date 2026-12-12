@@ -77,13 +77,13 @@ a {
   text-decoration: none;
 }
 
-.nav, .actions {
+.nav {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.nav a, .button {
+.nav a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -97,7 +97,7 @@ a {
   text-decoration: none;
 }
 
-.nav a:hover, .button:hover {
+.nav a:hover {
   border-color: var(--accent);
 }
 
@@ -276,10 +276,6 @@ h3 {
   white-space: nowrap;
 }
 
-.actions {
-  margin-top: 24px;
-}
-
 .hero-media video {
   display: block;
   width: 100%;
@@ -297,6 +293,64 @@ h3 {
   font-size: 0.94rem;
   font-weight: 680;
   text-align: center;
+}
+
+.reading-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: clamp(34px, 5vw, 60px);
+}
+
+.reading-path {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: clamp(18px, 2.6vw, 32px);
+  border: 1px solid var(--path-border);
+  border-radius: 12px;
+  background: var(--path-bg);
+  text-decoration: none;
+}
+
+.reading-path--finals {
+  --path-bg: #fff2c5;
+  --path-border: #c39a36;
+  --path-title: #5c3900;
+}
+
+.reading-path--journey {
+  --path-bg: #e5f4f1;
+  --path-border: #64a799;
+  --path-title: #154d46;
+}
+
+html[data-theme="dark"] .reading-path--finals {
+  --path-bg: #2d230d;
+  --path-border: #ae8030;
+  --path-title: #ffde85;
+}
+
+html[data-theme="dark"] .reading-path--journey {
+  --path-bg: #142d2a;
+  --path-border: #5a9d91;
+  --path-title: #aff0e4;
+}
+
+.reading-path strong {
+  color: var(--path-title);
+  font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+  line-height: 1.12;
+}
+
+.reading-path:hover strong,
+.reading-path:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 620px) {
+  .reading-paths { grid-template-columns: 1fr; }
 }
 
 .section {
