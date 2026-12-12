@@ -762,25 +762,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
         </div>
 <script type="application/json" class="checkpoint-data">{"fps":30,"frames":6244,"segments":[["align first triangle fold",0,666],["completed alignment of first triangle fold",666,707],["creasing on first triangle fold",707,1045],["completed creasing and first triangle fold",1045,1063],["align second triangle fold",1063,1427],["completed alignment of second triangle fold",1427,1461],["creasing on second triangle fold",1461,1816],["completed creasing and second triangle fold",1816,1866],["folding and aligning along center crease",1866,2636],["completed aligning fold along center crease",2636,2754],["creasing again along center fold",2754,2877],["completed creasing along center fold",2877,2907],["align first wing fold",2907,3467],["completed alignment of first wing fold",3467,3501],["creasing on first wing fold",3501,3925],["completed creasing on first wing fold",3925,3961],["align second wing fold",3961,5032],["completed alignment of second wing fold",5032,5057],["creasing on second wing fold",5057,5318],["completed creasing on second wing fold",5318,5365],["aligning and holding airplane center",5365,5901],["completed alignment and held airplane center",5901,5930],["creasing wings along airplane center",5930,5973],["completed creasing wings along airplane center",5973,6024],["picking up airplane about the center",6024,6065],["completed picking up airplane about the center",6065,6075],["placing down finished airplane",6075,6085],["completed placing down finished airplane",6085,6095],["reset to default position",6095,6244]]}</script></div>
   </div>
-  <p class="section-note">Left-head recordings at 1× speed. Footage from the <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Sharpa Robotic Origami Challenge dataset</a> (CC BY 4.0).</p>
 </section>
-
-
-      <div class="table-wrap" role="region" aria-label="Annotation and transfer datasets" tabindex="0">
-        <table>
-          <caption>Annotation and transfer datasets</caption>
-          <thead><tr><th scope="col">Dataset slice</th><th scope="col">Episodes</th><th scope="col">Role</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Early annotation sample</th><td>50</td><td>Local sample with camera views and CVAT zoom annotations</td></tr>
-            <tr><th scope="row">Competition references</th><td>76</td><td>Episodes with existing checkpoint labels used to align targets</td></tr>
-            <tr><th scope="row">Competition transfer targets</th><td>534</td><td>Episodes with checkpoint labels transferred from reference matches</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <figure class="report-figure wide-figure still-figure">
-        <a href="./assets/dtw-rank.webp" target="_blank" rel="noopener"><img src="./assets/dtw-rank.webp" width="1560" height="547" loading="lazy" alt="Normalized DTW costs for 76 candidate references for one target. The ten lowest-cost reference matches are highlighted in gold."></a>
-        <figcaption>One target episode’s recorded match costs against all 76 references. The transfer used the ten closest references for boundary voting.</figcaption>
-      </figure>
 
       <article class="panel section-grid" id="progress">
         <h3>Training the checkpoint planner</h3>
