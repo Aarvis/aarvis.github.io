@@ -209,7 +209,7 @@ html[data-theme="dark"] .theme-toggle span:last-child {
 }
 
 main, .site-footer {
-  width: min(1360px, calc(100% - 104px));
+  width: min(1560px, calc(100% - 80px));
   margin-inline: auto;
 }
 
@@ -429,7 +429,7 @@ html[data-theme="dark"] .reading-path--journey {
 }
 
 .section-heading p {
-  max-width: 67ch;
+  max-width: 74ch;
 }
 
 .cards, .pipeline {
@@ -517,7 +517,7 @@ tbody tr {
 }
 
 @media (max-width: 1160px) {
-  main, .site-footer { width: calc(100% - 56px); }
+  main, .site-footer { width: calc(100% - 48px); }
   .side-rail { display: none; }
 }
 
