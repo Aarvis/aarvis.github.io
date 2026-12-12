@@ -938,3 +938,65 @@ td code {
   border-radius: 8px;
   background: #000;
 }
+
+.still-figure > a {
+  cursor: zoom-in;
+}
+
+.figure-preview {
+  width: min(calc(100% - 24px), max(252px, calc(var(--preview-image-width, 900px) + 26px)));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.figure-preview::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.figure-preview-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.figure-preview-scale {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.figure-preview-image {
+  max-height: calc(100dvh - 104px);
+  overflow: auto;
+}
+
+.figure-preview-image img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 108px);
+  margin-inline: auto;
+}
+
+.figure-preview.actual-size img {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+
+@media (min-width: 901px) {
+  #ooi-crop > .feature-row {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
+}

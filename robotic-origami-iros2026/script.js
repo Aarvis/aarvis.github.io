@@ -202,3 +202,46 @@ function setupEpisodePlayer(viewer) {
 }
 
 document.querySelectorAll(".dataset-episode").forEach(setupEpisodePlayer);
+
+const figurePreview = document.querySelector(".figure-preview");
+const previewImage = figurePreview.querySelector("img");
+const previewArea = figurePreview.querySelector(".figure-preview-image");
+const previewScale = figurePreview.querySelector(".figure-preview-scale");
+let previewTrigger;
+
+for (const link of document.querySelectorAll(".still-figure > a")) {
+  const image = link.querySelector("img");
+  link.setAttribute("aria-haspopup", "dialog");
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    previewTrigger = link;
+    previewImage.alt = image.alt;
+    previewImage.src = link.href;
+    figurePreview.style.setProperty("--preview-image-width", (image.naturalWidth || image.width) + "px");
+    figurePreview.showModal();
+    previewArea.scrollTo(0, 0);
+  });
+}
+
+previewScale.addEventListener("click", () => {
+  const actualSize = figurePreview.classList.toggle("actual-size");
+  previewScale.textContent = actualSize ? "Fit to screen" : "Actual size";
+  previewArea.scrollTo(0, 0);
+});
+
+figurePreview.addEventListener("click", (event) => {
+  if (event.target !== figurePreview) return;
+  const { left, right, top, bottom } = figurePreview.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+    figurePreview.close();
+  }
+});
+
+figurePreview.addEventListener("close", () => {
+  figurePreview.classList.remove("actual-size");
+  previewScale.textContent = "Actual size";
+  previewImage.removeAttribute("src");
+  previewTrigger.focus({ preventScroll: true });
+});
