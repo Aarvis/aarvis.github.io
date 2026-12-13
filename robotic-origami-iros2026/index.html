@@ -771,8 +771,8 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
       </article>
 
       <figure class="report-figure wide-figure still-figure planner-architecture-figure">
-        <a href="./assets/checkpoint-planner-architecture.svg" target="_blank" rel="noopener"><img src="./assets/checkpoint-planner-architecture.svg" width="1600" height="940" loading="lazy" alt="Checkpoint planner architecture: DINOv3 camera and paper-crop tokens, 65D joint state, and 60D tactile values form per-frame features. A 30-step causal transformer feeds checkpoint, phase, progress, and history outputs, which are converted into four policy-prefix tokens."></a>
-        <figcaption>Architecture of the later checkpoint planner experiment. The crop-aware and crop-free visual branches shared the frame and temporal encoders; the crop-free branch was trained to match the crop-aware representation.</figcaption>
+        <a href="./assets/prefix-architecture.webp" target="_blank" rel="noopener"><img src="./assets/prefix-architecture.webp" width="1830" height="862" loading="lazy" alt="Workflow showing robot observations entering the checkpoint planner and learned policy prefixes, alongside the separately trained FTP tactile encoder and its learned tactile prefix."></a>
+        <figcaption>The existing workflow image shows how the checkpoint planner and FTP tactile encoder supplied separate learned prefixes to policy experiments.</figcaption>
       </figure>
 
       <article class="planner-details section-grid">
@@ -801,11 +801,6 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
       <aside class="planner-metric">
         <p><strong>Recorded validation result</strong> · At training step 48,000, the later run reported <strong>95.0% raw state accuracy</strong> and 97.1% checkpoint accuracy on a 12-episode validation split. Raw state accuracy required both the checkpoint and its progress/transition phase to match.</p>
       </aside>
-
-      <figure class="report-figure wide-figure still-figure">
-        <a href="./assets/prefix-architecture.webp" target="_blank" rel="noopener"><img src="./assets/prefix-architecture.webp" width="1830" height="862" loading="lazy" alt="The planner uses camera, crop, state, and tactile observations to produce progress features. A separate tactile encoder uses a frozen SharpaWave tokenizer and a learned adapter to produce 40 prefix tokens."></a>
-        <figcaption>The progress planner and FTP tactile encoder supplied different information to the policy. I trained the modules separately.</figcaption>
-      </figure>
 
       <article class="panel section-grid" id="tactile">
           <h3>FTP tactile encoder</h3>
