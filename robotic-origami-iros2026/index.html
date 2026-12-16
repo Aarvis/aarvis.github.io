@@ -7,8 +7,9 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=46">
+  <link rel="stylesheet" href="./styles.css?v=47">
   <script src="./script.js?v=11" defer></script>
+  <script src="./planner-results.js?v=1" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
@@ -1045,6 +1046,56 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
         <aside class="planner-metric">
           <p><strong>Recorded validation result</strong> · At training step 48,000, the later run reported <strong>95.0% raw state accuracy</strong> and 97.1% checkpoint accuracy on a 12-episode validation split. Raw state accuracy required both the checkpoint and its progress/transition phase to match.</p>
         </aside>
+        <section class="planner-results" id="planner-results" aria-labelledby="planner-results-title">
+          <h4 id="planner-results-title">Training and validation losses</h4>
+          <p>The four curves show the state, action-progress, transition-progress, and KL-distillation losses from the final continuous training run. State and progress losses use the crop-aware route; KL measures agreement between the two routes. Values are the individual loss components before their objective weights are applied. Both plots use a logarithmic loss axis.</p>
+          <div class="planner-loss-plots">
+            <figure class="report-figure still-figure"><a href="./assets/planner-results/train-loss.svg" target="_blank" rel="noopener"><img src="./assets/planner-results/train-loss.svg" width="1000" height="560" loading="lazy" alt="Training plot with four recorded loss curves: joint checkpoint-phase state classification, action progress, transition progress, and KL distillation."></a><figcaption>Training · 852 logged optimizer steps, through step 85,200. Recorded values are shown without smoothing.</figcaption></figure>
+            <figure class="report-figure still-figure"><a href="./assets/planner-results/val-loss.svg" target="_blank" rel="noopener"><img src="./assets/planner-results/val-loss.svg" width="1000" height="560" loading="lazy" alt="Validation plot with the same four loss components, measured during training and at the end of the epoch."></a><figcaption>Validation · 22 evaluations, including epoch-end validation at step 85,247. <a href="./assets/planner-results/loss-curves.json">Recorded curve data</a>.</figcaption></figure>
+          </div>
+
+          <h4 id="planner-validation-title">A held-out validation episode, frame by frame</h4>
+          <p>One head-left recording is synchronized with the dataset labels and the crop-aware planner’s raw predictions. The two timelines preserve every predicted state change. Scrub either timeline or the shared play bar to compare the current checkpoint, phase, action progress, and transition progress.</p>
+          <div class="planner-validation" data-source="./assets/planner-results/validation-episode.json" aria-labelledby="planner-validation-title">
+            <div class="validation-viewer-grid">
+              <div class="validation-media">
+                <video class="validation-video" controls muted playsinline preload="metadata" width="480" height="480" poster="./assets/planner-results/validation-episode.webp" aria-label="Head-left video of a held-out checkpoint planner validation episode"><source src="./assets/planner-results/validation-episode.mp4" type="video/mp4"></video>
+                <div class="validation-controls" hidden>
+                  <button class="episode-play validation-play" type="button" aria-label="Play validation episode"><svg class="episode-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg><svg class="episode-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+                  <input class="validation-scrub" type="range" min="0" max="7655" value="0" step="1" aria-label="Seek validation episode">
+                  <output class="validation-clock">0:00 / 4:15</output>
+                </div>
+                <p class="validation-video-note">Held-out episode 16 · head-left · 1× speed · 30 Hz</p>
+              </div>
+              <div class="validation-readout">
+                <p class="validation-position" aria-live="off">Frame <output data-value="frame">0</output> / 7,655 · <output data-value="time">0.000 s</output></p>
+                <div class="table-wrap"><table>
+                  <thead><tr><th scope="col">Output</th><th scope="col">Ground truth</th><th scope="col">Planner prediction</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Checkpoint</th><td data-value="gt-checkpoint">—</td><td data-value="pred-checkpoint">—</td></tr>
+                    <tr><th scope="row">Phase</th><td data-value="gt-phase">—</td><td data-value="pred-phase">—</td></tr>
+                    <tr><th scope="row">Action progress</th><td data-value="gt-progress">—</td><td data-value="pred-progress">—</td></tr>
+                    <tr><th scope="row">Transition progress</th><td data-value="gt-transition">—</td><td data-value="pred-transition">—</td></tr>
+                    <tr><th scope="row">Maximum checkpoint probability</th><td>—</td><td data-value="pmax">—</td></tr>
+                    <tr><th scope="row">Normalized checkpoint entropy</th><td>—</td><td data-value="entropy">—</td></tr>
+                    <tr><th scope="row">Top-two checkpoint margin</th><td>—</td><td data-value="margin">—</td></tr>
+                  </tbody>
+                </table></div>
+                <p class="validation-agreement" data-value="agreement"></p>
+                <p class="validation-model-note"><code>last.pt</code> · step 85,247 · crop-aware route · <code>fixed_15</code> history. The predicted state is the most likely checkpoint–phase pair in the raw 29-state belief.</p>
+              </div>
+            </div>
+            <p class="validation-load-status" role="status">Loading frame-by-frame predictions…</p>
+            <div class="validation-timelines" hidden>
+              <div class="validation-timeline-row"><strong>Ground truth</strong><div class="validation-timeline" data-track="groundTruthSegments"><canvas aria-label="Ground-truth checkpoint and transition timeline"></canvas><span class="validation-playhead" aria-hidden="true"></span><span class="validation-tooltip" hidden></span></div></div>
+              <div class="validation-timeline-row"><strong>Planner prediction</strong><div class="validation-timeline" data-track="predictedSegments"><canvas aria-label="Raw checkpoint planner prediction timeline"></canvas><span class="validation-playhead" aria-hidden="true"></span><span class="validation-tooltip" hidden></span></div></div>
+              <p class="validation-timeline-note">Each checkpoint has its own color. Lighter segments indicate its transition phase; gray indicates <code>DONE</code>. Hover a timeline for the state label and timestamp.</p>
+              <details class="validation-legend"><summary>Checkpoint color legend</summary><ul></ul></details>
+            </div>
+            <p class="validation-provenance">This episode belongs to the 12-episode validation split. Raw state agreement across this full recording is <strong>82.1%</strong>, measured with the final checkpoint; this differs from the best-checkpoint aggregate validation metric above. The viewer aligns 7,656 prediction frames with the recording; three trailing video frames without prediction records are excluded. Ground truth refers to the dataset checkpoint labels. <a href="./assets/planner-results/validation-episode.json">Frame-by-frame data</a>.</p>
+          </div>
+        </section>
+
       </article>
 
 
