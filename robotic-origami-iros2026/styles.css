@@ -1501,3 +1501,19 @@ html[data-theme="dark"] .checkpoint-example {
 .tactile-section .planner-step p { margin:14px 0; }
 .tactile-results { margin-top:36px; padding-top:24px; border-top:1px solid var(--line); }
 .tactile-plot { width:100%; margin:24px 0; }
+
+/* Tactile overview: prose beside the architecture, matching the planner. */
+.tactile-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 36px;
+  align-items: start;
+  margin: 20px 0 32px;
+}
+.tactile-intro-copy { min-width: 0; }
+.tactile-intro-copy > p { margin-top: 0; }
+.tactile-intro #tactile-architecture { width: 100%; min-width: 0; margin: 0; }
+.tactile-intro #tactile-architecture img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .tactile-intro { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
