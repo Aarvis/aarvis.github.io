@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=45">
+  <link rel="stylesheet" href="./styles.css?v=46">
   <script src="./script.js?v=11" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
@@ -778,232 +778,268 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
         </div>
 
         <section class="planner-step" aria-labelledby="planner-inputs">
-          <h4 id="planner-inputs">1 · Represent each observation</h4>
-          <p>Each sampled observation contains four visual inputs and two numeric inputs:</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">Input</th><th scope="col">Information provided</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Head-left image</th><td>Overall paper, hand, and workspace configuration.</td></tr>
-              <tr><th scope="row">Left wrist image</th><td>Close view of the left hand’s interaction.</td></tr>
-              <tr><th scope="row">Right wrist image</th><td>Close view of the right hand’s interaction.</td></tr>
-              <tr><th scope="row">OOI crop from head-left</th><td>Enlarged view of the paper.</td></tr>
-              <tr><th scope="row">65D joint state</th><td>Robot configuration.</td></tr>
-              <tr><th scope="row">60D tactile readings</th><td>Numeric fingertip contact measurements.</td></tr>
-            </tbody>
-          </table></div>
-          <p>The images are resized with padding to \(224\times224\) and encoded using DINOv3 ViT-S/16+. With a patch size of \(16\times16\), each image produces:</p>
-          <div class="planner-equation">\[\frac{224}{16}\times\frac{224}{16}=14\times14=196\]</div>
-          <p>spatial patch tokens, each with 384 features:</p>
-          <div class="planner-equation">\[X_t^{(v)}\in\mathbb{R}^{196\times384}.\]</div>
-          <p>The feature exporter removes the extra CLS and register tokens and saves the spatial patch features. Planner training loads these cached features.</p>
-          <p>The tactile input at this stage is the numeric 60D signal. It is separate from the tactile images processed by the FTP encoder.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-inputs">1 · Represent each observation</h4>
+<p>Each sampled observation contains four visual inputs and two numeric inputs:</p>
+<p>The images are resized with padding to \(224\times224\) and encoded using DINOv3 ViT-S/16+. With a patch size of \(16\times16\), each image produces 196 spatial patch tokens, each with 384 features.</p>
+<p>The feature exporter removes the extra CLS and register tokens and saves the spatial patch features. Planner training loads these cached features.</p>
+<p>The tactile input at this stage is the numeric 60D signal. It is separate from the tactile images processed by the FTP encoder.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">Input</th><th scope="col">Information provided</th></tr></thead>
+<tbody>
+<tr><th scope="row">Head-left image</th><td>Overall paper, hand, and workspace configuration.</td></tr>
+<tr><th scope="row">Left wrist image</th><td>Close view of the left hand’s interaction.</td></tr>
+<tr><th scope="row">Right wrist image</th><td>Close view of the right hand’s interaction.</td></tr>
+<tr><th scope="row">OOI crop from head-left</th><td>Enlarged view of the paper.</td></tr>
+<tr><th scope="row">65D joint state</th><td>Robot configuration.</td></tr>
+<tr><th scope="row">60D tactile readings</th><td>Numeric fingertip contact measurements.</td></tr>
+</tbody>
+</table></div>
+<div class="planner-equation">\[\frac{224}{16}\times\frac{224}{16}=14\times14=196\]</div>
+<div class="planner-equation">\[X_t^{(v)}\in\mathbb{R}^{196\times384}.\]</div>
+          </div>
         </section>
 
         <section class="planner-step" aria-labelledby="planner-resampling">
-          <h4 id="planner-resampling">2 · Resample the three camera views</h4>
-          <p>A shared query-based resampler compresses head-left, wrist-left, and wrist-right features from 196 to 128 tokens per camera.</p>
-          <p>The resampler contains one shared set of 128 learned queries and a learned embedding \(e_v\) for each camera identity:</p>
-          <div class="planner-equation">\[Q_v^{(0)}=Q_{\mathrm{learned}}+e_v,\qquad C_v=X_t^{(v)}+e_v.\]</div>
-          <p>The camera embedding is added to both the queries and the image features. It does not introduce an additional token.</p>
-          <p>Cross-attention lets each query gather information from the camera’s patch features:</p>
-          <div class="planner-equation">\[\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.\]</div>
-          <p>Two attention blocks, each with six heads and a 1536D feed-forward hidden layer, produce:</p>
-          <div class="planner-equation">\[R_t^{(v)}\in\mathbb{R}^{128\times384}.\]</div>
-          <p>The same module and learned queries are reused for all three cameras; the camera embeddings identify the view.</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">Camera</th><th scope="col">Input</th><th scope="col">Resampled output</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Head-left</th><td>\(196\times384\)</td><td>\(128\times384\)</td></tr>
-              <tr><th scope="row">Left wrist</th><td>\(196\times384\)</td><td>\(128\times384\)</td></tr>
-              <tr><th scope="row">Right wrist</th><td>\(196\times384\)</td><td>\(128\times384\)</td></tr>
-            </tbody>
-          </table></div>
-          <p>Concatenating their outputs produces the camera support context:</p>
-          <div class="planner-equation">\[S_t=[R_t^{(\mathrm{head})};R_t^{(\mathrm{left})};R_t^{(\mathrm{right})}]\in\mathbb{R}^{384\times384}.\]</div>
-          <p>Here, the first 384 is the number of tokens—three cameras times 128 queries. The second is the feature width.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-resampling">2 · Resample the three camera views</h4>
+<p>A shared query-based resampler compresses head-left, wrist-left, and wrist-right features from 196 to 128 tokens per camera.</p>
+<p>The resampler contains one shared set of 128 learned queries and a learned embedding \(e_v\) for each camera identity:</p>
+<p>The camera embedding is added to both the queries and the image features. It does not introduce an additional token.</p>
+<p>Cross-attention lets each query gather information from the camera’s patch features:</p>
+<p>Two attention blocks, each with six heads and a 1536D feed-forward hidden layer, produce 128 tokens of width 384 for each camera.</p>
+<p>The same module and learned queries are reused for all three cameras; the camera embeddings identify the view.</p>
+<p>Concatenating the three outputs produces the camera support context: 384 tokens, each with 384 features.</p>
+<p>Here, the first 384 is the number of tokens—three cameras times 128 queries. The second is the feature width.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="planner-equation">\[Q_v^{(0)}=Q_{\mathrm{learned}}+e_v,\qquad C_v=X_t^{(v)}+e_v.\]</div>
+<div class="planner-equation">\[\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.\]</div>
+<div class="planner-equation">\[R_t^{(v)}\in\mathbb{R}^{128\times384}.\]</div>
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">Camera</th><th scope="col">Input</th><th scope="col">Resampled output</th></tr></thead>
+<tbody>
+<tr><th scope="row">Head-left</th><td>\(196\times384\)</td><td>\(128\times384\)</td></tr>
+<tr><th scope="row">Left wrist</th><td>\(196\times384\)</td><td>\(128\times384\)</td></tr>
+<tr><th scope="row">Right wrist</th><td>\(196\times384\)</td><td>\(128\times384\)</td></tr>
+</tbody>
+</table></div>
+<div class="planner-equation">\[S_t=[R_t^{(\mathrm{head})};R_t^{(\mathrm{left})};R_t^{(\mathrm{right})}]\in\mathbb{R}^{384\times384}.\]</div>
+          </div>
         </section>
 
         <section class="planner-step" aria-labelledby="planner-visual-routes">
-          <h4 id="planner-visual-routes">3 · Build crop-aware and context-only visual summaries</h4>
-          <p>The crop-aware route uses the OOI tokens as queries and the camera support tokens as keys and values. One cross-attention block enriches the paper representation with information from the surrounding scene and wrist views:</p>
-          <div class="planner-equation">\[\widetilde O_t=\operatorname{CrossAttentionBlock}(O_t,S_t).\]</div>
-          <p>The output retains 196 crop-token positions. A learned attention pooler then reduces them to one 384D vector.</p>
-          <p>This pooler uses a single learned query to attend to the enriched crop tokens. Its six attention heads produce a weighted summary whose attention weights depend on the current observation.</p>
-          <p>The context-only route uses a separate learned attention pooler directly on \(S_t\).</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">Route</th><th scope="col">Features being pooled</th><th scope="col">Output</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Crop-aware / <code>posterior</code></th><td>196 crop tokens enriched by camera context.</td><td>One 384D vector.</td></tr>
-              <tr><th scope="row">Context-only / <code>prior</code></th><td>384 camera support tokens.</td><td>One 384D vector.</td></tr>
-            </tbody>
-          </table></div>
-          <p>The two poolers have separate parameters. Their outputs remain separate throughout the planner.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-visual-routes">3 · Build crop-aware and context-only visual summaries</h4>
+<p>The crop-aware route uses the OOI tokens as queries and the camera support tokens as keys and values. One cross-attention block enriches the paper representation with information from the surrounding scene and wrist views:</p>
+<p>The output retains 196 crop-token positions. A learned attention pooler then reduces them to one 384D vector.</p>
+<p>This pooler uses a single learned query to attend to the enriched crop tokens. Its six attention heads produce a weighted summary whose attention weights depend on the current observation.</p>
+<p>The context-only route uses a separate learned attention pooler directly on \(S_t\).</p>
+<p>The two poolers have separate parameters. Their outputs remain separate throughout the planner.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="planner-equation">\[\widetilde O_t=\operatorname{CrossAttentionBlock}(O_t,S_t).\]</div>
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Features being pooled</th><th scope="col">Output</th></tr></thead>
+<tbody>
+<tr><th scope="row">Crop-aware / <code>posterior</code></th><td>196 crop tokens enriched by camera context.</td><td>One 384D vector.</td></tr>
+<tr><th scope="row">Context-only / <code>prior</code></th><td>384 camera support tokens.</td><td>One 384D vector.</td></tr>
+</tbody>
+</table></div>
+          </div>
         </section>
 
         <section class="planner-step" aria-labelledby="planner-frame-fusion">
-          <h4 id="planner-frame-fusion">4 · Add robot configuration and tactile contact</h4>
-          <p>Each numeric channel is standardized using training-set statistics:</p>
-          <div class="planner-equation">\[\hat x_j=\frac{x_j-\mu_j}{\max(\sigma_j,10^{-6})}.\]</div>
-          <p>Separate MLPs encode the state and tactile inputs:</p>
-          <div class="planner-equation">\[\begin{aligned}\text{Joint state:}&\quad65\rightarrow256\rightarrow128\\\text{Tactile readings:}&\quad60\rightarrow128\rightarrow64\end{aligned}\]</div>
-          <p>These encoders use layer normalization and GELU activation. Their outputs are reused by both visual routes.</p>
-          <p>For each route, the model concatenates:</p>
-          <div class="planner-equation">\[\underbrace{384}_{\mathrm{visual}}+\underbrace{128}_{\mathrm{state}}+\underbrace{64}_{\mathrm{tactile}}=576\]</div>
-          <p>features. A shared fusion MLP maps:</p>
-          <div class="planner-equation">\[576\rightarrow1024\rightarrow512.\]</div>
-          <p>This produces one 512D frame token per route and observation. Both calls use the same fusion weights, while retaining their different visual inputs.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-frame-fusion">4 · Add robot configuration and tactile contact</h4>
+<p>Each numeric channel is standardized using training-set statistics:</p>
+<p>Separate MLPs encode joint state into 128 features and tactile readings into 64 features.</p>
+<p>These encoders use layer normalization and GELU activation. Their outputs are reused by both visual routes.</p>
+<p>For each route, the model concatenates the 384D visual summary, 128D state feature, and 64D tactile feature into a 576D vector. A shared fusion MLP maps this through a 1024D hidden layer to a 512D frame token.</p>
+<p>This produces one 512D frame token per route and observation. Both calls use the same fusion weights, while retaining their different visual inputs.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="planner-equation">\[\hat x_j=\frac{x_j-\mu_j}{\max(\sigma_j,10^{-6})}.\]</div>
+<div class="planner-equation">\[\begin{aligned}\text{Joint state:}&amp;\quad65\rightarrow256\rightarrow128\\\text{Tactile readings:}&amp;\quad60\rightarrow128\rightarrow64\end{aligned}\]</div>
+<div class="planner-equation">\[\underbrace{384}_{\mathrm{visual}}+\underbrace{128}_{\mathrm{state}}+\underbrace{64}_{\mathrm{tactile}}=576\]</div>
+<div class="planner-equation">\[576\rightarrow1024\rightarrow512.\]</div>
+          </div>
         </section>
 
         <section class="planner-step" aria-labelledby="planner-temporal-history">
-          <h4 id="planner-temporal-history">5 · Interpret a history of observations</h4>
-          <p>The frame tokens are arranged into a history of up to 30 sampled observations:</p>
-          <div class="planner-equation">\[F_t=[f_{t_1},f_{t_2},\ldots,f_t].\]</div>
-          <p>Thirty sampled observations do not necessarily mean 30 consecutive video frames. For example, sampling every tenth frame at 30 FPS gives approximately 9.67 seconds between the first and last observations.</p>
-          <p>Each route passes separately through the same four-layer causal transformer:</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">Component</th><th scope="col">Configuration</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Token width</th><td>512</td></tr>
-              <tr><th scope="row">Transformer layers</th><td>4</td></tr>
-              <tr><th scope="row">Attention heads per layer</th><td>8</td></tr>
-              <tr><th scope="row">Features per attention head</th><td>64</td></tr>
-              <tr><th scope="row">Feed-forward hidden width</th><td>2048</td></tr>
-              <tr><th scope="row">Training dropout</th><td>0.1</td></tr>
-            </tbody>
-          </table></div>
-          <p>Causal attention allows each observation to use itself and earlier observations. Padding positions are masked.</p>
-          <p>Actual timestamps determine rotary position encoding positions:</p>
-          <div class="planner-equation">\[r_i=\frac{t_i-t_{\mathrm{first\ valid}}}{0.5\ \mathrm{s}}.\]</div>
-          <p>This preserves differences in observation spacing. The half-second constant scales the positions; it does not impose a fixed sampling interval.</p>
-          <p>The final transformer token becomes the current history representation:</p>
-          <div class="planner-equation">\[h_t=\operatorname{Transformer}(F_t)_{\mathrm{last}}\in\mathbb{R}^{512}.\]</div>
-          <p>It summarizes the current observation using the supplied history. The crop-aware and context-only routes each retain their own history embedding.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-temporal-history">5 · Interpret a history of observations</h4>
+<p>The frame tokens are arranged into a history of up to 30 sampled observations:</p>
+<p>Thirty sampled observations do not necessarily mean 30 consecutive video frames. For example, sampling every tenth frame at 30 FPS gives approximately 9.67 seconds between the first and last observations.</p>
+<p>Each route passes separately through the same four-layer causal transformer:</p>
+<p>Causal attention allows each observation to use itself and earlier observations. Padding positions are masked.</p>
+<p>Actual timestamps determine rotary position encoding positions:</p>
+<p>This preserves differences in observation spacing. The half-second constant scales the positions; it does not impose a fixed sampling interval.</p>
+<p>The final transformer token becomes the current 512D history representation.</p>
+<p>It summarizes the current observation using the supplied history. The crop-aware and context-only routes each retain their own history embedding.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="planner-equation">\[F_t=[f_{t_1},f_{t_2},\ldots,f_t].\]</div>
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">Component</th><th scope="col">Configuration</th></tr></thead>
+<tbody>
+<tr><th scope="row">Token width</th><td>512</td></tr>
+<tr><th scope="row">Transformer layers</th><td>4</td></tr>
+<tr><th scope="row">Attention heads per layer</th><td>8</td></tr>
+<tr><th scope="row">Features per attention head</th><td>64</td></tr>
+<tr><th scope="row">Feed-forward hidden width</th><td>2048</td></tr>
+<tr><th scope="row">Training dropout</th><td>0.1</td></tr>
+</tbody>
+</table></div>
+<div class="planner-equation">\[r_i=\frac{t_i-t_{\mathrm{first\ valid}}}{0.5\ \mathrm{s}}.\]</div>
+<div class="planner-equation">\[h_t=\operatorname{Transformer}(F_t)_{\mathrm{last}}\in\mathbb{R}^{512}.\]</div>
+          </div>
         </section>
 
         <section class="planner-step" aria-labelledby="planner-prediction-heads">
-          <h4 id="planner-prediction-heads">6 · Predict checkpoint, phase, and local progress</h4>
-          <p>A shared projection maps the current history embedding from 512 to 256 dimensions. Three heads operate on that feature.</p>
-          <p>The checkpoint head produces 15 logits: 14 folding checkpoints and one terminal <code>DONE</code> class. Softmax gives:</p>
-          <div class="planner-equation">\[p_k=P(C=k\mid\text{observations}).\]</div>
-          <p>The phase head produces 28 logits, reshaped into 14 pairs. A separate softmax within each pair estimates:</p>
-          <div class="planner-equation">\[q_{k,\phi}=P(\Phi=\phi\mid C=k,\text{observations}),\]</div>
-          <p>where \(\phi\) is either progress or transition.</p>
-          <p>The progress head produces two sigmoid outputs:</p>
-          <div class="planner-equation">\[(\hat g_t,\hat u_t)\in[0,1]^2,\]</div>
-          <p>representing action progress and transition progress. Their targets are determined by position within the annotated segments:</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">Position within the sequence</th><th scope="col">Action progress \(g\)</th><th scope="col">Transition progress \(u\)</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Start of an action</th><td>0</td><td>0</td></tr>
-              <tr><th scope="row">Halfway through the action</th><td>0.5</td><td>0</td></tr>
-              <tr><th scope="row">Start of its transition</th><td>1</td><td>0</td></tr>
-              <tr><th scope="row">Halfway through the transition</th><td>1</td><td>0.5</td></tr>
-              <tr><th scope="row">Start of the next action</th><td>Resets to 0</td><td>Resets to 0</td></tr>
-            </tbody>
-          </table></div>
-          <p>These values describe progress through labeled segments. They do not directly measure physical fold quality.</p>
-          <p>Overall task location is represented by checkpoint and phase. The architecture does not use an additional scalar global-progress head.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-prediction-heads">6 · Predict checkpoint, phase, and local progress</h4>
+<p>A shared projection maps the current history embedding from 512 to 256 dimensions. Three heads operate on that feature.</p>
+<p>The checkpoint head produces 15 logits: 14 folding checkpoints and one terminal <code>DONE</code> class. Softmax converts them into checkpoint probabilities.</p>
+<p>The phase head produces 28 logits, reshaped into 14 pairs. A separate softmax within each pair estimates the probability of progress versus transition, conditional on that checkpoint.</p>
+<p>The progress head produces two sigmoid outputs, \(\hat g_t\) and \(\hat u_t\), representing action progress and transition progress. Their targets are determined by position within the annotated segments:</p>
+<p>These values describe progress through labeled segments. They do not directly measure physical fold quality.</p>
+<p>Overall task location is represented by checkpoint and phase. The architecture does not use an additional scalar global-progress head.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="planner-equation">\[p_k=P(C=k\mid\text{observations}).\]</div>
+<div class="planner-equation">\[q_{k,\phi}=P(\Phi=\phi\mid C=k,\text{observations}),\]</div>
+<div class="planner-equation">\[(\hat g_t,\hat u_t)\in[0,1]^2,\]</div>
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">Position within the sequence</th><th scope="col">Action progress \(g\)</th><th scope="col">Transition progress \(u\)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Start of an action</th><td>0</td><td>0</td></tr>
+<tr><th scope="row">Halfway through the action</th><td>0.5</td><td>0</td></tr>
+<tr><th scope="row">Start of its transition</th><td>1</td><td>0</td></tr>
+<tr><th scope="row">Halfway through the transition</th><td>1</td><td>0.5</td></tr>
+<tr><th scope="row">Start of the next action</th><td>Resets to 0</td><td>Resets to 0</td></tr>
+</tbody>
+</table></div>
+          </div>
         </section>
 
         <section class="planner-step" aria-labelledby="planner-state-belief">
-          <h4 id="planner-state-belief">7 · Construct the state belief and confidence features</h4>
-          <p>Checkpoint and conditional phase probabilities are multiplied to form a joint state belief:</p>
-          <div class="planner-equation">\[b_{k,\phi}=p_kq_{k,\phi},\qquad b_{\mathrm{DONE}}=p_{\mathrm{DONE}}.\]</div>
-          <p>The result contains \(14\times2+1=29\) probabilities. For example:</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Probability of checkpoint 4</th><td>\(0.80\)</td></tr>
-              <tr><th scope="row">Progress probability, conditional on checkpoint 4</th><td>\(0.75\)</td></tr>
-              <tr><th scope="row">Transition probability, conditional on checkpoint 4</th><td>\(0.25\)</td></tr>
-              <tr><th scope="row">Joint probability of checkpoint 4, progress</th><td>\(0.80\times0.75=0.60\)</td></tr>
-              <tr><th scope="row">Joint probability of checkpoint 4, transition</th><td>\(0.80\times0.25=0.20\)</td></tr>
-            </tbody>
-          </table></div>
-          <p>The 29-state distribution preserves ambiguity between checkpoints and phases. The two local progress values remain separate.</p>
-          <p>Three confidence features are calculated from the 15-class checkpoint distribution:</p>
-          <div class="planner-equation">\[\begin{aligned}H_{\mathrm{norm}}&=-\frac{\sum_{k=1}^{15}p_k\log p_k}{\log15},\\p_{\max}&=\max_kp_k,\\m&=p_{\mathrm{top1}}-p_{\mathrm{top2}}.\end{aligned}\]</div>
-          <p>Normalized entropy measures how spread out the distribution is. Maximum probability measures the strength of the leading prediction, while the margin measures its separation from the runner-up.</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">Leading checkpoint probabilities</th><th scope="col">Maximum probability</th><th scope="col">Margin</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">\(0.80,\ 0.12\)</th><td>0.80</td><td>0.68</td></tr>
-              <tr><th scope="row">\(0.46,\ 0.44\)</th><td>0.46</td><td>0.02</td></tr>
-            </tbody>
-          </table></div>
-          <p>These features are derived from predictions rather than produced by another learned uncertainty head.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-state-belief">7 · Construct the state belief and confidence features</h4>
+<p>Checkpoint and conditional phase probabilities are multiplied to form a joint state belief:</p>
+<p>The result contains \(14\times2+1=29\) probabilities. For example:</p>
+<p>The 29-state distribution preserves ambiguity between checkpoints and phases. The two local progress values remain separate.</p>
+<p>Three confidence features are calculated from the 15-class checkpoint distribution:</p>
+<p>Normalized entropy measures how spread out the distribution is. Maximum probability measures the strength of the leading prediction, while the margin measures its separation from the runner-up.</p>
+<p>These features are derived from predictions rather than produced by another learned uncertainty head.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="planner-equation">\[b_{k,\phi}=p_kq_{k,\phi},\qquad b_{\mathrm{DONE}}=p_{\mathrm{DONE}}.\]</div>
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Probability of checkpoint 4</th><td>\(0.80\)</td></tr>
+<tr><th scope="row">Progress probability, conditional on checkpoint 4</th><td>\(0.75\)</td></tr>
+<tr><th scope="row">Transition probability, conditional on checkpoint 4</th><td>\(0.25\)</td></tr>
+<tr><th scope="row">Joint probability of checkpoint 4, progress</th><td>\(0.80\times0.75=0.60\)</td></tr>
+<tr><th scope="row">Joint probability of checkpoint 4, transition</th><td>\(0.80\times0.25=0.20\)</td></tr>
+</tbody>
+</table></div>
+<div class="planner-equation">\[\begin{aligned}H_{\mathrm{norm}}&amp;=-\frac{\sum_{k=1}^{15}p_k\log p_k}{\log15},\\p_{\max}&amp;=\max_kp_k,\\m&amp;=p_{\mathrm{top1}}-p_{\mathrm{top2}}.\end{aligned}\]</div>
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">Leading checkpoint probabilities</th><th scope="col">Maximum probability</th><th scope="col">Margin</th></tr></thead>
+<tbody>
+<tr><th scope="row">\(0.80,\ 0.12\)</th><td>0.80</td><td>0.68</td></tr>
+<tr><th scope="row">\(0.46,\ 0.44\)</th><td>0.46</td><td>0.02</td></tr>
+</tbody>
+</table></div>
+          </div>
         </section>
 
         <section class="planner-step" aria-labelledby="planner-supervision">
-          <h4 id="planner-supervision">8 · Supervise both routes using the annotations</h4>
-          <p>Both routes receive the same checkpoint, phase, and progress targets.</p>
-          <p>The state loss is the negative log probability of the correct annotated state:</p>
-          <div class="planner-equation">\[L_{\mathrm{state}}=-\log b_{\mathrm{correct}}.\]</div>
-          <p>For a nonterminal state:</p>
-          <div class="planner-equation">\[L_{\mathrm{state}}=-\log p_k-\log q_{k,\phi}.\]</div>
-          <p>This jointly supervises checkpoint classification and the relevant checkpoint’s phase prediction.</p>
-          <p>Action-progress regression uses Smooth L1 loss with \(\beta=0.1\). Transition regression combines a zero target during actions with the changing target during transitions:</p>
-          <div class="planner-equation">\[L_u=0.1L_{\mathrm{zero\ during\ action}}+0.9L_{\mathrm{active\ transition}}.\]</div>
-          <p>The components are averaged over their respective eligible samples. <code>DONE</code> observations are excluded from progress regression.</p>
-          <p>For either route:</p>
-          <div class="planner-equation">\[L_{\mathrm{branch}}=L_{\mathrm{state}}+0.2L_g+0.2L_u.\]</div>
-          <p>The crop-aware and context-only routes each receive this supervised loss.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-supervision">8 · Supervise both routes using the annotations</h4>
+<p>Both routes receive the same checkpoint, phase, and progress targets.</p>
+<p>The state loss is the negative log probability of the correct annotated state:</p>
+<p>For a nonterminal state, the joint state loss decomposes into checkpoint and conditional-phase negative log probabilities.</p>
+<p>This jointly supervises checkpoint classification and the relevant checkpoint’s phase prediction.</p>
+<p>Action-progress regression uses Smooth L1 loss with \(\beta=0.1\). Transition regression combines a zero target during actions with the changing target during transitions:</p>
+<p>The components are averaged over their respective eligible samples. <code>DONE</code> observations are excluded from progress regression.</p>
+<p>For either route, the state loss is combined with action and transition regression, each weighted by 0.2.</p>
+<p>The crop-aware and context-only routes each receive this supervised loss.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="planner-equation">\[L_{\mathrm{state}}=-\log b_{\mathrm{correct}}.\]</div>
+<div class="planner-equation">\[L_{\mathrm{state}}=-\log p_k-\log q_{k,\phi}.\]</div>
+<div class="planner-equation">\[L_u=0.1L_{\mathrm{zero\ during\ action}}+0.9L_{\mathrm{active\ transition}}.\]</div>
+<div class="planner-equation">\[L_{\mathrm{branch}}=L_{\mathrm{state}}+0.2L_g+0.2L_u.\]</div>
+          </div>
         </section>
 
         <section class="planner-step" aria-labelledby="planner-distillation">
-          <h4 id="planner-distillation">9 · Distill crop-aware predictions into the context-only route</h4>
-          <p>An additional KL-divergence loss encourages the context-only predictions to agree with the crop-aware predictions.</p>
-          <p>For checkpoint logits, both distributions are softened using temperature \(T=2\):</p>
-          <div class="planner-equation">\[p_T=\operatorname{softmax}\!\left(\frac{\ell_{\mathrm{crop}}}{T}\right),\qquad q_T=\operatorname{softmax}\!\left(\frac{\ell_{\mathrm{context}}}{T}\right).\]</div>
-          <p>The checkpoint distillation term is:</p>
-          <div class="planner-equation">\[L_{\mathrm{KD,checkpoint}}=T^2D_{\mathrm{KL}}\!\left(\operatorname{stopgrad}(p_T)\,\|\,q_T\right).\]</div>
-          <p>A second term compares the 29-state beliefs directly, without temperature scaling:</p>
-          <div class="planner-equation">\[L_{\mathrm{KD,state}}=D_{\mathrm{KL}}\!\left(\operatorname{stopgrad}(b_{\mathrm{crop}})\,\|\,b_{\mathrm{context}}\right).\]</div>
-          <p>KL divergence measures disagreement between a target distribution \(p\) and a predicted distribution \(q\):</p>
-          <div class="planner-equation">\[D_{\mathrm{KL}}(p\|q)=\sum_i p_i\log\frac{p_i}{q_i}.\]</div>
-          <p>For a simplified two-state example:</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">Distribution</th><th scope="col">State A</th><th scope="col">State B</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Crop-aware target</th><td>0.80</td><td>0.20</td></tr>
-              <tr><th scope="row">Context-only prediction</th><td>0.50</td><td>0.50</td></tr>
-            </tbody>
-          </table></div>
-          <p>The divergence is:</p>
-          <div class="planner-equation">\[0.8\log\frac{0.8}{0.5}+0.2\log\frac{0.2}{0.5}\approx0.193.\]</div>
-          <p>It becomes zero when the two distributions agree.</p>
-          <p>The crop-aware targets are detached for these terms. The distillation loss therefore sends gradients through the context-only prediction path. Both routes still receive annotation supervision, and their downstream weights are shared.</p>
-          <p>The two KL terms are averaged:</p>
-          <div class="planner-equation">\[L_{\mathrm{KD}}=\frac{L_{\mathrm{KD,checkpoint}}+L_{\mathrm{KD,state}}}{2}.\]</div>
-          <p>The complete objective is:</p>
-          <div class="planner-equation">\[\boxed{L_{\mathrm{total}}=L_{\mathrm{crop}}+L_{\mathrm{context}}+0.25L_{\mathrm{KD}}}\]</div>
-          <p>Distillation matches output distributions during training. It does not merge predictions or directly match the history embeddings.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-distillation">9 · Distill crop-aware predictions into the context-only route</h4>
+<p>An additional KL-divergence loss encourages the context-only predictions to agree with the crop-aware predictions.</p>
+<p>For checkpoint logits, both distributions are softened using temperature \(T=2\):</p>
+<p>Checkpoint distillation uses KL divergence between the softened predictions, multiplied by \(T^2\).</p>
+<p>A second term compares the 29-state beliefs directly, without temperature scaling:</p>
+<p>KL divergence measures disagreement between a target distribution \(p\) and a predicted distribution \(q\):</p>
+<p>In the simplified two-state example, the crop-aware route assigns probabilities 0.80 and 0.20, while the context-only route assigns 0.50 to each state.</p>
+<p>The resulting KL divergence is approximately 0.193.</p>
+<p>It becomes zero when the two distributions agree.</p>
+<p>The crop-aware targets are detached for these terms. The distillation loss therefore sends gradients through the context-only prediction path. Both routes still receive annotation supervision, and their downstream weights are shared.</p>
+<p>The checkpoint and state-belief KL terms contribute equally to the distillation loss.</p>
+<p>The complete objective adds both supervised losses and the distillation loss, weighted by 0.25.</p>
+<p>Distillation matches output distributions during training. It does not merge predictions or directly match the history embeddings.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="planner-equation">\[p_T=\operatorname{softmax}\!\left(\frac{\ell_{\mathrm{crop}}}{T}\right),\qquad q_T=\operatorname{softmax}\!\left(\frac{\ell_{\mathrm{context}}}{T}\right).\]</div>
+<div class="planner-equation">\[L_{\mathrm{KD,checkpoint}}=T^2D_{\mathrm{KL}}\!\left(\operatorname{stopgrad}(p_T)\,\|\,q_T\right).\]</div>
+<div class="planner-equation">\[L_{\mathrm{KD,state}}=D_{\mathrm{KL}}\!\left(\operatorname{stopgrad}(b_{\mathrm{crop}})\,\|\,b_{\mathrm{context}}\right).\]</div>
+<div class="planner-equation">\[D_{\mathrm{KL}}(p\|q)=\sum_i p_i\log\frac{p_i}{q_i}.\]</div>
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">Distribution</th><th scope="col">State A</th><th scope="col">State B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Crop-aware target</th><td>0.80</td><td>0.20</td></tr>
+<tr><th scope="row">Context-only prediction</th><td>0.50</td><td>0.50</td></tr>
+</tbody>
+</table></div>
+<div class="planner-equation">\[0.8\log\frac{0.8}{0.5}+0.2\log\frac{0.2}{0.5}\approx0.193.\]</div>
+<div class="planner-equation">\[L_{\mathrm{KD}}=\frac{L_{\mathrm{KD,checkpoint}}+L_{\mathrm{KD,state}}}{2}.\]</div>
+<div class="planner-equation">\[\boxed{L_{\mathrm{total}}=L_{\mathrm{crop}}+L_{\mathrm{context}}+0.25L_{\mathrm{KD}}}\]</div>
+          </div>
         </section>
 
         <section class="planner-step" aria-labelledby="planner-route-selection">
-          <h4 id="planner-route-selection">10 · Select one route for policy conditioning</h4>
-          <p>At inference, the OOI target-presence flag selects the output route:</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">OOI target status</th><th scope="col">Selected route</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Target present</th><td>Crop-aware / <code>posterior</code></td></tr>
-              <tr><th scope="row">Target absent</th><td>Context-only / <code>prior</code></td></tr>
-            </tbody>
-          </table></div>
-          <p>All four feature groups come from that selected route:</p>
-          <div class="table-wrap planner-table"><table>
-            <thead><tr><th scope="col">Feature group</th><th scope="col">Dimensions</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Checkpoint–phase belief</th><td>29</td></tr>
-              <tr><th scope="row">Action and transition progress</th><td>2</td></tr>
-              <tr><th scope="row">Derived confidence features</th><td>3</td></tr>
-              <tr><th scope="row">History embedding</th><td>512</td></tr>
-            </tbody>
-          </table></div>
-          <p>The two routes are never averaged or concatenated together.</p>
-          <p>A downstream adapter projects each feature group into one token at the policy’s hidden width. Learned type embeddings identify the four token types, followed by layer normalization:</p>
-          <div class="planner-equation">\[\begin{aligned}U_t&=\operatorname{Stack}\!\left[P_b(b_t),\ P_g([\hat g_t,\hat u_t]),\ P_c(c_t),\ P_h(h_t)\right],\\Z_t&=\operatorname{LayerNorm}(U_t+E_{\mathrm{type}}).\end{aligned}\]</div>
-          <p>Here, \(c_t=[H_{\mathrm{norm}},p_{\max},m]\) is the confidence-feature vector. These four tokens provide the policy with estimated task state, local progress, distribution-based confidence, and recent observation history. The action policy uses that conditioning when generating robot commands.</p>
+          <div class="planner-step-copy">
+<h4 id="planner-route-selection">10 · Select one route for policy conditioning</h4>
+<p>At inference, the OOI target-presence flag selects the output route:</p>
+<p>All four feature groups come from that selected route:</p>
+<p>The two routes are never averaged or concatenated together.</p>
+<p>A downstream adapter projects each feature group into one token at the policy’s hidden width. Learned type embeddings identify the four token types, followed by layer normalization:</p>
+<p>Here, \(c_t=[H_{\mathrm{norm}},p_{\max},m]\) is the confidence-feature vector. These four tokens provide the policy with estimated task state, local progress, distribution-based confidence, and recent observation history. The action policy uses that conditioning when generating robot commands.</p>
+          </div>
+          <div class="planner-step-details">
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">OOI target status</th><th scope="col">Selected route</th></tr></thead>
+<tbody>
+<tr><th scope="row">Target present</th><td>Crop-aware / <code>posterior</code></td></tr>
+<tr><th scope="row">Target absent</th><td>Context-only / <code>prior</code></td></tr>
+</tbody>
+</table></div>
+<div class="table-wrap planner-table"><table>
+<thead><tr><th scope="col">Feature group</th><th scope="col">Dimensions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Checkpoint–phase belief</th><td>29</td></tr>
+<tr><th scope="row">Action and transition progress</th><td>2</td></tr>
+<tr><th scope="row">Derived confidence features</th><td>3</td></tr>
+<tr><th scope="row">History embedding</th><td>512</td></tr>
+</tbody>
+</table></div>
+<div class="planner-equation">\[\begin{aligned}U_t&amp;=\operatorname{Stack}\!\left[P_b(b_t),\ P_g([\hat g_t,\hat u_t]),\ P_c(c_t),\ P_h(h_t)\right],\\Z_t&amp;=\operatorname{LayerNorm}(U_t+E_{\mathrm{type}}).\end{aligned}\]</div>
+          </div>
         </section>
 
         <aside class="planner-metric">
