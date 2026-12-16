@@ -1496,3 +1496,8 @@ html[data-theme="dark"] .checkpoint-example {
 .validation-swatch { display: inline-block; width: 14px; height: 14px; flex: 0 0 14px; border-radius: 3px; margin-top: 3px; }
 @media(max-width:900px) { .validation-viewer-grid { grid-template-columns: minmax(0,1fr); } .validation-media { width: min(100%,480px); justify-self: center; } }
 @media(max-width:700px) { .planner-loss-plots { grid-template-columns: minmax(0,1fr); } .validation-timeline-row { grid-template-columns: minmax(0,1fr); gap: 6px; } .validation-legend ul { grid-template-columns: minmax(0,1fr); } }
+
+.tactile-section .planner-step-copy > h3 { margin: 0 0 14px; font-size: clamp(1.12rem,1.45vw,1.3rem); line-height:1.35; }
+.tactile-section .planner-step p { margin:14px 0; }
+.tactile-results { margin-top:36px; padding-top:24px; border-top:1px solid var(--line); }
+.tactile-plot { width:100%; margin:24px 0; }
