@@ -673,37 +673,111 @@ tbody tr {
   margin: 24px auto 0;
 }
 
-.planner-architecture-figure {
-  width: min(100%, 1480px);
-  margin-top: 26px;
+.planner-writeup {
+  margin-top: 32px;
+  min-width: 0;
+}
+
+.planner-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+
+.planner-overview-copy,
+.planner-step {
+  min-width: 0;
+}
+
+.planner-overview-copy > h3 {
+  margin: 0 0 16px;
+}
+
+.planner-writeup p {
+  max-width: none;
+  margin: 14px 0;
+}
+
+.planner-overview-copy > p:last-child {
+  margin-bottom: 0;
+}
+
+.planner-overview .planner-architecture-figure {
+  width: 100%;
+  margin: 0;
 }
 
 .planner-architecture-figure > a {
   overflow: hidden;
+  cursor: zoom-in;
 }
 
-.planner-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(28px, 5vw, 76px);
-  row-gap: 26px;
-  width: min(100%, 1120px);
-  margin: 36px auto 0;
+.planner-architecture-figure > a > img {
+  width: 100%;
+  height: auto;
 }
 
-.planner-details h4 {
-  margin: 0 0 9px;
-  font-size: 1.12rem;
-  line-height: 1.3;
+.planner-enlarge-hint {
+  white-space: nowrap;
+  color: var(--accent);
 }
 
-.planner-details p {
-  margin: 0 0 12px;
+.planner-step {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.planner-step > h4 {
+  margin: 0 0 14px;
+  font-size: clamp(1.12rem, 1.45vw, 1.3rem);
+  line-height: 1.35;
+}
+
+.planner-step > :last-child {
+  margin-bottom: 0;
+}
+
+.planner-equation {
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0;
+  padding: 14px clamp(12px, 1.4vw, 20px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.planner-equation mjx-container[display="true"] {
+  margin: 0;
+  text-align: left;
+}
+
+.planner-table {
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.planner-table :is(th, td) {
+  padding: 10px 14px;
+}
+
+.planner-table tbody th {
+  font-weight: 550;
+}
+
+.planner-table table {
+  width: auto;
 }
 
 .planner-metric {
-  width: min(100%, 1120px);
-  margin: 24px auto 8px;
+  margin: 30px 0 8px;
   padding: 13px 18px;
   border-left: 3px solid var(--accent);
   color: var(--muted);
@@ -713,12 +787,17 @@ tbody tr {
   margin: 0;
 }
 
-@media (max-width: 700px) {
-  .planner-details {
-    grid-template-columns: 1fr;
-    row-gap: 18px;
+@media (max-width: 900px) {
+  .planner-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planner-overview .planner-architecture-figure {
+    max-width: 760px;
+    justify-self: center;
   }
 }
+
 
 .report-figure + .table-wrap {
   margin-top: 20px;
