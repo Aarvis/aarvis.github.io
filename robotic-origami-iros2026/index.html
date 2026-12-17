@@ -1056,19 +1056,19 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 
           <h4 id="planner-validation-title">A held-out validation episode, frame by frame</h4>
           <p>One head-left recording is synchronized with the dataset labels and the crop-aware planner’s raw predictions. The two timelines preserve every predicted state change. Scrub either timeline or the shared play bar to compare the current checkpoint, phase, action progress, and transition progress.</p>
-          <div class="planner-validation" data-source="./assets/planner-results/validation-episode.json" aria-labelledby="planner-validation-title">
+          <div class="planner-validation" data-source="./assets/planner-results/validation-july23-episode2.json" aria-labelledby="planner-validation-title">
             <div class="validation-viewer-grid">
               <div class="validation-media">
-                <video class="validation-video" controls muted playsinline preload="metadata" width="480" height="480" poster="./assets/planner-results/validation-episode.webp" aria-label="Head-left video of a held-out checkpoint planner validation episode"><source src="./assets/planner-results/validation-episode.mp4" type="video/mp4"></video>
+                <video class="validation-video" controls muted playsinline preload="metadata" width="480" height="480" poster="./assets/planner-results/validation-july23-episode2.webp" aria-label="Head-left video of a held-out checkpoint planner validation episode"><source src="./assets/planner-results/validation-july23-episode2.mp4" type="video/mp4"></video>
                 <div class="validation-controls" hidden>
                   <button class="episode-play validation-play" type="button" aria-label="Play validation episode"><svg class="episode-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg><svg class="episode-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
-                  <input class="validation-scrub" type="range" min="0" max="7655" value="0" step="1" aria-label="Seek validation episode">
-                  <output class="validation-clock">0:00 / 4:15</output>
+                  <input class="validation-scrub" type="range" min="0" max="4560" value="0" step="1" aria-label="Seek validation episode">
+                  <output class="validation-clock">0:00 / 2:32</output>
                 </div>
-                <p class="validation-video-note">Held-out episode 16 · head-left · 1× speed · 30 Hz</p>
+                <p class="validation-video-note">July 23 · 10:20:33 · held-out episode 2 · head-left · 1× speed · 30 Hz</p>
               </div>
               <div class="validation-readout">
-                <p class="validation-position" aria-live="off">Frame <output data-value="frame">0</output> / 7,655 · <output data-value="time">0.000 s</output></p>
+                <p class="validation-position" aria-live="off">Frame <output data-value="frame">0</output> / 4,560 · <output data-value="time">0.000 s</output></p>
                 <div class="table-wrap"><table>
                   <thead><tr><th scope="col">Output</th><th scope="col">Ground truth</th><th scope="col">Planner prediction</th></tr></thead>
                   <tbody>
@@ -1092,7 +1092,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
               <p class="validation-timeline-note">Each checkpoint has its own color. Lighter segments indicate its transition phase; gray indicates <code>DONE</code>. Hover a timeline for the state label and timestamp.</p>
               <details class="validation-legend"><summary>Checkpoint color legend</summary><ul></ul></details>
             </div>
-            <p class="validation-provenance">This episode belongs to the 12-episode validation split. Raw state agreement across this full recording is <strong>82.1%</strong>, measured with the final checkpoint; this differs from the best-checkpoint aggregate validation metric above. The viewer aligns 7,656 prediction frames with the recording; three trailing video frames without prediction records are excluded. Ground truth refers to the dataset checkpoint labels. <a href="./assets/planner-results/validation-episode.json">Frame-by-frame data</a>.</p>
+            <p class="validation-provenance">This episode belongs to the 12-episode validation split. Raw state agreement across this full recording is <strong>97.1%</strong>, measured with the final checkpoint; this differs from the best-checkpoint aggregate validation metric above. The viewer aligns 4,561 prediction frames with the recording. 3 trailing video frames without prediction records are excluded. Ground truth refers to the dataset checkpoint labels. <a href="./assets/planner-results/validation-july23-episode2.json">Frame-by-frame data</a>.</p>
           </div>
         </section>
 
