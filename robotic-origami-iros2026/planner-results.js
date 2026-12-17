@@ -31,10 +31,10 @@ async function setupPlannerValidation(viewer) {
       output['pred-checkpoint'].textContent = name(pred);
       output['gt-phase'].textContent = phase(gt);
       output['pred-phase'].textContent = phase(pred);
-      output['gt-progress'].textContent = gt === 28 ? '—' : percent(g);
-      output['pred-progress'].textContent = pred === 28 ? '—' : percent(pg);
-      output['gt-transition'].textContent = gt === 28 ? '—' : percent(u);
-      output['pred-transition'].textContent = pred === 28 ? '—' : percent(pu);
+      output['gt-progress'].textContent = gt === 28 ? 'N/A' : percent(g);
+      output['pred-progress'].textContent = pred === 28 ? 'N/A' : percent(pg);
+      output['gt-transition'].textContent = gt === 28 ? 'N/A' : percent(u);
+      output['pred-transition'].textContent = pred === 28 ? 'N/A' : percent(pu);
       output.entropy.textContent = entropy.toFixed(3);
       output.pmax.textContent = pmax.toFixed(3);
       output.margin.textContent = margin.toFixed(3);
