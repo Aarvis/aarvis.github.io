@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=59">
+  <link rel="stylesheet" href="./styles.css?v=60">
   <script src="./script.js?v=12" defer></script>
   <script src="./planner-results.js?v=3" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1370,16 +1370,31 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
     </section>
 
     <section class="section" id="resources" data-reading-content="finals journey" aria-labelledby="resources-title">
-      <div class="section-heading">
-        <h2 id="resources-title">Resources &amp; Thanks</h2>
-        <p>I thank the challenge organizers and partners for the demonstrations, the Sharpa hardware, and the live evaluations.</p>
-      </div>
-      <ul class="resource-links">
-        <li><a href="https://robotic-origami-challenge.github.io/">Robotic Origami Challenge</a></li>
-        <li><a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer teleoperation dataset</a></li>
-        <li><a href="https://x.com/BitRobotNetwork/status/2109723728825417840">Finals announcement</a></li>
-      </ul>
-    </section>
+<div class="section-heading"><h2 id="resources-title">References &amp; Acknowledgments</h2></div>
+<p>The references below credit the models and methods behind this implementation. T3 was part of my exploration; the deployed tactile path reused the SharpaWave frontend from FTP-1. The distillation references provide background for the project-specific training objectives.</p>
+<ol class="references-list">
+<li id="ref-ftp"><a href="https://arxiv.org/abs/2606.13102" target="_blank" rel="noopener">FTP-1: A Generalist Foundation Tactile Policy Across Tactile Sensors for Contact-Rich Manipulation</a><span class="reference-note">Pretrained tactile frontend provenance. I reused its SharpaWave tokenizer, then trained the origami-specific tactile encoder around it.</span></li>
+<li id="ref-t3"><a href="https://arxiv.org/abs/2406.13640" target="_blank" rel="noopener">Transferable Tactile Transformers for Representation Learning Across Diverse Sensors and Tasks (T3)</a><span class="reference-note">A tactile representation framework I considered during exploration, rather than the encoder deployed in the final policy.</span></li>
+<li id="ref-dinov3"><a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener">DINOv3</a><span class="reference-note">Visual features used in the OOI, episode alignment, and checkpoint-planning pipelines.</span></li>
+<li id="ref-pi05"><a href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π₀.₅: A Vision-Language-Action Model with Open-World Generalization</a><span class="reference-note">The pretrained policy family adapted for the folding experiments.</span></li>
+<li id="ref-openpi"><a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener">OpenPI, Physical Intelligence</a><span class="reference-note">The policy implementation extended with planner and tactile conditioning, spline targets, and action-chunk variants.</span></li>
+<li id="ref-flow"><a href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener">Flow Matching for Generative Modeling</a><span class="reference-note">Background for the conditional noise-to-target flow objective and vector-field interpretation.</span></li>
+<li id="ref-dtw"><a href="https://doi.org/10.1109/TASSP.1978.1163055" target="_blank" rel="noopener">Sakoe and Chiba: Dynamic Programming Algorithm Optimization for Spoken Word Recognition</a><span class="reference-note">Foundational dynamic time warping reference. Coarse frame sampling, multi-reference voting, and local boundary refinement describe this project's transfer pipeline.</span></li>
+<li id="ref-distillation"><a href="https://arxiv.org/abs/1503.02531" target="_blank" rel="noopener">Hinton, Vinyals, and Dean: Distilling the Knowledge in a Neural Network</a><span class="reference-note">Background for soft-target distillation, temperature, and teacher/student prediction matching.</span></li>
+<li id="ref-fitnets"><a href="https://arxiv.org/abs/1412.6550" target="_blank" rel="noopener">FitNets: Hints for Thin Deep Nets</a><span class="reference-note">Related work on learning from intermediate teacher features, rather than an exact reproduction of the FitNets architecture.</span></li>
+<li id="ref-bspline"><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BSpline.html" target="_blank" rel="noopener">SciPy: BSpline</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BSpline.insert_knot.html" target="_blank" rel="noopener">Knot insertion</a><span class="reference-note">Numerical references for spline evaluation and extracting local curve segments. Compression ratios and reconstruction errors come from my saved fitting analysis.</span></li>
+<li id="ref-siglip"><a href="https://arxiv.org/abs/2303.15343" target="_blank" rel="noopener">Sigmoid Loss for Language Image Pre-Training (SigLIP)</a><span class="reference-note">Upstream visual encoder used by the policy backbone.</span></li>
+<li id="ref-paligemma"><a href="https://arxiv.org/abs/2407.07726" target="_blank" rel="noopener">PaliGemma: A Versatile 3B VLM for Transfer</a><span class="reference-note">Upstream vision-language model underlying the policy's image and language representation.</span></li>
+</ol>
+<h3>Competition, data, and results</h3>
+<ul class="resource-links">
+<li><a href="https://robotic-origami-challenge.github.io/" target="_blank" rel="noopener">Robotic Origami Challenge: official competition website</a></li>
+<li><a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge" target="_blank" rel="noopener">SharpaIT Robotic Origami Challenge: organizer demonstrations and dataset schema</a></li>
+<li><a href="https://x.com/BitRobotNetwork/status/2109723728825417840" target="_blank" rel="noopener">Organizer finals announcement</a></li>
+</ul>
+<p class="section-note">The empirical claims in this write-up also link to the saved <a href="./assets/iterations/analysis-provenance.json">horizon-analysis sources</a>, <a href="./assets/iterations/h25-replay-statistics.json">25-command replay statistics</a>, and <a href="./assets/iterations/evidence.json">evaluation-video provenance</a>. These records distinguish the measured results from the hypotheses discussed above.</p>
+<p>I thank the challenge organizers and partners for the demonstrations, access to Sharpa hardware, and the live evaluations, and the authors and maintainers of the models and software that made this implementation possible.</p>
+</section>
   </main>
   <footer class="site-footer">
     <a href="/">Portfolio</a>

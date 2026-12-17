@@ -1636,3 +1636,11 @@ html[data-theme="dark"] .stage-score-10 { color:#ffe4a1; background:#5b451a; }
 html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 @media(max-width:1100px) { .awards-grid { grid-template-columns:minmax(0,1fr); } .awards-evidence { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:640px) { .awards-evidence { grid-template-columns:minmax(0,1fr); } .leaderboard-legend { gap:12px; } }
+
+/* End-of-article bibliography, matching the report's type and theme. */
+#resources .references-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 44px; padding-left:24px; margin:28px 0 36px; }
+#resources .references-list li { padding-left:5px; min-width:0; line-height:1.65; }
+#resources .references-list a { font-weight:600; overflow-wrap:anywhere; }
+#resources .reference-note { display:block; margin-top:7px; color:var(--muted); font-size:.91rem; line-height:1.65; }
+#resources > h3 { margin-top:30px; }
+@media(max-width:800px) { #resources .references-list { grid-template-columns:minmax(0,1fr); gap:22px; } }
