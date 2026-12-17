@@ -1541,3 +1541,15 @@ html[data-theme="dark"] .checkpoint-example {
 @media (max-width: 540px) {
   #tactile .tactile-loss-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.policy-targets > p { max-width: none; }
+.policy-targets .planner-step-copy h3 { margin: 0 0 16px; font-size: clamp(1.12rem,1.45vw,1.3rem); line-height: 1.4; }
+.policy-targets .planner-step-copy p { margin: 0 0 20px; }
+.policy-targets .planner-step-details { min-width: 0; }
+.policy-targets .target-figure { width: 100%; max-width: 640px; margin: 22px 0 0 auto; }
+.policy-targets .target-figure img { width: 100%; height: auto; display: block; }
+.policy-targets .planner-equation { max-width: 100%; overflow-x: auto; }
+.target-sources { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 28px; }
+.target-sources summary { cursor: pointer; font-weight: 650; }
+.target-sources li { margin: 14px 0; overflow-wrap: anywhere; }
+.policy-targets code { overflow-wrap: anywhere; word-break: break-word; }
