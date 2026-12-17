@@ -41,14 +41,8 @@ function updateRail() {
   });
 }
 
-const readingChoice = document.getElementById("reading-paths");
-const readingButtons = Array.from(readingChoice.querySelectorAll("button[data-reading-choice]"));
-
 function setReadingPath(path) {
   root.dataset.readingPath = path;
-  for (const button of readingButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.readingChoice === path));
-  }
   updateRail();
 }
 
@@ -65,22 +59,6 @@ function syncReadingPath() {
   }
 }
 
-for (const button of readingButtons) {
-  button.addEventListener("click", () => {
-    const [startId] = button.getAttribute("aria-controls").split(" ");
-    const start = document.getElementById(startId);
-    setReadingPath(button.dataset.readingChoice);
-    start.focus({ preventScroll: true });
-    if (location.hash === "#" + startId) {
-      start.scrollIntoView();
-    } else {
-      location.hash = startId;
-    }
-  });
-}
-
-readingChoice.hidden = false;
-document.querySelector(".reading-paths-link").hidden = false;
 syncReadingPath();
 addEventListener("hashchange", syncReadingPath);
 addEventListener("scroll", updateRail, { passive: true });
