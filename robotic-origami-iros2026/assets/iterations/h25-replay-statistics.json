@@ -1,0 +1,16 @@
+{
+  "episode_uid": "season_POC22061_2026_07_17_10_23_21_train__episode_000020",
+  "horizon": 25,
+  "stride": 1,
+  "planner_available": false,
+  "windows": 449,
+  "middle_windows": 360,
+  "tail_windows": 10,
+  "middle_median_flow": 0.007046828046441078,
+  "tail_median_flow": 0.0002285854789079167,
+  "tail_median_motion_rad_per_frame": 0.0,
+  "middle_median_motion_rad_per_frame": 0.0009037529107445152,
+  "mean_action_mae_rad": 0.005960836184200615,
+  "source": "E:\\Robot-Origami-Challenge\\RO-Inference-Comp-Action-Chunk-Planner-Raw\\used_episode_dataset_replay\\dataset_replay_smoke_full_epoch\\deform_plus_raw_planner_dropped\\per_sample_metrics.jsonl",
+  "flow_ratio": 30.827977700542476
+}

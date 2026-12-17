@@ -1578,14 +1578,14 @@ html[data-theme="dark"] .checkpoint-example {
 @media(max-width:900px) { .policy-iteration,.iteration-execution { grid-template-columns:minmax(0,1fr); gap:24px; } .iteration-recording { justify-self:center; } }
 
 /* August 26: compact training cards beside the implementation narrative. */
-:is(#iteration-aug26,#iteration-spline) .aug26-config h4 { margin:0 0 16px; font-size:1.1rem; }
-:is(#iteration-aug26,#iteration-spline) .aug26-config-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0; }
-:is(#iteration-aug26,#iteration-spline) .aug26-config-card { padding:13px 15px; border:1px solid var(--accent); border-radius:6px; background:color-mix(in srgb,var(--accent) 4%,var(--bg)); min-width:0; }
-:is(#iteration-aug26,#iteration-spline) .aug26-config-card dt { font-weight:700; font-size:.83rem; line-height:1.4; margin:0 0 7px; }
-:is(#iteration-aug26,#iteration-spline) .aug26-config-card dd { font-size:.86rem; line-height:1.6; margin:0; overflow-wrap:anywhere; }
-:is(#iteration-aug26,#iteration-spline) .aug26-config .section-note { margin-top:18px; }
+:is(#iteration-aug26,#iteration-spline,#iteration-finals) .aug26-config h4 { margin:0 0 16px; font-size:1.1rem; }
+:is(#iteration-aug26,#iteration-spline,#iteration-finals) .aug26-config-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0; }
+:is(#iteration-aug26,#iteration-spline,#iteration-finals) .aug26-config-card { padding:13px 15px; border:1px solid var(--accent); border-radius:6px; background:color-mix(in srgb,var(--accent) 4%,var(--bg)); min-width:0; }
+:is(#iteration-aug26,#iteration-spline,#iteration-finals) .aug26-config-card dt { font-weight:700; font-size:.83rem; line-height:1.4; margin:0 0 7px; }
+:is(#iteration-aug26,#iteration-spline,#iteration-finals) .aug26-config-card dd { font-size:.86rem; line-height:1.6; margin:0; overflow-wrap:anywhere; }
+:is(#iteration-aug26,#iteration-spline,#iteration-finals) .aug26-config .section-note { margin-top:18px; }
 #iteration-aug26 .aug26-recording { width:min(100%,400px); margin:26px auto; }
-@media(max-width:560px) { :is(#iteration-aug26,#iteration-spline) .aug26-config-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:560px) { :is(#iteration-aug26,#iteration-spline,#iteration-finals) .aug26-config-grid { grid-template-columns:minmax(0,1fr); } }
 
 /* Iteration 2 robot trials sit beside one another in the narrative column. */
 #iteration-spline .spline-trials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:28px 0; align-items:start; }
@@ -1595,3 +1595,11 @@ html[data-theme="dark"] .checkpoint-example {
 
 #iteration-spline .iteration-copy > .iteration-recording { width:min(100%,400px); margin:26px auto; }
 #iteration-chunks #replay { scroll-margin-top:100px; }
+
+#iteration-finals .finals-iteration-video { width:100%; margin:0; }
+#iteration-finals .finals-iteration-video video { display:block; width:100%; height:auto; border-radius:12px; }
+.lessons-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 44px; }
+.lessons-grid .prose { max-width:none; min-width:0; }
+.lessons-grid h3 { margin-top:0; }
+.full-width-prose { max-width:none; }
+@media(max-width:900px) { .lessons-grid { grid-template-columns:minmax(0,1fr); gap:24px; } }
