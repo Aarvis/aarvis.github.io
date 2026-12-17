@@ -1603,3 +1603,36 @@ html[data-theme="dark"] .checkpoint-example {
 .lessons-grid h3 { margin-top:0; }
 .full-width-prose { max-width:none; }
 @media(max-width:900px) { .lessons-grid { grid-template-columns:minmax(0,1fr); gap:24px; } }
+
+/* Finals evidence and accessible leaderboard, using the supplied originals. */
+.awards-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:36px; align-items:start; margin-top:30px; }
+.leaderboard-copy,.awards-evidence { min-width:0; }
+.leaderboard-copy h3 { margin:0 0 14px; font-size:1.35rem; }
+.awards-evidence { display:grid; gap:26px; }
+.awards-evidence figure { width:100%; margin:0; }
+.awards-evidence img { display:block; width:100%; height:auto; }
+.certificate-frame { display:block; position:relative; aspect-ratio:1.32; overflow:hidden; border-radius:10px; }
+.certificate-frame img { position:absolute; width:116%; max-width:none; height:116%; left:-8%; top:-8%; object-fit:cover; }
+.awards-evidence figcaption { margin-top:12px; line-height:1.6; }
+.leaderboard-legend { display:flex; gap:18px; flex-wrap:wrap; margin:0 0 18px; font-size:.88rem; }
+.leaderboard-legend > span { display:inline-flex; align-items:center; gap:7px; }
+.stage-score { display:inline-grid; place-items:center; min-width:29px; height:28px; padding:0 5px; border-radius:5px; font-size:.86rem; font-style:normal; font-weight:700; line-height:1; }
+.stage-score-20 { color:#135237; background:#d8efdf; }
+.stage-score-10 { color:#654200; background:#ffe8a3; }
+.stage-score-0 { color:#7a2422; background:#f6dcda; }
+.finals-leaderboard { min-width:660px; width:100%; font-size:.96rem; }
+.finals-leaderboard caption { text-align:left; font-size:.84rem; font-weight:400; color:var(--muted); }
+.finals-leaderboard th,.finals-leaderboard td { padding:12px 9px; vertical-align:middle; }
+.finals-leaderboard thead th { white-space:nowrap; font-size:.82rem; }
+.finals-leaderboard td:not(:first-child),.finals-leaderboard th:nth-child(n+3) { text-align:center; }
+.finals-leaderboard .leaderboard-name { display:block; font-size:1rem; line-height:1.35; }
+.leaderboard-affiliation { display:block; margin-top:4px; font-size:.76rem; font-weight:400; line-height:1.4; color:var(--muted); }
+.leaderboard-total strong { font-size:1.12rem; }
+.leaderboard-total > span { margin-left:2px; font-size:.72rem; color:var(--muted); }
+.finals-leaderboard .leaderboard-winner { background:color-mix(in srgb,var(--accent) 10%,var(--surface)); }
+.leaderboard-winner .leaderboard-name { color:var(--accent); }
+html[data-theme="dark"] .stage-score-20 { color:#c5f5da; background:#214632; }
+html[data-theme="dark"] .stage-score-10 { color:#ffe4a1; background:#5b451a; }
+html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
+@media(max-width:1100px) { .awards-grid { grid-template-columns:minmax(0,1fr); } .awards-evidence { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) { .awards-evidence { grid-template-columns:minmax(0,1fr); } .leaderboard-legend { gap:12px; } }

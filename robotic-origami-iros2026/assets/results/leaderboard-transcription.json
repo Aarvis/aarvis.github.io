@@ -1,0 +1,184 @@
+[
+  {
+    "rank": 1,
+    "team": "DUM-E",
+    "affiliation": "Aakash Arul Mozhi Nambi \u00b7 Independent",
+    "stages": [
+      10,
+      20,
+      20,
+      0,
+      0
+    ],
+    "total": 50
+  },
+  {
+    "rank": 2,
+    "team": "AxisTilted2",
+    "affiliation": "Independent",
+    "stages": [
+      20,
+      10,
+      0,
+      0,
+      0
+    ],
+    "total": 30
+  },
+  {
+    "rank": 3,
+    "team": "TriDex",
+    "affiliation": "UCSD",
+    "stages": [
+      20,
+      10,
+      0,
+      0,
+      0
+    ],
+    "total": 30
+  },
+  {
+    "rank": 4,
+    "team": "ATeam",
+    "affiliation": "NRI North America",
+    "stages": [
+      20,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 20
+  },
+  {
+    "rank": 5,
+    "team": "PixelPaper",
+    "affiliation": "Independent",
+    "stages": [
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 10
+  },
+  {
+    "rank": 6,
+    "team": "Fold the World",
+    "affiliation": "Huazhong University of Science and Technology",
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 0
+  },
+  {
+    "rank": 7,
+    "team": "Forsightrobotics",
+    "affiliation": "Independent",
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 0
+  },
+  {
+    "rank": 8,
+    "team": "ManiPaper",
+    "affiliation": "Beijing Institute of Technology",
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 0
+  },
+  {
+    "rank": 9,
+    "team": "Mobiros",
+    "affiliation": "Hyundai Mobis",
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 0
+  },
+  {
+    "rank": 10,
+    "team": "MoonLab",
+    "affiliation": "Indian Institute of Science Education and Research Bhopal",
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 0
+  },
+  {
+    "rank": 11,
+    "team": "Okami",
+    "affiliation": "University of Manitoba",
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 0
+  },
+  {
+    "rank": 12,
+    "team": "OrVizKar",
+    "affiliation": "Independent",
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 0
+  },
+  {
+    "rank": 13,
+    "team": "u515",
+    "affiliation": "Independent",
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 0
+  },
+  {
+    "rank": 14,
+    "team": "URIL",
+    "affiliation": "UCLA Robot Intelligence Lab",
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 0
+  }
+]
