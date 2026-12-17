@@ -1553,3 +1553,6 @@ html[data-theme="dark"] .checkpoint-example {
 .target-sources summary { cursor: pointer; font-weight: 650; }
 .target-sources li { margin: 14px 0; overflow-wrap: anywhere; }
 .policy-targets code { overflow-wrap: anywhere; word-break: break-word; }
+
+#tactile .tactile-intro-copy p { margin: 0 0 20px; }
+#tactile code { overflow-wrap: anywhere; }
