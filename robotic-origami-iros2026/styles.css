@@ -1556,3 +1556,23 @@ html[data-theme="dark"] .checkpoint-example {
 
 #tactile .tactile-intro-copy p { margin: 0 0 20px; }
 #tactile code { overflow-wrap: anywhere; }
+
+.policy-iteration, .iteration-execution { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:44px; align-items:start; margin:40px 0; padding-top:28px; border-top:1px solid var(--line); }
+.iteration-copy, .iteration-media { min-width:0; }
+.iteration-kicker { margin:0 0 10px; color:var(--accent); font-size:.85rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+.iteration-copy h3 { margin:0 0 24px; font-size:clamp(1.3rem,1.8vw,1.7rem); line-height:1.3; }
+.iteration-copy h4 { margin:28px 0 12px; font-size:1.08rem; }
+.iteration-copy p { margin:0 0 20px; }
+.iteration-media { display:grid; gap:24px; }
+.iteration-media figure, .iteration-media .table-wrap, .iteration-media .planner-equation { margin:0; min-width:0; max-width:100%; }
+.iteration-flow { width:100%; }
+.iteration-flow img { display:block; width:100%; height:auto; }
+.iteration-recording { width:min(100%,480px); justify-self:end; }
+.iteration-recording video { display:block; width:100%; height:auto; border-radius:12px; }
+.iteration-recording figcaption { margin-top:10px; }
+.iteration-media table { width:100%; }
+.iteration-media .planner-equation { overflow-x:auto; justify-self:start; }
+.iteration-run-history { margin:32px 0; }
+.iteration-run-history summary { cursor:pointer; font-weight:650; }
+#training code { overflow-wrap:anywhere; }
+@media(max-width:900px) { .policy-iteration,.iteration-execution { grid-template-columns:minmax(0,1fr); gap:24px; } .iteration-recording { justify-self:center; } }

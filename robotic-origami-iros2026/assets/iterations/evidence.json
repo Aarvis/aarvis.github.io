@@ -1,0 +1,113 @@
+[
+  {
+    "date": "aug26",
+    "archive": "Dum-E-evaluation-results-20260826.zip",
+    "source_video": "Dum-E/test_20260826-193308-471_9c16682c7b82/live_005_20260826-194105-860/head-left-005.mp4",
+    "full_duration_s": 66.333333,
+    "trials": 5,
+    "action_shapes": [],
+    "inference_calls": 0,
+    "latency_ms_quantiles": null,
+    "planner_log_examples": []
+  },
+  {
+    "date": "sep10",
+    "archive": "slot-214-file-288-Dum-E-results-20260910.zip",
+    "source_video": "test_unknown-upload-time_origami-submission-cache_dum-e_file-288_a5b251da5e2a/live_004_20260910-190441-781/head-left-004.mp4",
+    "full_duration_s": 64.466667,
+    "trials": 8,
+    "action_shapes": [
+      [
+        13,
+        65
+      ]
+    ],
+    "inference_calls": 1024,
+    "latency_ms_quantiles": [
+      208.25330000000002,
+      221.5445,
+      234.58520000000001
+    ],
+    "planner_log_examples": [
+      "289 INFO origami_comp_action_spline_runtime.server: infer request ok request_id=03fd5f4b46294805a09dffcb017c2958 count=1 actions_shape=(13, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=237.07 pipeline_ms=236.93",
+      "563 INFO origami_comp_action_spline_runtime.server: infer request ok request_id=8446259bc0f94d0eb425b6eb1b718929 count=2 actions_shape=(13, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=215.57 pipeline_ms=215.45",
+      "814 INFO origami_comp_action_spline_runtime.server: infer request ok request_id=48458b8083c9492cacacfb260a9bae59 count=3 actions_shape=(13, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=195.15 pipeline_ms=195.06",
+      "111 INFO origami_comp_action_spline_runtime.server: infer request ok request_id=08bca10b8040406f9b8c49320c3a1d83 count=4 actions_shape=(13, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=232.49 pipeline_ms=232.41"
+    ]
+  },
+  {
+    "date": "sep18",
+    "archive": "slot-214-file-288-Dum-E-results-20260918.zip",
+    "source_video": "test_20260910-074426_ro-inference-comp-action-curve-checkpoint_a5b251da5e2a/live_004_20260918-204258-568/head-left-004.mp4",
+    "full_duration_s": 44.733333,
+    "trials": 13,
+    "action_shapes": [
+      [
+        13,
+        65
+      ]
+    ],
+    "inference_calls": 413,
+    "latency_ms_quantiles": [
+      178.70420000000001,
+      184.77,
+      189.8254
+    ],
+    "planner_log_examples": [
+      "770 INFO origami_comp_action_spline_runtime.server: infer request ok request_id=507396a6841a4ee28a79bed797f65caa count=1 actions_shape=(13, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=198.45 pipeline_ms=198.38",
+      "981 INFO origami_comp_action_spline_runtime.server: infer request ok request_id=4b90bfe6260848db91b9677bcdad1523 count=2 actions_shape=(13, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=173.76 pipeline_ms=173.60",
+      "199 INFO origami_comp_action_spline_runtime.server: infer request ok request_id=3c648f8b71534c14be9e16ab93a91f11 count=3 actions_shape=(13, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=182.22 pipeline_ms=182.15",
+      "431 INFO origami_comp_action_spline_runtime.server: infer request ok request_id=36782f1a25fd42428735b51553a483ef count=4 actions_shape=(13, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=199.49 pipeline_ms=199.42"
+    ]
+  },
+  {
+    "date": "sep24",
+    "archive": "slot-255-file-318-Dum-E-results-20260927.zip",
+    "source_video": "DUM-E/DUM-E-4c5f987f4320/live_003_20260924-072119-844/head-left-003.mp4",
+    "full_duration_s": 44.2,
+    "trials": 6,
+    "action_shapes": [
+      [
+        10,
+        65
+      ]
+    ],
+    "inference_calls": 263,
+    "latency_ms_quantiles": [
+      174.5934,
+      181.437,
+      190.8946
+    ],
+    "planner_log_examples": [
+      ",424 INFO origami_comp_action_chunk_runtime.server: infer request ok request_id=06d3cc8ecc3f4065b3e99648ea33b6ac count=1 actions_shape=(10, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=185.74 pipeline_ms=185.67",
+      ",874 INFO origami_comp_action_chunk_runtime.server: infer request ok request_id=f638e200a22e4ab3819ad3b6eaa5b85c count=2 actions_shape=(10, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=178.39 pipeline_ms=178.28",
+      ",104 INFO origami_comp_action_chunk_runtime.server: infer request ok request_id=c9a17158ec044ff5b9d1207b7e62d8b4 count=3 actions_shape=(10, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=170.54 pipeline_ms=170.42",
+      ",337 INFO origami_comp_action_chunk_runtime.server: infer request ok request_id=0b7fdf09bc06437c919ec06d81e9d1c0 count=4 actions_shape=(10, 65) raw_present=True raw_available=True planner_available=True ooi_present=True selected_checkpoint=align first triangle fold infer_ms=173.07 pipeline_ms=172.96"
+    ]
+  },
+  {
+    "date": "sep28",
+    "archive": "slot-264-file-331-Dum-E-live-results-20260928.zip",
+    "source_video": "Dum-E/Dum-E-c806bc819de3/live_002_20260928-061103-245/head-left-002.mp4",
+    "full_duration_s": 49.4,
+    "trials": 3,
+    "action_shapes": [
+      [
+        25,
+        65
+      ]
+    ],
+    "inference_calls": 134,
+    "latency_ms_quantiles": [
+      162.587,
+      167.0205,
+      188.4466
+    ],
+    "planner_log_examples": [
+      "2026-09-27 22:10:06,776 INFO origami_comp_action_chunk_runtime.server: infer request ok request_id=3e60fa99e7274f3b91a004331bf0126e count=1 actions_shape=(25, 65) raw_present=True raw_available=True planner_available=False ooi_present=False selected_checkpoint=None infer_ms=172.97 pipeline_ms=172.89",
+      "2026-09-27 22:10:07,838 INFO origami_comp_action_chunk_runtime.server: infer request ok request_id=8fcd4dda05fa4f2b9ea9d942409c8d97 count=2 actions_shape=(25, 65) raw_present=True raw_available=True planner_available=False ooi_present=False selected_checkpoint=None infer_ms=160.61 pipeline_ms=160.58",
+      "2026-09-27 22:10:08,895 INFO origami_comp_action_chunk_runtime.server: infer request ok request_id=eadfd1d8b5e54a449eb89dbd4ebdc2c4 count=3 actions_shape=(25, 65) raw_present=True raw_available=True planner_available=False ooi_present=False selected_checkpoint=None infer_ms=152.52 pipeline_ms=152.47",
+      "2026-09-27 22:10:09,950 INFO origami_comp_action_chunk_runtime.server: infer request ok request_id=c8c7330cb2fc4fbaac9fe1f04daacf1f count=4 actions_shape=(25, 65) raw_present=True raw_available=True planner_available=False ooi_present=False selected_checkpoint=None infer_ms=155.29 pipeline_ms=155.24"
+    ]
+  }
+]
