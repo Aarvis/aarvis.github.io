@@ -1586,3 +1586,9 @@ html[data-theme="dark"] .checkpoint-example {
 :is(#iteration-aug26,#iteration-spline) .aug26-config .section-note { margin-top:18px; }
 #iteration-aug26 .aug26-recording { width:min(100%,400px); margin:26px auto; }
 @media(max-width:560px) { :is(#iteration-aug26,#iteration-spline) .aug26-config-grid { grid-template-columns:minmax(0,1fr); } }
+
+/* Iteration 2 robot trials sit beside one another in the narrative column. */
+#iteration-spline .spline-trials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:28px 0; align-items:start; }
+#iteration-spline .spline-trials .iteration-recording { width:100%; max-width:100%; margin:0; justify-self:stretch; }
+#iteration-spline .spline-trials figcaption { margin-top:8px; text-align:center; }
+@media(max-width:560px) { #iteration-spline .spline-trials { grid-template-columns:minmax(0,1fr); } }
