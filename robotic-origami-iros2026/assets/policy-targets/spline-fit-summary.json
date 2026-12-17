@@ -1,0 +1,12 @@
+{
+  "source": "metadata/global_action_spline_run/global_action_spline_run_summary.yaml",
+  "episodes": 610,
+  "epsilon_radians": 0.0085,
+  "epsilon_degrees": 0.4870141258611998,
+  "all_fits_met_threshold": true,
+  "ratio_definition": "Recorded frame count divided by fitted control-point count; excludes knot and metadata overhead",
+  "aggregate_ratio": 2.339751059811899,
+  "median_ratio": 2.3471426530579853,
+  "ratio_25th_percentile": 2.1762761884741106,
+  "ratio_75th_percentile": 2.503917582533935
+}
