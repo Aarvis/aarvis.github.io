@@ -40,7 +40,7 @@ async function setupPlannerValidation(viewer) {
       output.margin.textContent = margin.toFixed(3);
       output.agreement.textContent = gt === pred ? 'Checkpoint and phase agree at this frame.' : 'Checkpoint or phase differs at this frame.';
       scrub.value = frame;
-      scrub.setAttribute('aria-valuetext', `Frame ${frame}, ${seconds(frame/fps)}. DTW labels: ${labels[gt]}. Prediction: ${labels[pred]}.`);
+      scrub.setAttribute('aria-valuetext', `Frame ${frame}, ${seconds(frame/fps)}. Ground truth: ${labels[gt]}. Prediction: ${labels[pred]}.`);
       clock.textContent = `${seconds(frame/fps)} / ${seconds(frames/fps)}`;
       tracks.forEach(track => { track.querySelector('.validation-playhead').style.left = `${100 * frame / (frames-1)}%`; });
       viewer.dataset.frame = frame;
