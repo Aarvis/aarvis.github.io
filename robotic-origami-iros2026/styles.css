@@ -1576,3 +1576,13 @@ html[data-theme="dark"] .checkpoint-example {
 .iteration-run-history summary { cursor:pointer; font-weight:650; }
 #training code { overflow-wrap:anywhere; }
 @media(max-width:900px) { .policy-iteration,.iteration-execution { grid-template-columns:minmax(0,1fr); gap:24px; } .iteration-recording { justify-self:center; } }
+
+/* August 26: compact training cards beside the implementation narrative. */
+#iteration-aug26 .aug26-config h4 { margin:0 0 16px; font-size:1.1rem; }
+#iteration-aug26 .aug26-config-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0; }
+#iteration-aug26 .aug26-config-card { padding:13px 15px; border:1px solid var(--accent); border-radius:6px; background:color-mix(in srgb,var(--accent) 4%,var(--bg)); min-width:0; }
+#iteration-aug26 .aug26-config-card dt { font-weight:700; font-size:.83rem; line-height:1.4; margin:0 0 7px; }
+#iteration-aug26 .aug26-config-card dd { font-size:.86rem; line-height:1.6; margin:0; overflow-wrap:anywhere; }
+#iteration-aug26 .aug26-config .section-note { margin-top:18px; }
+#iteration-aug26 .aug26-recording { width:min(100%,400px); margin:26px auto; }
+@media(max-width:560px) { #iteration-aug26 .aug26-config-grid { grid-template-columns:minmax(0,1fr); } }
