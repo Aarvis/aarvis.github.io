@@ -1,0 +1,13 @@
+{
+  "horizon_source": "E:\\Robot-Origami-Challenge\\Competition_Paper_Reprocessed_Dataset\\metadata\\diagnostic\\action_horizon_target_magnitude",
+  "episodes": 610,
+  "replay_source": "E:\\Robot-Origami-Challenge\\RO-Inference-Comp-Action-Chunk\\used_episode_dataset_replay\\action_chunk_model\\deform_plus_raw\\per_sample_metrics.jsonl",
+  "replay_episode": "season_POC22061_2026_07_17_10_23_21_train__episode_000020",
+  "replay_windows": 450,
+  "matched_plot_windows": 448,
+  "notes": [
+    "Offsets compare a[t+h] with a[t]; a ten-command stride-one window ends at t+9.",
+    "Adjacent-command statistics pool repeated deltas within overlapping chunks.",
+    "No stationary-noise baseline or matched horizon ablation is claimed."
+  ]
+}

@@ -1592,3 +1592,6 @@ html[data-theme="dark"] .checkpoint-example {
 #iteration-spline .spline-trials .iteration-recording { width:100%; max-width:100%; margin:0; justify-self:stretch; }
 #iteration-spline .spline-trials figcaption { margin-top:8px; text-align:center; }
 @media(max-width:560px) { #iteration-spline .spline-trials { grid-template-columns:minmax(0,1fr); } }
+
+#iteration-spline .iteration-copy > .iteration-recording { width:min(100%,400px); margin:26px auto; }
+#iteration-chunks #replay { scroll-margin-top:100px; }
