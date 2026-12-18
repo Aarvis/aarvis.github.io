@@ -1816,3 +1816,10 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 @media(max-width: 900px) { .summary-topics { grid-template-columns: 1fr; gap: 24px; } }
 @media(max-width: 600px) { .section-toggle-row { gap: 12px; } .collapsible-section.is-collapsed { padding: 16px; } }
 @media(prefers-reduced-motion: reduce) { .section-toggle svg { transition: none; } }
+
+/* Compact author, location, date, and result block matching the LeHome header. */
+.hero-byline { margin-top: 18px; }
+#top .hero-byline .author { margin: 0 0 4px; font-size: 1.125rem; font-weight: 750; line-height: 1.4; }
+#top .hero-byline :is(.location-date, .publication-date) { margin: 3px 0 0; font-size: .875rem; font-weight: 650; line-height: 1.4; color: var(--muted); }
+.hero-competition { margin: 24px 0 20px; }
+#top .hero-competition :is(.challenge-link, .placement) { margin: 0; font-size: 1rem; font-weight: 750; line-height: 1.55; }

@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=74">
+  <link rel="stylesheet" href="./styles.css?v=75">
   <script src="./script.js?v=14" defer></script>
   <script src="./planner-results.js?v=4" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -52,10 +52,15 @@
       <div>
         <h1 id="title">Towards Folding a Paper Airplane with Dexterous Robotic Hands</h1>
         <p class="quote">How I trained DUM-E’s vision–tactile policy for the IROS 2026 Robotic Origami Challenge.</p>
-        <p class="author"><a href="/">Aakash Arul Mozhi Nambi</a> · Team DUM-E</p>
-        <p class="section-note location-date">Chennai, India · <time datetime="2026-12-18">18th December 2026</time></p>
-        <p class="challenge-link"><a href="https://robotic-origami-challenge.github.io/">Robotic Origami Challenge · <strong>IROS 2026</strong></a></p>
-        <p class="placement"><a href="https://x.com/BitRobotNetwork/status/2109723728825417840">1st place · 50/100 in the finals</a></p>
+        <div class="hero-byline">
+          <p class="author"><a href="/">Aakash Arul Mozhi Nambi</a></p>
+          <p class="location-date">Chennai, India</p>
+          <p class="publication-date"><time datetime="2026-12-18">18th December 2026</time></p>
+        </div>
+        <div class="hero-competition">
+          <p class="challenge-link"><a href="https://robotic-origami-challenge.github.io/"><span aria-hidden="true">🏠</span> Robotic Origami Challenge IROS 2026</a></p>
+          <p class="placement"><a href="https://x.com/BitRobotNetwork/status/2109723728825417840"><span aria-hidden="true">🥇</span> 1st in Real-World Evaluation (Finals)</a></p>
+        </div>
         <p class="lede">I present my implementation for the IROS 2026 Robotic Origami Challenge, where I trained a bimanual paper-airplane folding policy using the organizers’ teleoperation demonstrations and Sharpa robotic hands. Competing independently as DUM-E, I placed first among 14 finalist teams with 50/100, reaching three of the five scored folding stages.</p><p class="lede">The implementation spans a custom checkpoint-labeling tool, object-of-interest cropping, DTW-based annotation transfer, a checkpoint and progress planner, and a separately trained fingertip tactile-image encoder. I integrated these components with π₀.₅ and tested both B-spline motion targets and direct action chunks. The final policy generated 25-command action chunks from camera observations, robot state, and tactile embeddings, with speed-conditioned training and no checkpoint-planner input.</p><p class="lede">During development, all participants shared a single robot, so opportunities for hardware trials were limited. Training on roughly 30 hours of demonstration data was also expensive, leaving me little room for repeated iterations or controlled ablations. I present this write-up as a research and implementation journey: what I built, what I observed, and how those observations shaped my next decisions. While I report measured results where available, my explanations for why particular components helped or failed reflect my intuition and interpretation of the trials, rather than experimentally established causal conclusions.</p>
       </div>
       <figure class="hero-media">
