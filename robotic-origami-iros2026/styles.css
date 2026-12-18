@@ -1828,3 +1828,6 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 @media(max-width: 560px) {
   #top .hero-byline .author, #top .hero-competition :is(.challenge-link, .placement) { font-size: .98rem; line-height: 1.5; }
 }
+
+/* Preserve the supplied airplane silhouette and tint it with the theme accent. */
+.challenge-airplane { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.16em; background-color: var(--accent); -webkit-mask: url('./assets/paper-airplane.png') center / contain no-repeat; mask: url('./assets/paper-airplane.png') center / contain no-repeat; }
