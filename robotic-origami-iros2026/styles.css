@@ -1748,3 +1748,25 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 #iteration-spline .trial3-diagnosis .iteration-recording { width: min(100%, 480px); margin: 24px auto; }
 #iteration-spline #h10-motion-error-comparison img { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) { #iteration-spline { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pair each graph with its explanation; let unpaired prose span the article. */
+#iteration-spline { display: block; }
+#iteration-spline .iteration-aligned-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 44px;
+  align-items: start;
+  margin: 0 0 36px;
+}
+#iteration-spline .iteration-full-width { width: 100%; margin: 0 0 36px; }
+#iteration-spline .trial3-diagnosis { margin: 0; }
+#iteration-spline .iteration-aligned-row > .iteration-copy > :is(h3, h4):first-child,
+#iteration-spline .iteration-aligned-row > .iteration-media > h4:first-child { margin-top: 0; }
+#iteration-spline .iteration-aligned-row .trial2-diagnosis { margin-bottom: 0; }
+#iteration-spline .trial3-observation-row .iteration-recording { width: min(100%, 480px); margin: 0 auto; }
+#iteration-spline .trial4-comparison-row { margin-bottom: 0; }
+@media (max-width: 900px) {
+  #iteration-spline .iteration-aligned-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+#h10-motion-error-comparison figcaption a { display: inline; }
