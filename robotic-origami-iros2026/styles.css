@@ -1694,3 +1694,11 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
   border-radius: 12px;
   background: #fff;
 }
+
+/* Present the async trial before the synchronous comparison. */
+.trial2-diagnosis { margin: 28px 0; }
+#iteration-spline .trial2-recording { width: min(100%, 480px); margin: 24px auto; }
+.trial2-timing-details { min-width: 0; }
+.trial2-timing-details > h4 { margin: 0 0 18px; }
+.trial2-timing-details > p { margin: 16px 0; }
+.trial2-timing-details > .planner-equation { margin: 18px 0; }
