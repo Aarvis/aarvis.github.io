@@ -42,7 +42,11 @@ async function setupPlannerValidation(viewer) {
       scrub.value = frame;
       scrub.setAttribute('aria-valuetext', `Frame ${frame}, ${seconds(frame/fps)}. Ground truth: ${labels[gt]}. Prediction: ${labels[pred]}.`);
       clock.textContent = `${seconds(frame/fps)} / ${seconds(frames/fps)}`;
-      tracks.forEach(track => { track.querySelector('.validation-playhead').style.left = `${100 * frame / (frames-1)}%`; });
+      tracks.forEach(track => {
+        track.querySelector('.validation-playhead').style.left = `${100 * frame / (frames-1)}%`;
+        track.setAttribute('aria-valuenow', String(frame));
+        track.setAttribute('aria-valuetext', `Frame ${frame}, ${seconds(frame/fps)}. ${labels[track.dataset.track === 'groundTruthSegments' ? gt : pred]}.`);
+      });
       viewer.dataset.frame = frame;
     }
     function seek(frame) { video.currentTime = Math.max(0, Math.min(frames-1, frame))/fps; update(); }
@@ -66,7 +70,19 @@ async function setupPlannerValidation(viewer) {
       }
     }
     for (const track of tracks) {
+      track.tabIndex = 0;
+      track.setAttribute('role', 'slider');
+      track.setAttribute('aria-label', (track.dataset.track === 'groundTruthSegments' ? 'Ground truth' : 'Planner prediction') + ' timeline: seek validation video');
+      track.setAttribute('aria-valuemin', '0');
+      track.setAttribute('aria-valuemax', String(frames - 1));
       track.addEventListener('click', event => { const b=track.getBoundingClientRect(); seek(Math.floor((event.clientX-b.left)/b.width*frames)); });
+      track.addEventListener('keydown', event => {
+        const current = Math.floor(video.currentTime * fps);
+        const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: frames - 1 }[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        seek(target);
+      });
       track.addEventListener('pointermove', event => {
         const b=track.getBoundingClientRect(), frame=Math.max(0, Math.min(frames-1, Math.floor((event.clientX-b.left)/b.width*frames)));
         const state=rows[frame][track.dataset.track === 'groundTruthSegments' ? 0 : 1];

@@ -1671,3 +1671,18 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
   overflow-wrap: anywhere;
   line-height: 1.4;
 }
+
+/* Planner detail hierarchy and paired input equations. */
+#progress-title {
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  line-height: 1.25;
+}
+.planner-route-name { font-weight: 600; }
+.planner-input-equations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: stretch;
+}
+.planner-input-equations > .planner-equation { margin: 0; min-width: 0; }
+.validation-timeline:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
