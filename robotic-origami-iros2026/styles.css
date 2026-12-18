@@ -1839,3 +1839,9 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 .hero-action svg { flex: 0 0 20px; width: 20px; height: 20px; }
 .hero-action:disabled { opacity: .7; cursor: default; }
 .hero-action .challenge-airplane { flex: 0 0 20px; width: 20px; height: 20px; }
+
+/* Reading notes distinguish explored modules from the final policy. */
+.section-reading-note { margin: 22px 0; padding: 18px 20px; border-left: 3px solid var(--accent); border-radius: 6px; background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+#top .section-reading-note p { margin: 0; }
+#top .section-reading-note p + p { margin-top: 12px; }
+.collapsible-section > .section-reading-note { margin-bottom: 0; }

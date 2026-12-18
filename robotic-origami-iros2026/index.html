@@ -8,8 +8,8 @@
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/paper-airplane-red.svg?v=3">
-  <link rel="stylesheet" href="./styles.css?v=78">
-  <script src="./script.js?v=14" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=79">
+  <script src="./script.js?v=15" defer></script>
   <script src="./planner-results.js?v=4" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
@@ -334,7 +334,7 @@
 
     </section>
 
-    <section class="section" id="planner" data-reading-content="journey" aria-labelledby="planner-title" data-collapsible="true">
+    <section class="section" id="planner" data-reading-content="journey" aria-labelledby="planner-title" data-collapsible="true" data-default-collapsed="true">
       <div class="section-heading planner-heading">
         <h2 id="planner-title">Fold Checkpoints &amp; Progress Planner</h2>
         <div>
@@ -343,6 +343,11 @@
           <p>I labeled these checkpoints across demonstrations and trained a separate planner to estimate where the robot was from its observations. The planner produced a distribution over checkpoints and phases, along with estimates of local progress. I passed this information to the action policy as prefix tokens so it could use the estimated stage when choosing its next movements.</p>
         </div>
       </div>
+
+      <aside class="section-reading-note" id="planner-reading-note" data-section-note aria-label="About this part of the research journey">
+        <p><strong>Part of the research journey, not the finals policy.</strong> I built this module to identify fold checkpoints and track progress. It performed well on held-out demonstrations, exceeding 90% checkpoint–phase agreement overall and reaching 97.1% on the episode shown below. Yet planner conditioning became a problem during physical trials, and I removed it from the final policy.</p>
+        <p>I encourage you to explore the implementation before reading the later diagnosis: can you spot the gap between validation and deployment, and what in this Checkpoints &amp; Progress Planner module might have caused issues on the robot? <a href="#planner">Read the implementation</a>.</p>
+      </aside>
 
       <section id="ooi-crop" aria-labelledby="ooi-title">
         <div class="feature-row">
@@ -1119,6 +1124,11 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 <section class="section policy-targets" id="actions" data-reading-content="journey" aria-labelledby="targets-title" data-collapsible="true">
 <div class="section-heading"><h2 id="targets-title">Policy Targets: B-Splines and Direct Action Chunks</h2></div>
 <p>The exploration started with a practical question: could the policy describe a longer stretch of motion with fewer predicted values, then turn that description into commands at the robot’s execution rate? The aim was faster completion of this repeated folding task. B-splines offered a continuous, compact motion representation to investigate; direct action chunks provided a conventional baseline and a fallback without curve reconstruction. Both ultimately predict joint commands relative to the state at the current observation.</p>
+<aside class="section-reading-note" id="policy-target-reading-note" aria-label="About the action-target exploration">
+<p><strong>An exploration beyond action chunks.</strong> The final policy used direct action chunks. B-splines were part of earlier iterations, where I explored a compact, continuous action representation; difficulties with how those curves interacted with the hardware inference and execution loop contributed to my decision to use chunks for the finals.</p>
+<p>If you are interested in how I represented actions as splines, give the walkthrough below a read. It covers spline fitting, local targets, command sampling, and direct action chunks with different horizons and strides. It also explains how a separate spline of measured robot states supplied the backward lookup indices used to build training histories for the checkpoint planner.</p>
+</aside>
+
 
 
 <p>This walkthrough explains how I fitted the B-splines, turned local curve segments into policy targets, sampled commands from the predicted curves, and constructed direct action chunks and checkpoint-planner histories.</p>

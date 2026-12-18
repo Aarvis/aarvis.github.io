@@ -329,7 +329,7 @@ for (const checkpointExample of document.querySelectorAll(".checkpoint-example")
 }
 
 
-// Each major section is open initially; its title remains visible when collapsed.
+// Sections honor their initial reading state; titles and overview notes remain visible.
 const collapsibleSections = [...document.querySelectorAll('section[data-collapsible]')];
 function setSectionExpanded(section, expanded) {
   const body = section.querySelector(':scope > .section-body');
@@ -362,9 +362,12 @@ for (const section of collapsibleSections) {
   body.id = section.id + '-content';
   while (section.firstChild) body.append(section.firstChild);
   if (!heading.children.length && !heading.textContent.trim()) heading.remove();
-  section.append(row, body);
+  const readingNote = body.querySelector(':scope > [data-section-note]');
+  section.append(row);
+  if (readingNote) section.append(readingNote);
+  section.append(body);
   section.classList.add('collapsible-section');
-  setSectionExpanded(section, true);
+  setSectionExpanded(section, section.dataset.defaultCollapsed !== 'true');
   button.addEventListener('click', () => setSectionExpanded(section, body.hidden));
 }
 document.querySelector('[data-section-action="expand"]')?.addEventListener('click', () => {
