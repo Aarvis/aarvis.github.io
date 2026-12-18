@@ -340,6 +340,7 @@ function setSectionExpanded(section, expanded) {
   button.setAttribute('aria-expanded', String(expanded));
   button.setAttribute('aria-label', (expanded ? 'Collapse ' : 'Expand ') + button.dataset.sectionTitle);
   button.title = button.getAttribute('aria-label');
+  button.querySelector('.section-toggle-label').textContent = expanded ? 'Click to collapse' : 'Click to expand';
   if (!expanded) body.querySelectorAll('video').forEach(video => video.pause());
   updateRail();
 }
@@ -355,7 +356,7 @@ for (const section of collapsibleSections) {
   button.className = 'section-toggle';
   button.dataset.sectionTitle = title.textContent;
   button.setAttribute('aria-controls', section.id + '-content');
-  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  button.innerHTML = '<span class="section-toggle-label"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   row.append(button);
   const body = document.createElement('div');
   body.className = 'section-body';
@@ -379,7 +380,9 @@ document.querySelector('[data-section-action="collapse"]')?.addEventListener('cl
 function revealLinkedSections(target) {
   if (!target) return;
   let changed = false;
-  for (let node = target; node; node = node.parentElement) {
+  // Section links land on their reading note; deeper links reveal hidden ancestors.
+  const first = target.matches('section.collapsible-section') ? target.parentElement : target;
+  for (let node = first; node; node = node.parentElement) {
     if (node.matches('section.collapsible-section') && node.classList.contains('is-collapsed')) {
       setSectionExpanded(node, true);
       changed = true;
@@ -399,5 +402,7 @@ document.addEventListener('click', event => {
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   let id;
   try { id = decodeURIComponent(link.hash.slice(1)); } catch { return; }
-  revealLinkedSections(document.getElementById(id));
+  const target = document.getElementById(id);
+  if (link.hasAttribute('data-expand-section') && target?.matches('section.collapsible-section')) setSectionExpanded(target, true);
+  revealLinkedSections(target);
 });
