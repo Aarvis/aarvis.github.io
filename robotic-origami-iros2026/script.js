@@ -327,3 +327,21 @@ for (const checkpointExample of document.querySelectorAll(".checkpoint-example")
   checkpointCurrent.hidden = false;
   refreshCheckpointTimeline();
 }
+
+// Preserve normal section links when their destination is inside optional detail.
+function revealLinkedArticleDetails() {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  let opened = false;
+  for (let node = target.parentElement; node; node = node.parentElement) {
+    if (node.matches('details.article-details') && !node.open) {
+      node.open = true;
+      opened = true;
+    }
+  }
+  if (opened) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+}
+revealLinkedArticleDetails();
+addEventListener('hashchange', revealLinkedArticleDetails);

@@ -1770,3 +1770,26 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 }
 
 #h10-motion-error-comparison figcaption a { display: inline; }
+
+/* Optional technical detail, with the overview and validation example left visible. */
+.article-details { margin: 28px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.article-details > summary { position: relative; padding: 20px 24px 20px 44px; cursor: pointer; font-weight: 700; line-height: 1.45; }
+.article-details > summary::marker { color: var(--accent); }
+.article-details > summary:hover { color: var(--accent); }
+.details-hint { display: block; margin-top: 6px; color: var(--muted); font-size: .9rem; font-weight: 400; }
+.article-details .when-open, .article-details[open] .when-closed { display: none; }
+.article-details[open] > summary .when-open { display: inline; }
+.article-details[open] > summary { border-bottom: 1px solid var(--line); }
+.article-details-content { min-width: 0; padding: 24px; }
+.article-details-content > :first-child { margin-top: 0; }
+.article-details-content > :last-child { margin-bottom: 0; }
+.article-details :is(section, h3, h4)[id] { scroll-margin-top: var(--nav-offset); }
+.planner-architecture-column { min-width: 0; }
+.planner-heads-up { padding: 18px 20px; margin-bottom: 22px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.planner-heads-up h4 { margin: 0 0 10px; color: var(--accent); font-size: 1rem; line-height: 1.4; }
+.planner-writeup .planner-heads-up p { margin: 0; }
+.planner-validation-section { margin-top: 36px; }
+.planner-validation-section > h4 { margin: 0 0 14px; font-size: clamp(1.12rem, 1.45vw, 1.3rem); }
+.contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.contact-links a { overflow-wrap: anywhere; }
+@media(max-width: 600px) { .article-details > summary { padding: 16px 18px 16px 30px; } .article-details-content { padding: 16px; } }
