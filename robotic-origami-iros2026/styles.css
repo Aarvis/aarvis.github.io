@@ -1812,6 +1812,7 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 .summary-topics article { min-width: 0; }
 .summary-topics h3 { margin: 0 0 12px; font-size: 1.08rem; line-height: 1.4; }
 .summary-topics p { margin: 0; }
+.summary-topics p + p { margin-top: 1em; }
 .lessons-grid > .prose:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media(max-width: 900px) { .summary-topics { grid-template-columns: 1fr; gap: 24px; } }
 @media(max-width: 600px) { .section-toggle-row { gap: 12px; } .collapsible-section.is-collapsed { padding: 16px; } }
