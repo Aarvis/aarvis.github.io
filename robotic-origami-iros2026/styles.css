@@ -1651,3 +1651,10 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 #summary h2 { margin-top:0; margin-bottom:0; }
 #summary .origami-tldr p { margin:0 0 14px; line-height:1.65; }
 #summary .origami-tldr p:last-child { margin-bottom:0; }
+
+/* One reading size for article paragraphs across sections and breakpoints. */
+#top { --article-font-size: 1rem; }
+#top p:not(.draft-note, .quote, .author, .placement, .iteration-kicker, figcaption p, table p, dialog p) {
+  font-size: var(--article-font-size);
+  line-height: 1.65;
+}
