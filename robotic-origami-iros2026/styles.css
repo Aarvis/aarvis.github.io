@@ -1705,10 +1705,6 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 
 /* Trial 3 follows the async trial, with its supporting details on the right. */
 .trial3-diagnosis { margin: 32px 0; }
-.trial3-planner-details { min-width: 0; }
-.trial3-planner-details > h4 { margin: 24px 0 16px; }
-.trial3-planner-details > h4:first-child { margin-top: 0; }
-.trial3-planner-details > p { margin: 16px 0; }
 
 /* Align each Iteration 2 trial with its own supporting details. */
 #iteration-spline { display: block; }
@@ -1722,7 +1718,6 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 #iteration-spline .iteration-stage:last-child { margin-bottom: 0; }
 #iteration-spline :is(.trial2-diagnosis, .trial3-diagnosis) { margin: 0; }
 #iteration-spline .iteration-stage > .iteration-copy > :is(section, h4):first-child { margin-top: 0; }
-#iteration-spline .iteration-stage .trial3-planner-details > .planner-equation { margin-block: 18px; }
 @media (max-width: 900px) {
   #iteration-spline .iteration-stage { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
@@ -1741,3 +1736,7 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 #planner-conditioning-loss figcaption { margin-top: 12px; }
 
 #iteration-spline .trial3-reflection-stage :is(.trial3-followup, .iteration-media) > h4:first-child { margin-top: 0; }
+
+/* Full-width Trial 3 narrative after removing the supporting sidebar. */
+#iteration-spline .trial3-narrative-stage { grid-template-columns: minmax(0, 1fr); }
+#iteration-spline .trial3-narrative-stage .iteration-recording { width: min(100%, 480px); margin: 24px auto; }
