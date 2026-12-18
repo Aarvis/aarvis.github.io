@@ -1728,3 +1728,16 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 }
 
 #iteration-spline :is(.trial2-diagnosis, .trial3-diagnosis) > h4:first-child { margin-top: 0; }
+
+/* Short, readable on-page labels above the unchanged source loss curves. */
+#planner-conditioning-loss { margin: 0; }
+.planner-loss-legend { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 12px 16px; background: #fff; color: #222; font-size: .9rem; }
+.planner-loss-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.planner-loss-legend i { display: inline-block; width: 22px; height: 3px; }
+.planner-loss-without { background: #8555ff; }
+.planner-loss-with { background: #20c4e8; }
+#planner-conditioning-loss .planner-loss-plot-window { display: block; overflow: hidden; background: #fff; }
+#planner-conditioning-loss .planner-loss-plot-window img { display: block; width: 100%; height: auto; margin-top: -7%; }
+#planner-conditioning-loss figcaption { margin-top: 12px; }
+
+#iteration-spline .trial3-reflection-stage :is(.trial3-followup, .iteration-media) > h4:first-child { margin-top: 0; }
