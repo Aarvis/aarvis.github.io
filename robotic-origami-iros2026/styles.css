@@ -1831,3 +1831,11 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 
 /* Preserve the supplied airplane silhouette and tint it with the theme accent. */
 .challenge-airplane { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.16em; background-color: var(--accent); -webkit-mask: url('./assets/paper-airplane.png') center / contain no-repeat; mask: url('./assets/paper-airplane.png') center / contain no-repeat; }
+
+/* LeHome-style quick links directly below the introduction. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.hero-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; max-width: 100%; padding: 9px 14px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius: 8px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--text); font: inherit; font-size: .95rem; font-weight: 750; line-height: 1.35; text-align: center; text-decoration: none; }
+.hero-action[href]:hover { background: color-mix(in srgb, var(--accent) 15%, var(--surface)); border-color: var(--accent); }
+.hero-action svg { flex: 0 0 20px; width: 20px; height: 20px; }
+.hero-action:disabled { opacity: .7; cursor: default; }
+.hero-action .challenge-airplane { flex: 0 0 20px; width: 20px; height: 20px; }
