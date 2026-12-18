@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=60">
+  <link rel="stylesheet" href="./styles.css?v=61">
   <script src="./script.js?v=12" defer></script>
   <script src="./planner-results.js?v=3" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -87,11 +87,7 @@
       <p class="section-note"><a href="#competition-result">See the scored finals result</a>. The exact checkpoint step and container digest for the scored run are still unverified. <a href="#iteration-finals">Read the final training configuration and motivation</a>.</p>
     </section>
 
-    <section class="section" id="summary" data-reading-content="journey" tabindex="-1" aria-labelledby="summary-title">
-      <div class="section-heading">
-        <h2 id="summary-title">TL;DR</h2>
-      </div>
-    </section>
+    <section class="section" id="summary" data-reading-content="journey" tabindex="-1" aria-labelledby="summary-title"><div class="section-heading"><h2 id="summary-title">TL;DR</h2></div><div class="origami-tldr"><p>With limited access to a shared robot, I explored how to ground a paper-folding policy in task progress and fingertip contact. I built FrameLine for checkpoint annotation, transferred labels from 76 references to 534 episodes with coarse-to-fine DTW, trained a progress planner, and compared spline targets with direct action chunks. I added a tactile-image encoder because six force/torque values per fingertip seemed too limited to describe contact.</p><p>The tests exposed gaps between accurate modules and reliable folds. I suspected the planner was following robot pose more than paper state; spline execution also raised timing and command-consumption concerns. Ten-command windows contained small motion changes, while replay showed that stationary episode tails could achieve very low flow loss. These findings motivated richer tactile features, longer temporal coverage, and less reliance on the planner.</p><p>For the finals, I chose a simpler observation-to-action policy with tactile embeddings and no planner input. Phase 3 kept 25 output commands while training with different temporal strides and explicit speed prompts. DUM-E placed first with 50/100, without completing the airplane. This result supports further testing of the simplified design; it does not isolate which change helped.</p><p>With more hardware access, I would establish the simple baseline first, then test an image-grounded planner, tactile ablations, tail trimming, and matched horizon/stride variants. I would verify contact, recovery, and execution timing before claiming faster or more reliable folding.</p></div></section>
 
     <section class="section" id="approach" data-reading-content="journey" aria-labelledby="approach-title">
       <div class="section-heading">

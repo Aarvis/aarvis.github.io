@@ -1644,3 +1644,10 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 #resources .reference-note { display:block; margin-top:7px; color:var(--muted); font-size:.91rem; line-height:1.65; }
 #resources > h3 { margin-top:30px; }
 @media(max-width:800px) { #resources .references-list { grid-template-columns:minmax(0,1fr); gap:22px; } }
+
+/* A compact, full-width overview of the research journey. */
+#summary { padding-block:32px; }
+#summary .section-heading { margin-bottom:18px; }
+#summary h2 { margin-top:0; margin-bottom:0; }
+#summary .origami-tldr p { margin:0 0 14px; line-height:1.65; }
+#summary .origami-tldr p:last-child { margin-bottom:0; }
