@@ -346,7 +346,7 @@
 
       <aside class="section-reading-note" id="planner-reading-note" data-section-note aria-label="About this part of the research journey">
         <p><strong>Part of the research journey, not the finals policy.</strong> I built this module to identify fold checkpoints and track progress. It performed well on held-out demonstrations, achieving approximately <strong>95% checkpoint–phase agreement overall in validation</strong> and reaching 97.1% on the episode shown below. Yet planner conditioning became a problem during physical trials, and I removed it from the final policy.</p>
-        <p>I encourage you to explore the implementation before reading the later diagnosis: can you spot the gap between validation and deployment, and what in this Checkpoints &amp; Progress Planner module might have caused issues on the robot? <a href="#planner" data-expand-section>Read the implementation</a>.</p>
+        <p>The implementation and rollout results led me to an explanation for this gap, which I discuss later in the training iterations. Before reading that diagnosis, try working it out yourself: <strong>what in this architecture could produce strong validation results yet cause problems during deployment?</strong> The walkthrough below contains the clues. <a href="#planner" data-expand-section>Read the implementation</a>.</p>
       </aside>
 
       <section id="ooi-crop" aria-labelledby="ooi-title">
