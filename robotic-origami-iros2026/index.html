@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Towards Folding a Paper Airplane with Dexterous Robotic Hands</title>
   <link rel="canonical" href="https://aarvis.github.io/robotic-origami-iros2026/">
-  <link rel="stylesheet" href="./styles.css?v=62">
+  <link rel="stylesheet" href="./styles.css?v=63">
   <script src="./script.js?v=12" defer></script>
   <script src="./planner-results.js?v=3" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -22,7 +22,6 @@
       <a href="#data" data-reading-content="journey">Data</a>
       <a href="#planner" data-reading-content="journey">Planner</a>
       <a href="#training" data-reading-content="journey">Training</a>
-      <a href="#results" data-reading-content="journey">Robot Tests</a>
       <a href="#competition-result" data-reading-content="finals journey">Finals Result</a>
     </nav>
     <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden>
@@ -32,17 +31,18 @@
 
   <nav class="side-rail" aria-label="Detailed section navigation">
     <a href="#finals-policy" data-reading-content="finals">Finals Policy</a>
-    <a href="#summary" data-reading-content="journey">Quick Summary</a>
+    <a href="#summary" data-reading-content="journey">TL;DR</a>
     <a href="#approach" data-reading-content="journey">Approach</a>
-    <a href="#data" data-reading-content="journey">Annotations &amp; Data</a>
+    <a href="#data" data-reading-content="journey">Demonstrations &amp; Data</a>
     <a href="#planner" data-reading-content="journey">Fold Checkpoints &amp; Progress Planner</a>
-    <a href="#training" data-reading-content="journey">Policy Training</a>
-    <a href="#replay" data-reading-content="journey">Replay Diagnostics</a>
-    <a href="#results" data-reading-content="journey">Robot Tests</a>
-    <a href="#competition-result" data-reading-content="finals journey">Finals Result</a>
-    <a href="#lessons" data-reading-content="journey">Lessons</a>
-    <a href="#next-research" data-reading-content="journey">Next Steps</a>
+    <a href="#tactile" data-reading-content="journey">Tactile Encoder Pipeline</a>
+    <a href="#actions" data-reading-content="journey">Policy Targets: B-Splines and Direct Action Chunks</a>
+    <a href="#training" data-reading-content="journey">Policy Training Iterations</a>
+    <a href="#competition-result" data-reading-content="finals journey">Competition result</a>
+    <a href="#lessons" data-reading-content="journey">What worked, what did not, and what I learned</a>
+    <a href="#next-research" data-reading-content="journey">What I would change with another hardware window</a>
     <a href="#limits" data-reading-content="journey">Open Questions</a>
+    <a href="#resources" data-reading-content="finals journey">References &amp; Acknowledgments</a>
   </nav>
 
   <main id="top" tabindex="-1">
@@ -118,9 +118,9 @@
           <h3>Policy Training Iterations</h3>
           <p>Test different policy architectures, prediction heads, and training targets, from planner-conditioned prefixes to cubic spline and direct action outputs.</p>
         </a>
-        <a class="panel approach-card" href="#results">
+        <a class="panel approach-card" href="#competition-result">
           <span class="approach-number" aria-hidden="true">6</span>
-          <h3>Robot Tests &amp; Finals Results</h3>
+          <h3>Finals Results</h3>
           <p>Review recorded robot tests and report how the final policy scored in the competition.</p>
         </a>
         <a class="panel approach-card" href="#next-research">
@@ -1262,44 +1262,6 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
         <figcaption>Sampled W&amp;B training histories. The action representations and normalization differ by run, so the numerical losses describe training within each configuration.</figcaption>
       </figure>
 </details>
-    </section>
-
-    <section class="section" id="results" data-reading-content="journey" aria-labelledby="results-title">
-      <div class="section-heading">
-        <h2 id="results-title">Robot Tests</h2>
-        <p>The robot-test bundles show how the deployed policies changed over the course of the challenge. The videos below are head-left excerpts from two of those tests.</p>
-      </div>
-      <div class="cards two-columns media-grid">
-        <figure class="report-figure">
-          <video controls muted playsinline preload="none" width="960" height="540" poster="./assets/august-live.webp" aria-label="August 26 live checkpoint-spline prototype attempt">
-            <source src="./assets/august-live.mp4" type="video/mp4">
-            <a href="./assets/august-live.mp4">Open the August 26 clip</a>.
-          </video>
-          <figcaption><strong>August 26 · Checkpoint-spline prototype.</strong> The robot reaches for and manipulates the first fold. Twenty-second excerpt from the organizer evaluation.</figcaption>
-        </figure>
-        <figure class="report-figure">
-          <video controls muted playsinline preload="none" width="960" height="540" poster="./assets/september-spline.webp" aria-label="September 18 live competition spline policy attempt">
-            <source src="./assets/september-spline.mp4" type="video/mp4">
-            <a href="./assets/september-spline.mp4">Open the September 18 clip</a>.
-          </video>
-          <figcaption><strong>September 18 · Competition spline policy.</strong> A later robot attempt from the evaluation bundle. Eighteen-second excerpt.</figcaption>
-        </figure>
-      </div>
-
-      <div class="table-wrap" id="deployment" role="region" aria-label="Robot deployment evidence" tabindex="0">
-        <table>
-          <caption>Configurations I could identify from deployment records</caption>
-          <thead><tr><th scope="col">Evaluation</th><th scope="col">Policy</th><th scope="col">Planner evidence</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">August 26</th><td>Checkpoint-spline prototype</td><td>Checkpoint-planner weights loaded in the organizer bundle</td></tr>
-            <tr><th scope="row">September 10 and 18</th><td>Competition spline coefficients</td><td>The runtime logged selected checkpoint names, including stage transitions</td></tr>
-            <tr><th scope="row">September 24</th><td>10-action direct chunk</td><td>The live logs recorded predicted checkpoints</td></tr>
-            <tr><th scope="row">September 28</th><td>25-action direct chunk</td><td>The live logs recorded planner unavailable</td></tr>
-            <tr><th scope="row">September 29</th><td>25-action Phase 2</td><td>The live logs recorded planner and OOI available</td></tr>
-            <tr><th scope="row">Phase 3 package</th><td>25-action speed-conditioned policy</td><td>Planner disabled in the deployment configuration</td></tr>
-          </tbody>
-        </table>
-      </div>
     </section>
 
     <section class="section" id="competition-result" data-reading-content="finals journey" aria-labelledby="competition-result-title">

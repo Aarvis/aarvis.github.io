@@ -1658,3 +1658,16 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
   font-size: var(--article-font-size);
   line-height: 1.65;
 }
+
+/* Expanded section navigation shows complete, matching section names. */
+.side-rail:hover, .side-rail:focus-within {
+  width: min(360px, calc(100vw - 20px));
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+}
+.side-rail:hover a, .side-rail:focus-within a {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
