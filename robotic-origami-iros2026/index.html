@@ -81,7 +81,7 @@
       </figure>
     </section>
 
-    <section class="section" id="finals-policy" data-reading-content="finals" tabindex="-1" aria-labelledby="finals-policy-title" data-collapsible="true" data-default-collapsed="true">
+    <section class="section" id="finals-policy" data-reading-content="finals" tabindex="-1" aria-labelledby="finals-policy-title" data-collapsible="true">
       <div class="section-heading">
         <h2 id="finals-policy-title">Finals Policy</h2>
         <p>In the finals, I used π<sub>0.5</sub> to predict joint-action chunks directly from robot observations. I supplied tactile features from a separately trained encoder.</p>
@@ -112,7 +112,7 @@
 </div></section>
 
     <div class="section-controls" role="group" aria-label="Article section controls"><button type="button" data-section-action="expand">Expand all sections</button><button type="button" data-section-action="collapse">Collapse all sections</button></div>
-<section class="section" id="approach" data-reading-content="journey" aria-labelledby="approach-title" data-collapsible="true" data-default-collapsed="true">
+<section class="section" id="approach" data-reading-content="journey" aria-labelledby="approach-title" data-collapsible="true">
       <div class="section-heading">
         <h2 id="approach-title">Approach</h2>
       </div>
@@ -155,7 +155,7 @@
       </div>
     </section>
 
-    <section class="section" id="data" data-reading-content="journey" aria-labelledby="data-title" data-collapsible="true" data-default-collapsed="true">
+    <section class="section" id="data" data-reading-content="journey" aria-labelledby="data-title" data-collapsible="true">
       <div class="section-heading dataset-heading">
         <h2 id="data-title">Demonstrations &amp; Data</h2>
         <p>The organizers provided bimanual paper-airplane folding demonstrations. The published LeRobot v3.0 release lists 682 episodes across 51 recording sessions at 30 Hz. The examples below show the two types of demonstrations: plain colored paper and paper with printed fold guides. <a href="https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge">Organizer dataset and schema</a></p>
@@ -1107,7 +1107,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 
     </section>
 
-<section class="section tactile-section" id="tactile" data-reading-content="journey" aria-labelledby="tactile-title" data-collapsible="true" data-default-collapsed="true">
+<section class="section tactile-section" id="tactile" data-reading-content="journey" aria-labelledby="tactile-title" data-collapsible="true">
 <div class="section-heading"><h2 id="tactile-title">Tactile Encoder Pipeline</h2></div>
 <div class="tactile-intro">
 <div class="tactile-intro-copy"><p>Ten fingertips provide rich contact images, but the action model needs a manageable representation of what those images contain. The goal of this pipeline is to preserve useful contact information while reducing it to a fixed set of tokens, with a usable deformation-only route when raw tactile images are absent.</p>
@@ -1179,7 +1179,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 
 </section>
 
-    <section class="section" id="training" data-reading-content="journey" aria-labelledby="training-title" data-collapsible="true" data-default-collapsed="true">
+    <section class="section" id="training" data-reading-content="journey" aria-labelledby="training-title" data-collapsible="true">
 <div class="section-heading"><h2 id="training-title">Policy Training Iterations</h2></div>
 <p>These experiments did not form a clean sequence of train, test, and improve. One robot was shared across the participants, so access came in short evaluation windows rather than continuous development time. I often had to prepare another recipe before the previous failure was fully understood.</p>
 <p>The early iterations tested whether checkpoint localization, compact motion targets, and tactile conditioning could work together. The videos are supplied head-left recordings from identified evaluation bundles, played at 1×. I removed the first seven seconds from the Trial 2 spline recording; the other trial recordings retain their existing duration. They are qualitative evidence, not a controlled physical benchmark. The final iteration describes the simplified policy I took to the finals.</p>
@@ -1373,7 +1373,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 <p class="section-note">Shares above normalize the configured episode coverage, not the realized number of training frames. The code samples whole episodes and a partial episode per fractional pass, so row-count shares depend on episode lengths. Stored stride-4/5 arrays were not selected by the revised plan.</p>
 <section class="aug26-config" aria-labelledby="finals-config-title"><h4 id="finals-config-title">Final Policy Key Configuration</h4><dl class="aug26-config-grid"><div class="aug26-config-card"><dt>Source dataset</dt><dd>610 competition episodes; realized retained row and speed-sample counts remain unverified</dd></div><div class="aug26-config-card"><dt>Policy recipe</dt><dd>pi05_origami_comp_action_chunk_phase3</dd></div><div class="aug26-config-card"><dt>Initialization</dt><dd>Configured to continue from a Phase 2 policy checkpoint; exact experiment and step are not recovered</dd></div><div class="aug26-config-card"><dt>Training observations</dt><dd>Three RGB cameras at 224 × 224, 65D joint state, 60D numeric tactile, and raw/deformation fingertip images</dd></div><div class="aug26-config-card"><dt>Tactile prefix</dt><dd>40 × 2048D tokens from the pretrained tactile encoder; 50% configured raw-stream dropout</dd></div><div class="aug26-config-card"><dt>Planner input</dt><dd>Disabled for every training row and at inference; zero planner-shaped values with an unavailable mask</dd></div><div class="aug26-config-card"><dt>Action target</dt><dd>25 × 65 state-anchored joint deltas; fixed output count, variable source-frame stride</dd></div><div class="aug26-config-card"><dt>Training strides / speeds</dt><dd>1 / 1×, 2 / 2×, and 3 / 3×; source spans 24, 48, and 72 frame intervals</dd></div><div class="aug26-config-card"><dt>Configured episode coverage</dt><dd>1×: 1.25; 2×: 0.50; 3×: 0.25 retained episode-equivalents</dd></div><div class="aug26-config-card"><dt>Realized sample counts</dt><dd>Not recovered. Coverage weights are not exact frame-sample percentages</dd></div><div class="aug26-config-card"><dt>Prompt template</dt><dd>Fold paper into airplane. Speed: {speed}x.</dd></div><div class="aug26-config-card"><dt>Loss weighting</dt><dd>Unit sample weights; episode-duration and execution-speed efficiency weighting disabled</dd></div><div class="aug26-config-card"><dt>Normalization</dt><dd>Phase 3 normalization assets; raw absolute action targets converted to state-relative deltas before training</dd></div><div class="aug26-config-card"><dt>Frozen modules</dt><dd>Tactile SharpaWave backbone and the unused planner adapter</dd></div><div class="aug26-config-card"><dt>Trainable modules</dt><dd>Image encoder, language/action streams, action projections, and tactile modules after the backbone</dd></div><div class="aug26-config-card"><dt>Optimizer / clipping</dt><dd>AdamW; gradient norm limit 1.0; inherited EMA decay 0.999</dd></div><div class="aug26-config-card"><dt>Configured peak learning rates</dt><dd>Base 3 × 10⁻⁵; tactile modules 4.5 × 10⁻⁵; tactile prefix projection 9 × 10⁻⁵</dd></div><div class="aug26-config-card"><dt>Warmup / schedule</dt><dd>700 steps; cosine decay with configured base endpoint 1 × 10⁻⁶</dd></div><div class="aug26-config-card"><dt>Source defaults, not launch record</dt><dd>Global batch 32; 350,000-step budget. Remote launch was expected to override values using the realized plan</dd></div><div class="aug26-config-card"><dt>Recorded Phase 3 trace</dt><dd>Run 6aafa7ga reaches step 20,200; last logged base flow loss 0.01194; recorded status crashed</dd></div><div class="aug26-config-card"><dt>Epochs / GPUs</dt><dd>My recollection: one additional epoch after iteration three’s one epoch, roughly two total. Completed epoch count and GPU count are not independently verified in the saved launch records.</dd></div><div class="aug26-config-card"><dt>Final runtime output</dt><dd>25 × 65 absolute joint commands; 10 flow denoising steps; no spline decoder</dd></div><div class="aug26-config-card"><dt>Runtime speed selection</dt><dd>Packaged endpoint allows 1× or 2×; documented conservative deployment uses Speed: 1x.</dd></div><div class="aug26-config-card"><dt>Runtime execution</dt><dd>Synchronous by default in the Phase 3 bundle; exact scored-run environment remains unverified</dd></div><div class="aug26-config-card"><dt>Scored checkpoint identity</dt><dd>Finals footage is included by my identification; exact scored checkpoint step and container digest remain unverified</dd></div></dl><p class="section-note">Source defaults, packaged runtime settings, recorded training trace, and my account of the finals are identified separately. My epoch count is a recollection. Exact launch overrides, parent checkpoint, completed epochs, realized sample counts, and scored checkpoint identity are not independently verified.</p></section></div></article>
 
-<section class="section" id="competition-result" data-reading-content="finals journey" aria-labelledby="competition-result-title" data-collapsible="true" data-default-collapsed="true">
+<section class="section" id="competition-result" data-reading-content="finals journey" aria-labelledby="competition-result-title" data-collapsible="true">
 <div class="section-heading"><h2 id="competition-result-title">Competition Results</h2></div>
 <div class="prose full-width-prose">
 <p>I entered the competition as <strong>DUM-E</strong>, participating independently. According to the organizers, around <strong>65 teams</strong> took part, with <strong>14 teams</strong> reaching the finals. The leaderboard below brings together those finalists from around the world.</p>
@@ -1408,7 +1408,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 
 
 
-    <section class="section" id="lessons" data-reading-content="journey" aria-labelledby="lessons-title" data-collapsible="true" data-default-collapsed="true"><div class="section-heading"><h2 id="lessons-title">What worked, what did not, and what I learned</h2></div>
+    <section class="section" id="lessons" data-reading-content="journey" aria-labelledby="lessons-title" data-collapsible="true"><div class="section-heading"><h2 id="lessons-title">What worked, what did not, and what I learned</h2></div>
 <div class="lessons-grid"><article class="prose"><h3>The planner needed stronger grounding in the paper</h3><p>My central concern was that the planner could recognize a sequence of robot poses without checking whether the paper had reached the corresponding shape. Its frame encoder explicitly included a 128D state feature alongside a 384D visual summary and, in the later model, a 64D tactile feature. These were mixed into a 512D frame embedding; state did not occupy a fixed slice of that final embedding.</p><p>I suspect this state path made an easy shortcut available. The resulting history latent and checkpoint prefix could encourage stage-to-stage motion even when contact had been lost. The steep early drop in training loss was another reason to question the shortcut, but it cannot identify which input the network relied on.</p><p>I would test an image-grounded planner without joint-state input, then compare it against the current model on retries, failed grasps, and unchanged paper configurations. I would also strengthen training with missing or unreliable planner conditioning. Some earlier recipes already included planner dropout, so the lesson is to verify independence from the prefix, rather than assume dropout alone solves it.</p></article>
 <article class="prose"><h3>Tactile images supplied a richer contact representation</h3>
 <p>My first policy used only the numeric tactile readings, embedded as conditioning tokens, without fingertip images. It could reach and grasp the paper, but it struggled to fold it and apply the pressure needed for a crease. From those trials, I felt the six force/torque values per fingertip were not giving the policy enough information about contact.</p>
@@ -1416,7 +1416,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 </article>
 <article class="prose"><h3>Spline compression did not resolve the execution contract</h3><p>B-splines were a compact way to describe the demonstrated motion. The difficult part was turning that curve into commands compatible with the organizer’s inference and execution loop. Sampling density, inference latency, delay compensation, and command blending all changed how a local curve was consumed. Back-and-forth motion during asynchronous tests made that interaction a concrete concern.</p><p>I regard this as an integration issue between my motion representation and the supplied runtime. Compression also did not establish a twofold physical speedup: a controller would still have to track the retimed motion while preserving contact and force.</p></article>
 </div></section>
-<section class="section" id="next-research" data-reading-content="journey" aria-labelledby="next-research-title" data-collapsible="true" data-default-collapsed="true">
+<section class="section" id="next-research" data-reading-content="journey" aria-labelledby="next-research-title" data-collapsible="true">
 <div class="section-heading"><h2 id="next-research-title">What I would change with another hardware window</h2></div>
 <div class="prose full-width-prose">
 <p>I have organized this account into four major iterations, but the experiments were much less linear. One robot was shared by many teams, and evaluation slots were limited. In practice, I had only around three useful rounds of feedback before the final policy, and results did not always arrive in time to guide the next training run. That made it difficult to narrow down failures or fit in another comparison.</p>
@@ -1427,14 +1427,14 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 <p>I joined the challenge hoping to learn more about tactile sensing by working with Sharpa hardware, and I am grateful for the opportunity to try these ideas on a real system. I asked about continuing with hardware access after the competition, but that was not available. There is still a lot I would like to understand, and these experiments gave me a starting point for that work.</p>
 </div></section>
 
-    <section class="section" id="thanks" data-reading-content="finals journey" aria-labelledby="thanks-title" data-collapsible="true" data-default-collapsed="true">
+    <section class="section" id="thanks" data-reading-content="finals journey" aria-labelledby="thanks-title">
 <div class="section-heading"><h2 id="thanks-title">Thanks</h2></div>
 <div class="prose full-width-prose">
 <p>I’m grateful to the Robotic Origami Challenge organizers and partners, including <strong>Sharpa, BitRobot, Lightwheel, Toyota Central R&amp;D Labs, AWS, and the Nippon Origami Association</strong>, for making this competition possible. Access to an expensive, state-of-the-art platform such as Sharpa’s dexterous hands is far from common. The challenge gave participants from around the world a valuable opportunity to deploy their policies on this hardware and learn from real-world trials.</p>
 <p>Special thanks to <strong>Zhuxiu Xu</strong> and <strong>Santiago Pravisani</strong> for running the evaluations, supporting the iterations, and helping throughout my remote participation. I deeply appreciated their time, patience, and encouragement.</p>
 </div></section>
 
-<section class="section" id="contact" data-reading-content="finals journey" aria-labelledby="contact-title" data-collapsible="true" data-default-collapsed="true">
+<section class="section" id="contact" data-reading-content="finals journey" aria-labelledby="contact-title">
 <div class="section-heading"><h2 id="contact-title">Contact</h2></div>
 <div class="prose full-width-prose">
 <p>Following my work on the <a href="https://aarvis.github.io/lehome2026/">LeHome Challenge at ICRA 2026</a> and the Robotic Origami Challenge at IROS 2026, I am currently pursuing research in robotics and embodied AI, with a particular interest in generalizable manipulation, world models, and learning physical interactions.</p>
@@ -1442,7 +1442,7 @@ t^*&=\operatorname*{arg\,max}_{t\,\text{eligible}}S(t)
 <p class="contact-links"><a href="https://www.linkedin.com/in/aarvis/">LinkedIn</a><span aria-hidden="true"> · </span><a href="https://x.com/aakash_hash">Twitter (X)</a><span aria-hidden="true"> · </span><a href="mailto:aakashjarvis1@gmail.com">aakashjarvis1@gmail.com</a></p>
 </div></section>
 
-<section class="section" id="resources" data-reading-content="finals journey" aria-labelledby="resources-title" data-collapsible="true" data-default-collapsed="true">
+<section class="section" id="resources" data-reading-content="finals journey" aria-labelledby="resources-title">
 <div class="section-heading"><h2 id="resources-title">References &amp; Acknowledgments</h2></div>
 <p>The references below credit the models and methods behind this implementation. T3 was part of my exploration; the deployed tactile path reused the SharpaWave frontend from FTP-1. The distillation references provide background for the project-specific training objectives.</p>
 <ol class="references-list">
