@@ -328,20 +328,73 @@ for (const checkpointExample of document.querySelectorAll(".checkpoint-example")
   refreshCheckpointTimeline();
 }
 
-// Preserve normal section links when their destination is inside optional detail.
-function revealLinkedArticleDetails() {
-  let id;
-  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-  const target = document.getElementById(id);
+
+// Each major section is open initially; its title remains visible when collapsed.
+const collapsibleSections = [...document.querySelectorAll('section[data-collapsible]')];
+function setSectionExpanded(section, expanded) {
+  const body = section.querySelector(':scope > .section-body');
+  const button = section.querySelector(':scope > .section-toggle-row > .section-toggle');
+  if (!body || !button) return;
+  body.hidden = !expanded;
+  section.classList.toggle('is-collapsed', !expanded);
+  button.setAttribute('aria-expanded', String(expanded));
+  button.setAttribute('aria-label', (expanded ? 'Collapse ' : 'Expand ') + button.dataset.sectionTitle);
+  button.title = button.getAttribute('aria-label');
+  if (!expanded) body.querySelectorAll('video').forEach(video => video.pause());
+  updateRail();
+}
+for (const section of collapsibleSections) {
+  const heading = section.querySelector(':scope > .section-heading');
+  const title = heading?.querySelector('h2');
+  if (!title) continue;
+  const row = document.createElement('div');
+  row.className = 'section-toggle-row';
+  row.append(title);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'section-toggle';
+  button.dataset.sectionTitle = title.textContent;
+  button.setAttribute('aria-controls', section.id + '-content');
+  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  row.append(button);
+  const body = document.createElement('div');
+  body.className = 'section-body';
+  body.id = section.id + '-content';
+  while (section.firstChild) body.append(section.firstChild);
+  if (!heading.children.length && !heading.textContent.trim()) heading.remove();
+  section.append(row, body);
+  section.classList.add('collapsible-section');
+  setSectionExpanded(section, true);
+  button.addEventListener('click', () => setSectionExpanded(section, body.hidden));
+}
+document.querySelector('[data-section-action="expand"]')?.addEventListener('click', () => {
+  collapsibleSections.forEach(section => setSectionExpanded(section, true));
+});
+document.querySelector('[data-section-action="collapse"]')?.addEventListener('click', () => {
+  collapsibleSections.forEach(section => setSectionExpanded(section, false));
+});
+function revealLinkedSections(target) {
   if (!target) return;
-  let opened = false;
-  for (let node = target.parentElement; node; node = node.parentElement) {
-    if (node.matches('details.article-details') && !node.open) {
-      node.open = true;
-      opened = true;
+  let changed = false;
+  for (let node = target; node; node = node.parentElement) {
+    if (node.matches('section.collapsible-section') && node.classList.contains('is-collapsed')) {
+      setSectionExpanded(node, true);
+      changed = true;
     }
   }
-  if (opened) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
 }
-revealLinkedArticleDetails();
-addEventListener('hashchange', revealLinkedArticleDetails);
+function revealHashSection() {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  revealLinkedSections(document.getElementById(id));
+}
+revealHashSection();
+addEventListener('hashchange', revealHashSection);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  let id;
+  try { id = decodeURIComponent(link.hash.slice(1)); } catch { return; }
+  revealLinkedSections(document.getElementById(id));
+});
