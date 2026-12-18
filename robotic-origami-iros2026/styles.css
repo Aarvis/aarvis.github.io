@@ -1686,3 +1686,11 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 }
 .planner-input-equations > .planner-equation { margin: 0; min-width: 0; }
 .validation-timeline:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Give the first iteration architecture breathing room inside its image frame. */
+#iteration-aug26 .iteration-flow > a {
+  display: block;
+  padding: clamp(12px, 1.25vw, 20px);
+  border-radius: 12px;
+  background: #fff;
+}
