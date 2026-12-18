@@ -1,0 +1,29 @@
+{
+  "episode_uid": "season_POC22061_2026_07_17_10_23_21_train__episode_000020",
+  "replay_windows": 450,
+  "aligned_windows": 448,
+  "action_dimensions": 65,
+  "horizon": 10,
+  "stride": 1,
+  "median_h10_action_mae_rad": 0.007454321065451949,
+  "offsets": {
+    "10": {
+      "median_command_change_rad": 0.007723886054009199,
+      "fraction_mae_at_least_change": 0.49330357142857145
+    },
+    "25": {
+      "median_command_change_rad": 0.018318790942430496,
+      "fraction_mae_at_least_change": 0.11160714285714286
+    },
+    "30": {
+      "median_command_change_rad": 0.021852891892194748,
+      "fraction_mae_at_least_change": 0.08928571428571429
+    }
+  },
+  "definitions": {
+    "command_change": "mean_d abs(action[t+h,d] - action[t,d])",
+    "action_mae": "recorded mean absolute prediction error over the H10 command matrix",
+    "offset_note": "Offset 10 compares t and t+10. An H10/S1 target covers t through t+9.",
+    "scope": "The same H10 policy is replayed at all frame starts; this is not a comparison of separately trained H10/H25/H30 policies."
+  }
+}

@@ -1740,3 +1740,11 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 /* Full-width Trial 3 narrative after removing the supporting sidebar. */
 #iteration-spline .trial3-narrative-stage { grid-template-columns: minmax(0, 1fr); }
 #iteration-spline .trial3-narrative-stage .iteration-recording { width: min(100%, 480px); margin: 24px auto; }
+
+/* Iteration 2 keeps one continuous narrative and a compact evidence column. */
+#iteration-spline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+#iteration-spline .iteration-media > .iteration-architecture-note { margin: 0; }
+#iteration-spline .iteration-media > h4 { margin: 4px 0 0; }
+#iteration-spline .trial3-diagnosis .iteration-recording { width: min(100%, 480px); margin: 24px auto; }
+#iteration-spline #h10-motion-error-comparison img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { #iteration-spline { grid-template-columns: minmax(0, 1fr); } }
