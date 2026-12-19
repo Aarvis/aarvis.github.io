@@ -1850,3 +1850,14 @@ html[data-theme="dark"] .stage-score-0 { color:#f4b9b4; background:#512d2b; }
 .section-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto; width: auto; height: auto; min-height: 44px; padding: 9px 12px; border-radius: 8px; font: inherit; font-size: .85rem; font-weight: 700; line-height: 1.3; }
 .section-toggle-label { max-width: 110px; }
 @media(max-width: 600px) { .section-toggle { gap: 5px; padding: 8px; font-size: .78rem; } .section-toggle-label { max-width: 72px; } .section-toggle svg { width: 18px; height: 18px; } }
+
+/* Distinct controls on dark surfaces without bright cream fills. */
+html[data-theme="dark"] :is(.nav a, .hero-action, .section-toggle, .section-controls button, .theme-toggle) {
+  background: #49332d;
+  border-color: #a77565;
+  color: #e0d1c4;
+}
+html[data-theme="dark"] :is(.nav a, .hero-action[href], .section-toggle, .section-controls button, .theme-toggle):hover {
+  background: #604239;
+  border-color: #ce9380;
+}
