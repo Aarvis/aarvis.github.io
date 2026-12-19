@@ -405,6 +405,9 @@ h3 { font-size: clamp(1.125rem, 1.85vw, 1.625rem); letter-spacing: -.045em; }
 .project-links a, .project-copy p a { color: var(--project-accent, var(--accent)); font-weight: 700; }
 .project-links a:hover, .project-copy p a:hover { color: var(--accent-hover); }
 
+.link-with-icon { display: inline-flex; align-items: center; gap: .4em; }
+.link-icon { display: block; width: 1.1em; height: 1.1em; flex: none; }
+
 .project-link-button {
   display: inline-flex;
   align-items: center;
