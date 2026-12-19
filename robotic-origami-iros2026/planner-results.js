@@ -72,7 +72,7 @@ async function setupPlannerValidation(viewer) {
     for (const track of tracks) {
       track.tabIndex = 0;
       track.setAttribute('role', 'slider');
-      track.setAttribute('aria-label', (track.dataset.track === 'groundTruthSegments' ? 'Ground truth' : 'Planner prediction') + ' timeline: seek validation video');
+      track.setAttribute('aria-label', (track.dataset.track === 'groundTruthSegments' ? 'Ground truth' : 'Estimator prediction') + ' timeline: seek validation video');
       track.setAttribute('aria-valuemin', '0');
       track.setAttribute('aria-valuemax', String(frames - 1));
       track.addEventListener('click', event => { const b=track.getBoundingClientRect(); seek(Math.floor((event.clientX-b.left)/b.width*frames)); });
