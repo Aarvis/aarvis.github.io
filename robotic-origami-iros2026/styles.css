@@ -15,15 +15,15 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1a1614;
-  --surface: #241e1b;
-  --surface-2: #302822;
-  --text: #f3ecde;
-  --muted: #cbbfae;
-  --line: #5d4e42;
-  --accent: #f08074;
-  --button-bg: #f5dfd8;
-  --button-text: #2b1817;
+  --bg: #100e0d;
+  --surface: #181513;
+  --surface-2: #221d19;
+  --text: #c9c1b5;
+  --muted: #a89d90;
+  --line: #44392f;
+  --accent: #ce756a;
+  --button-bg: #29211d;
+  --button-text: #c9c1b5;
   --shadow: 0 20px 68px rgb(0 0 0 / 46%);
 }
 
